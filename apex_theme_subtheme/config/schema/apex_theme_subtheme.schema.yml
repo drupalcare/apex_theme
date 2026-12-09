@@ -1,0 +1,3 @@
+apex_theme_subtheme.settings:
+  type: apex_theme.settings
+  label: 'APEX Sub-theme settings'

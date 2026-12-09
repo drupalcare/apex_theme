@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - apex_search
+  theme:
+    - apex_theme
+id: apex_theme_searchoverlay
+theme: apex_theme
+region: overlay_search
+weight: 0
+provider: null
+plugin: apex_search_form
+settings:
+  id: apex_search_form
+  label: 'Search'
+  label_display: '0'
+  provider: apex_search
+visibility: {  }

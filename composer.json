@@ -1,0 +1,44 @@
+{
+    "name": "drupal/apex_theme",
+    "description": "APEX Theme (front-end). A minimal base theme for Drupal 11.3+ providing region structure and settings powered by APEX modules.",
+    "type": "drupal-theme",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/apex_theme",
+    "require": {
+        "php": ">=8.3",
+        "drupal/apex": "^1.0",
+        "drupal/core": "^11.3 || ^12"
+    },
+    "require-dev": {
+        "drupal/coder": "^8.3",
+        "mglaman/phpstan-drupal": "^2.0",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "squizlabs/php_codesniffer": "^3.7",
+        "vincentlanglet/twig-cs-fixer": "^3.0"
+    },
+    "scripts": {
+        "phpcs": "phpcs --standard=phpcs.xml",
+        "phpcbf": "phpcbf --standard=phpcs.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon --memory-limit=512M",
+        "twig-cs": "twig-cs-fixer lint templates/ partials/",
+        "twig-cs:fix": "twig-cs-fixer fix templates/ partials/",
+        "lint:php": [
+            "@phpcs",
+            "@phpstan"
+        ],
+        "lint:all": [
+            "@lint:php",
+            "@twig-cs"
+        ],
+        "test": "@lint:all"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        }
+    }
+}

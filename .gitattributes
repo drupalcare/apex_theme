@@ -1,0 +1,35 @@
+# Keep development artifacts out of the packaged release tarball.
+#
+# `export-ignore` only affects the tarball drupal.org builds from a tag; every
+# file below stays in the git repo for development. Pattern and reasoning
+# copied from modules/apex_builder/.gitattributes, including the part that is
+# easy to get wrong: `tests/` is intentionally NOT ignored, because
+# drupal.org ships and runs them.
+#
+# `css/test-file.css` is the reason this file exists. It is a scratch sheet
+# whose own docblock says its rules use `!important` with the capability-class
+# gate removed and that it "must never ship", and apex_theme.libraries.yml
+# asks for exactly this ("Release packaging should also export-ignore
+# css/test-file.css"). Until now nothing granted that request: there was no
+# .gitattributes anywhere in this repository. It is empty of rules today, so
+# this is hygiene rather than a live defect -- but it is a sheet a developer
+# is invited to fill with ungated `!important` mid-testing-round, and a tag
+# cut at that moment would ship them.
+# `tests/live` IS THE ONE PART OF `tests/` THAT MUST NOT SHIP, and it is the
+# exception to the paragraph above rather than a contradiction of it. d.o.'s
+# runner executes PHPUnit; these 14 files are a puppeteer harness. Measured
+# 2026-09-05: 11 of them `import` from `puppeteer-core`, they hardcode the
+# thirteen `*.local` hostnames of this machine, and **no `package.json` ships
+# in any of the thirteen themes** -- so a stranger downloads scripts that
+# cannot resolve their dependency and address sites only the maintainer owns.
+# `tests/src` (the PHPUnit suite d.o. does run) is untouched by this rule.
+# `tests/a11y` is the same case found one directory over: `axe-gate.mjs` has 6
+# puppeteer imports and a `.local` hostname of its own. Both directories are
+# real and valuable -- they are how this lane proves WCAG and reflow -- they
+# just cannot run for anyone who downloads the tarball.
+/tests/live        export-ignore
+/tests/a11y        export-ignore
+/.gitattributes    export-ignore
+/scripts           export-ignore
+/css/test-file.css export-ignore
+/.DS_Store         export-ignore

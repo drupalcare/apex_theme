@@ -1,0 +1,79 @@
+{% extends 'block.html.twig' %}
+{#
+/**
+ * @file
+ * APEX theme (front-end). Branding block.
+ * Copyright (c) 2025 Alaa Haddad
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ *
+ * Each branding element variable (logo, name, slogan) is only available if
+ * enabled in the block configuration.
+ *
+ * Available variables:
+ * - site_logo: Logo for site as defined in Appearance or theme settings.
+ * - logo_svg: The theme's default logo as inline SVG markup, set only when
+ *   the site uses the default logo (ApexThemeHooks::brandingLogoSvg()).
+ * - site_name: Name for site as defined in Site information settings.
+ * - site_slogan: Slogan for site as defined in Site information settings.
+ * - logo_alt: Alt text for the logo. The site owner's "Site Logo Alt Text"
+ *   theme setting, or 'Home' when they have not set one
+ *   (ApexThemeHooks::brandingLogoAlt()). It is already translated where it is
+ *   a literal, so it is printed as-is, never through |t.
+ *
+ * `rel` is the fixed link type `home`, as in core's olivero and stable9
+ * branding templates; `rel` takes registered link types, not prose.
+ * - site_name_is_page_heading: TRUE on the front page, where the site name is
+ *   the page's h1 because the title region is suppressed there by design. Set
+ *   by ApexThemeHooks::brandingHeading(); FALSE everywhere when the setting
+ *   theme_settings__front_site_name_h1_on is off.
+ */
+#}
+{# Defensive only: preprocess always sets this. #}
+{% set logo_alt = logo_alt|default('Home'|t) %}
+
+{% block content %}
+
+<div class="apex-branding__wrapper">
+  {% if site_logo %}
+  <div class="branding-first">
+  {% if logo_svg %}
+    {# The theme's own default logo, inlined by
+       ApexThemeHooks::brandingLogoSvg(). The link carries the name; the
+       mark itself is decorative. #}
+    <a class="site-logo" href="{{ path('<front>') }}" title="{{ logo_alt }}" aria-label="{{ logo_alt }}" rel="home">
+      <span class="apex-branding__logo-svg" aria-hidden="true">{{ logo_svg }}</span>
+    </a>
+  {% else %}
+    <a class="site-logo" href="{{ path('<front>') }}" title="{{ logo_alt }}" rel="home">
+      <img src="{{ site_logo }}" class="apex-branding__logo-img" alt="{{ logo_alt }}" />
+    </a>
+  {% endif %}
+  </div>
+  {% endif %}
+
+  {% if site_name or site_slogan %}
+  {% set branding_classes = ['branding-second'] %}
+  {% if site_name %}{% set branding_classes = branding_classes|merge(['site-name-outer']) %}{% endif %}
+  {% if site_slogan %}{% set branding_classes = branding_classes|merge(['site-slogan-outer']) %}{% endif %}
+  <div{{ create_attribute().addClass(branding_classes) }}>
+    {% if site_name %}
+      {# Same element, same class, one tag apart: h1 on the front page where
+         no other h1 exists, div everywhere else where the page title owns it.
+         See the block docblock above. #}
+      {% set site_name_tag = site_name_is_page_heading ? 'h1' : 'div' %}
+      <{{ site_name_tag }} class="site-name">
+        <a class="site-name-link" href="{{ path('<front>') }}" title="{{ logo_alt }}" rel="home">
+        {{ site_name }}
+      </a>
+      </{{ site_name_tag }}>
+    {% endif %}
+
+    {% if site_slogan %}
+      <div class="site-slogan">{{ site_slogan }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

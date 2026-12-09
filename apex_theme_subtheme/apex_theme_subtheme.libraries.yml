@@ -1,0 +1,6 @@
+apex-subtheme-global:
+  css:
+    theme:
+      css/apex-subtheme-style.css: {}
+  js:
+    js/apex-subtheme-script.js: {}

@@ -1,0 +1,277 @@
+/**
+ * @file
+ * Container queries for APEX regions.
+ *
+ * Two named containers are defined on the inner wrappers:
+ *   - apex-region on .apex-region-slot__inner (individual region inners)
+ *   - apex-container on .apex-container__inner (grouped region wrappers)
+ *
+ * The apex-container context lives on .apex-container__inner because that is
+ * the width-capped box (--apex-site-width, injected by apex_width), so
+ * descendants query the resolved site width rather than the viewport.
+ *
+ * It serves descendants only. The inner is also the grid box, and an element
+ * cannot query the container it is, so the region-collapse rules that target
+ * .apex-*__inner itself are emitted as viewport @media by LayoutCssGenerator.
+ * Do not move this context out to .apex-container: the outer is the
+ * full-bleed band and must stay uncapped and uncentered (see apex-layout.css,
+ * LayoutInvariantCssTest).
+ *
+ * Structure:
+ *   .apex-container                 ← full-bleed band, no cap
+ *     .apex-container__inner        ← capped + centered, container-name:
+ *                                     apex-container
+ *       .apex-region-slot
+ *         .apex-region-slot__inner  ← container-name: apex-region
+ *           {{ page.region }}       ← children respond to container width
+ *
+ * Breakpoints in rem (base 16px), max-width offset by 0.00125rem to
+ * prevent overlap with min-width queries at the same breakpoint:
+ *
+ *   xxs:  16.25rem (260px)   max-width: 16.24875rem
+ *   xs:   20rem    (320px)   max-width: 19.99875rem
+ *   s:    36rem    (576px)   max-width: 35.99875rem
+ *   m:    48rem    (768px)   max-width: 47.99875rem
+ *   l:    62rem    (992px)   max-width: 61.99875rem
+ *   xl:   75rem    (1200px)  max-width: 74.99875rem
+ *   xxl:  87.5rem  (1400px)  max-width: 87.49875rem
+ *
+ * Usage - direct @container queries (preferred):
+ *
+ *   @container apex-region (max-width: 35.99875rem) {
+ *     .my-component { flex-direction: column; }
+ *   }
+ *
+ *   @container apex-container (min-width: 48rem) {
+ *     .my-grid { grid-template-columns: 1fr 1fr; }
+ *   }
+ *
+ * Usage - size token on children:
+ *
+ *   The --apex-region-size custom property (1–8) is set on all children
+ *   inside containers, enabling calc-based responsive values:
+ *
+ *   .my-component {
+ *     gap: calc(var(--apex-region-size, 5) * var(--apex-px4));
+ *   }
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   CONTAINER QUERY CONTEXT
+   Named containers on inner wrappers for width-based targeting.
+   ========================================================================== */
+
+/**
+ * Region slot inners - individual region content wrappers.
+ *
+ * Children inside .apex-region-slot__inner can query this container's
+ * width using @container apex-region (...).
+ */
+.apex-region-slot__inner {
+  container-type: inline-size;
+  container-name: apex-region;
+}
+
+/**
+ * Container inners - grouped region wrappers (top, main, bottom, footer).
+ *
+ * This is the width-capped box (--apex-site-width). Its DESCENDANTS query it
+ * with @container apex-container (...) and therefore respond to the resolved
+ * site width. The inner itself cannot — see the @file comment.
+ */
+.apex-container__inner {
+  container-type: inline-size;
+  container-name: apex-container;
+}
+
+/* ==========================================================================
+   REGION SIZE TOKEN
+   Sets --apex-region-size (1–8) on children based on container width.
+   Replaces JS classes: region-xxs(1) region-xs(2) region-s(3)
+   region-m(4) region-l(5) region-xl(6) region-xxl(7) region-xxxl(8).
+   All descendants inherit the token for calc-based responsive values.
+   ========================================================================== */
+
+/**
+ * Default - xxxl (widest, size 8).
+ */
+.apex-region-slot__inner > * {
+  --apex-region-size: 8;
+}
+
+/**
+ * xxl - region <= 87.49875rem (1400px).
+ */
+@container apex-region (max-width: 87.49875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 7;
+  }
+}
+
+/**
+ * xl - region <= 74.99875rem (1200px).
+ */
+@container apex-region (max-width: 74.99875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 6;
+  }
+}
+
+/**
+ * l - region <= 61.99875rem (992px).
+ */
+@container apex-region (max-width: 61.99875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 5;
+  }
+}
+
+/**
+ * m - region <= 47.99875rem (768px).
+ */
+@container apex-region (max-width: 47.99875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 4;
+  }
+}
+
+/**
+ * s - region <= 35.99875rem (576px).
+ */
+@container apex-region (max-width: 35.99875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 3;
+  }
+}
+
+/**
+ * xs - region <= 19.99875rem (320px).
+ */
+@container apex-region (max-width: 19.99875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 2;
+  }
+}
+
+/**
+ * xxs - region <= 16.24875rem (260px).
+ */
+@container apex-region (max-width: 16.24875rem) {
+  .apex-region-slot__inner > * {
+    --apex-region-size: 1;
+  }
+}
+
+/* ==========================================================================
+   CONTAINER SIZE TOKEN
+   Same breakpoints for apex-container (grouped wrappers).
+   ========================================================================== */
+
+/**
+ * Default - xxxl (widest, size 8).
+ */
+.apex-container__inner > * {
+  --apex-container-size: 8;
+}
+
+/**
+ * xxl - container <= 87.49875rem (1400px).
+ */
+@container apex-container (max-width: 87.49875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 7;
+  }
+}
+
+/**
+ * xl - container <= 74.99875rem (1200px).
+ */
+@container apex-container (max-width: 74.99875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 6;
+  }
+}
+
+/**
+ * l - container <= 61.99875rem (992px).
+ */
+@container apex-container (max-width: 61.99875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 5;
+  }
+}
+
+/**
+ * m - container <= 47.99875rem (768px).
+ */
+@container apex-container (max-width: 47.99875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 4;
+  }
+}
+
+/**
+ * s - container <= 35.99875rem (576px).
+ */
+@container apex-container (max-width: 35.99875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 3;
+  }
+}
+
+/**
+ * xs - container <= 19.99875rem (320px).
+ */
+@container apex-container (max-width: 19.99875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 2;
+  }
+}
+
+/**
+ * xxs - container <= 16.24875rem (260px).
+ */
+@container apex-container (max-width: 16.24875rem) {
+  .apex-container__inner > * {
+    --apex-container-size: 1;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+/**
+ * Reduced motion - container queries are layout-only, no animation impact.
+ */
+@media (prefers-reduced-motion: reduce) {
+  /* No transitions to disable - container queries are instant. */
+}
+
+/**
+ * High contrast - no visual impact from container query setup.
+ */
+@media (prefers-contrast: more) {
+  /* Container queries are structural, no contrast adjustments needed. */
+}
+
+/**
+ * Forced colors - no visual impact from container query setup.
+ */
+@media (forced-colors: active) {
+  /* Container queries are structural, no forced-color adjustments needed. */
+}
+
+/**
+ * Print - keep container queries active for print layout.
+ */
+@media print {
+  /* Container queries help print layout adapt to paper width. */
+}
+
+} /* end @layer apex.layout */

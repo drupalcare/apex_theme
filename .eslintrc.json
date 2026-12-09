@@ -1,0 +1,25 @@
+{
+  // WHY THIS FILE EXISTS, and it is one rule.
+  //
+  // drupal.org's eslint job runs `--ext=.js,.yml`, and core's config enables
+  // `plugin:yml/recommended`, whose `no-empty-document` rule rejects a YAML
+  // file that carries no keys. This theme ships exactly one such file --
+  // config/schema/apex_theme.schema.yml -- and it is deliberately empty of
+  // keys: the file states in its own header why it exists rather than being
+  // omitted. A documented placeholder is not an accidental empty document,
+  // which is what the rule is for.
+  //
+  // The sibling project modules/apex made the same call for the same reason
+  // (its .eslintrc.json carries this line among many); apex_builder ships the
+  // same file for its own ai_bridge schema. A d.o. project cannot read another
+  // project's config, so this is a declared duplication, pinned by
+  // EslintEmptyDocumentRuleDriftTest.
+  //
+  // Nothing else is overridden. No "root": true -- the job symlinks core's
+  // .eslintrc.passing.json one directory up expecting it to apply, and it
+  // must: this theme's JavaScript is measured against core's bar, not a
+  // private one.
+  "rules": {
+    "yml/no-empty-document": "off"
+  }
+}

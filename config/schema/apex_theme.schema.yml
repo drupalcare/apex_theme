@@ -1,0 +1,12 @@
+# APEX theme settings schema.
+#
+# The `apex_theme.settings` config object is NOT defined here. Its base (plus the
+# shared theme_settings__* branding keys) is owned by the apex_theme_settings
+# module (apex_theme_settings.schema.yml), and each APEX feature module
+# contributes its own keys as an `apex_<module>.theme_settings` fragment that
+# ApexHooks::configSchemaInfoAlter() merges into the base.
+#
+# Defining apex_theme.settings here as well would collide with the module base:
+# Drupal's ConfigSchemaDiscovery overwrites (does not merge) duplicate top-level
+# schema keys, so a theme-side redefinition would clobber the module keys. The
+# theme therefore ships no apex_theme.settings schema of its own.

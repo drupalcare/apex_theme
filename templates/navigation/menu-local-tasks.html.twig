@@ -1,0 +1,56 @@
+{#
+@file
+  APEX theme (front-end). Primary and secondary local tasks.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - primary: HTML list items representing primary tasks.
+  - secondary: HTML list items representing secondary tasks.
+  - apex_tabs_has_style: Whether apex_tabs module is active.
+  - primary_attributes: Attribute object carrying the primary tab modifier
+    classes (apex_tabs); merged here with the structural classes.
+  - secondary_attributes: Attribute object carrying the secondary tab
+    modifier classes (apex_tabs); merged here with the structural classes.
+  - apex_tabs_primary_style: Primary style name (e.g. 'pills').
+  - apex_tabs_secondary_style: Secondary style name (e.g. 'default').
+  - apex_tabs_has_align: Whether alignment modifier is active.
+
+  Each item in these variables (primary and secondary) can be individually
+  themed in menu-local-task.html.twig.
+
+  Performance: Libraries are split per style. Only the selected style
+  CSS is loaded. The base library (colors, icons) is pulled automatically
+  as a dependency.
+#}
+{% if primary or secondary %}
+{# Lazy load: Only attach libraries when tabs exist #}
+{{ attach_library('apex_theme/system-tabs') }}
+{% if apex_tabs_has_style is defined and apex_tabs_has_style %}
+  {# Load primary style library (base is auto-included as dependency) #}
+  {{ attach_library('apex_tabs/' ~ apex_tabs_primary_style|default('default')) }}
+  {#
+    Load the secondary style only when a secondary tab row exists and its
+    style differs from the primary one. `secondary` is the variable the markup
+    is guarded by below, so the library attaches exactly when the styled
+    markup renders, not merely because of a setting.
+  #}
+  {% if secondary and apex_tabs_secondary_style is defined and apex_tabs_secondary_style != apex_tabs_primary_style %}
+    {{ attach_library('apex_tabs/' ~ apex_tabs_secondary_style) }}
+  {% endif %}
+  {# Load alignment only when not start (default) #}
+  {% if apex_tabs_has_align is defined and apex_tabs_has_align %}
+    {{ attach_library('apex_tabs/align') }}
+  {% endif %}
+{% endif %}
+{% endif %}
+{% if primary %}
+  <h2 class="visually-hidden">{{ 'Primary tabs'|t }}</h2>
+  {% set primary_attributes = primary_attributes|default(create_attribute()) %}
+  <ul{{ primary_attributes.addClass(['apex-ul', 'tabs', 'primary']) }}>{{ primary }}</ul>
+{% endif %}
+{% if secondary %}
+  <h2 class="visually-hidden">{{ 'Secondary tabs'|t }}</h2>
+  {% set secondary_attributes = secondary_attributes|default(create_attribute()) %}
+  <ul{{ secondary_attributes.addClass(['apex-ul', 'apex-small', 'tabs', 'secondary']) }}>{{ secondary }}</ul>
+{% endif %}

@@ -1,0 +1,17 @@
+{% extends 'block.html.twig' %}
+{#
+/**
+ * @file
+ * APEX theme (front-end). Tabs (local tasks) block.
+ *
+ * Copyright (c) 2025 Alaa Haddad
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+#}
+{% block content %}
+  {% if content %}
+    <nav class="apex-clear tabs" role="navigation" aria-label="{{ 'Tabs'|t }}">
+      {{ content }}
+    </nav>
+  {% endif %}
+{% endblock %}

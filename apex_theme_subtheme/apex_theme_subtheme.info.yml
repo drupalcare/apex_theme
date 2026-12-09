@@ -1,0 +1,54 @@
+name: APEX Theme Sub-theme
+description: 'Starter sub-theme for APEX Theme. Customize the CSS, JS, and template files under this folder to brand your site. See README.md for layer-cascade guidance.'
+package: APEX
+type: theme
+base theme: apex_theme
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+libraries:
+  - apex_theme_subtheme/apex-subtheme-global
+
+# Regions do not inherit: nothing merges a base theme's regions into a
+# sub-theme, and ThemeExtensionList::$defaults['regions']
+# (core/lib/Drupal/Core/Extension/ThemeExtensionList.php:24-36) supplies
+# core's own twelve when a theme declares none. Deleting the block below
+# drops 23 of APEX's 28 regions silently, so all 28 are repeated here. A
+# sub-theme of this one must repeat them again.
+#
+# APEX region machine names:
+#   overlay_search, overlay_login, highlight, header, nav_primary,
+#   nav_offcanvas, hero, top_first, top_second, top_third, messages,
+#   title, breadcrumb, content_above, sidebar_first, content,
+#   sidebar_second, content_below, bottom_first, bottom_second,
+#   bottom_third, bottom_fourth, footer_first, footer_second,
+#   footer_third, nav_footer, copyright, hidden.
+regions:
+  overlay_search: 'Overlay Search'
+  overlay_login: 'Overlay Login'
+  highlight: 'Highlight'
+  header: 'Header'
+  nav_primary: 'Primary Navigation'
+  nav_offcanvas: 'Off-Canvas Navigation'
+  hero: 'Hero'
+  top_first: 'Top First'
+  top_second: 'Top Second'
+  top_third: 'Top Third'
+  messages: 'Messages'
+  title: 'Title'
+  breadcrumb: 'Breadcrumb'
+  content_above: 'Content Above'
+  sidebar_first: 'Sidebar First'
+  content: 'Content'
+  sidebar_second: 'Sidebar Second'
+  content_below: 'Content Below'
+  bottom_first: 'Bottom First'
+  bottom_second: 'Bottom Second'
+  bottom_third: 'Bottom Third'
+  bottom_fourth: 'Bottom Fourth'
+  footer_first: 'Footer First'
+  footer_second: 'Footer Second'
+  footer_third: 'Footer Third'
+  nav_footer: 'Footer Navigation'
+  copyright: 'Copyright'
+  hidden: 'Hidden'

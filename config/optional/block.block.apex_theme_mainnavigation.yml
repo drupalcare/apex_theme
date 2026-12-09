@@ -1,0 +1,50 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - apex_menu
+  theme:
+    - apex_theme
+id: apex_theme_mainnavigation
+theme: apex_theme
+region: nav_primary
+weight: 0
+provider: null
+plugin: 'apex_menu_block:main'
+settings:
+  id: 'apex_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: apex_menu
+  menu__type: standard
+  menu__interaction_mode: click
+  menu__breakpoint: '992'
+  menu__animation_speed_large: 50
+  menu__animation_speed_small: 50
+  menu__alignment: center
+  menu__expand_direction: right
+  menu__mega_layout: mega-1
+  menu__mega_level2_headers_on: false
+  menu__hide_arrows_on: false
+  menu__first_link_image_on: false
+  menu__first_link_svg: ''
+  menu__first_link_label: ''
+  menu__first_link_width: 32
+  menu__first_link_height: 32
+  menu__first_link_external_on: false
+  menu__debug_enabled_on: false
+  menu__level: 1
+  menu__depth: 0
+  menu__expand_all_items_on: true
+  menu__style_font_size: 0.0
+  menu__style_font_size_unit: px
+  menu__style_padding_block: 0.0
+  menu__style_padding_block_unit: px
+  menu__style_padding_block_nested: 0.0
+  menu__style_padding_block_nested_unit: px
+  menu__style_text_color: ''
+  menu__style_bg_color: ''
+  menu__style_hover_color: ''
+visibility: {  }

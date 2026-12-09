@@ -1,0 +1,255 @@
+/**
+ * @file
+ * APEX Theme: Pager
+ *
+ * Base styles for pagination navigation.
+ * This CSS is loaded when a pager is present (lazy loading in Twig).
+ *
+ * IMPORTANT: All colors use region variables from apex-variables-regions.css.
+ * No static/hardcoded colors allowed. This ensures pager inherits site colors.
+ *
+ * Region Variable Reference:
+ *   --r-menu-text   : Menu link text color (used for pager links)
+ *   --r-menu-text-hover : Menu link hover text color
+ *   --r-menu-background   : Menu link background color (used for pager items)
+ *   --r-menu-background-hover : Menu link hover background color
+ *   --r-button-text   : Button text color (used for active page)
+ *   --r-button-background   : Button background color (used for active page)
+ *   --r-border      : Border color
+ *   --r-link      : Link color (used for focus outline)
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * Two layers: the component's own custom properties are defaults, so they go
+ * in `@layer apex.tokens` (a theme default must be losable); everything else
+ * is styling in `@layer apex.theme`. See
+ * docs/architecture/css-cascade-layers.md § Layer Order. Core and Views both
+ * ship un-layered pager CSS.
+ *
+ * Parse order comes from the library dependency chain; see this file's entry
+ * in apex_theme.libraries.yml.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * @package apex_theme
+ */
+
+@layer apex.tokens {
+/* Declared on the component, never on :root: only the .apex-pager rules in
+   this file read them. Custom properties inherit, so the children receive
+   them. */
+.apex-pager {
+  /* Pager spacing - fluid tokens from apex-tokens.css */
+  --apex-pager-gap: var(--apex-space-3xs);
+  --apex-pager-padding-block: var(--apex-space-2xs);
+  --apex-pager-padding-inline: var(--apex-px14);
+  --apex-pager-border-radius: var(--apex-radius-md);
+
+  /* Pager min sizes - design tokens (2.5rem ≈ 40px, 2rem = 32px) */
+  --apex-pager-min-inline-link: calc(var(--apex-px16) + var(--apex-px24));
+  --apex-pager-min-inline-ellipsis: var(--apex-px32);
+
+  /* Pager typography - fluid type scale token */
+  --apex-pager-font-size: var(--apex-text-xs);
+  --apex-pager-font-weight: var(--apex-font-medium);
+
+  /* Pager transitions - duration/easing tokens */
+  --apex-pager-transition: var(--apex-transition);
+}
+}
+
+@layer apex.theme {
+
+/* ==========================================================================
+   CSS Custom Properties (spacing/sizing only - colors from region vars)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Pager Container
+   ========================================================================== */
+
+.apex-pager {
+  margin-block: var(--apex-space-m);
+}
+
+.apex-pager__items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apex-pager-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* ==========================================================================
+   Pager Item Base Styles
+   ========================================================================== */
+
+.apex-pager__item {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+}
+
+.apex-pager__item a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--apex-pager-min-inline-link);
+  padding-block: var(--apex-pager-padding-block);
+  padding-inline: var(--apex-pager-padding-inline);
+  font-size: var(--apex-pager-font-size);
+  font-weight: var(--apex-pager-font-weight);
+  color: var(--r-menu-text);
+  text-decoration: none;
+  background-color: var(--r-menu-background);
+  border: var(--apex-border-thin) solid transparent;
+  border-radius: var(--apex-pager-border-radius);
+  transition:
+    color var(--apex-pager-transition),
+    background-color var(--apex-pager-transition),
+    border-color var(--apex-pager-transition),
+    box-shadow var(--apex-pager-transition);
+}
+
+/* Hover state */
+.apex-pager__item a:hover {
+  color: var(--r-menu-text-hover);
+  background-color: var(--r-menu-background-hover);
+  border-color: var(--r-border);
+}
+
+/* Focus state */
+.apex-pager__item a:focus {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Active/current page - uses button colors to stand out */
+.apex-pager__item.is-active a {
+  color: var(--r-button-text);
+  background-color: var(--r-button-background);
+  border-color: var(--r-border);
+  cursor: default;
+}
+
+/* ==========================================================================
+   WCAG 2.5.5 AAA target size on touch devices
+   Pager links are roughly square (single-digit page numbers, prev/next
+   glyphs), so both axes get the floor. `apex-has-touch` is set on <body>
+   by apex/capabilities when any-pointer:coarse matches. Admins who want
+   AAA on every device opt in via Global > Accessibility (the
+   apex_a11y/aaa library covers that case).
+   ========================================================================== */
+
+.apex-has-touch .apex-pager__item a {
+  min-block-size: var(--apex-interactive-min-size);
+  min-inline-size: var(--apex-interactive-min-size);
+}
+
+/* ==========================================================================
+   Navigation Items (first, previous, next, last)
+   ========================================================================== */
+
+.apex-pager__item--first a,
+.apex-pager__item--previous a,
+.apex-pager__item--next a,
+.apex-pager__item--last a {
+  padding-inline: var(--apex-pager-padding-inline);
+}
+
+/* ==========================================================================
+   Ellipsis
+   ========================================================================== */
+
+.apex-pager__item--ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--apex-pager-min-inline-ellipsis);
+  padding-block: var(--apex-pager-padding-block);
+  color: var(--r-menu-text);
+  font-size: var(--apex-pager-font-size);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+/* Standard small viewport breakpoint (576px) - layout exception. */
+@media (max-width: 35.99875rem) {
+  .apex-pager__items {
+    gap: var(--apex-px2);
+  }
+
+  .apex-pager__item a {
+    min-inline-size: var(--apex-px32);
+    padding-inline: var(--apex-space-2xs);
+    font-size: var(--apex-text-2xs);
+  }
+
+  /* Hide first/last on mobile to save space */
+  .apex-pager__item--first,
+  .apex-pager__item--last {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-pager__item a {
+    border: var(--apex-border-medium) solid currentcolor;
+  }
+
+  .apex-pager__item a:focus {
+    outline-width: var(--apex-focus-ring-width);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-pager__item a {
+    border-color: CanvasText;
+  }
+
+  .apex-pager__item.is-active a {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .apex-pager__item a:focus {
+    outline-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-pager__item a {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  .apex-pager {
+    display: none !important;
+  }
+}
+
+} /* end @layer apex.theme */

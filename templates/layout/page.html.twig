@@ -1,0 +1,250 @@
+{#
+@file
+  APEX theme (front-end). Page template.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  This file is the composition contract for the vertical sub-themes
+  (docs/planning/APEX-THEME-COMPOSITION-CONTRACT.md).
+
+  A sub-theme does not copy this skeleton. It `{% extends %}` this template
+  and overrides one of the four CONTAINER blocks below, re-emitting the SLOT
+  blocks it wants in the order it wants via `{{ block('slot_...') }}`.
+  `{% extends %}` alone cannot reorder the parent's blocks, but `block()` can,
+  so the reorderable run lives inside one overridable container.
+
+    overlays        - never reordered by any vertical.
+    chrome_leading  - empty by design; the only extension point above the page
+                      flow.
+    flow            - _highlight -> _content-above, the span every documented
+                      reordering touches.
+    main, tail      - never reordered by any vertical.
+
+  Two load-bearing traps:
+
+  1. Each slot block is defined inside the container it belongs to. Defining
+     it at top level beside the container renders every slot twice (once at
+     its definition site, once from `block()`).
+  2. A child that overrides `flow` and forgets
+     `{{ block('slot_title_breadcrumb') }}` loses those bands silently, with a
+     passing Twig lint; the guard is
+     \Drupal\Tests\apex_theme\Unit\CompositionSlotContractTest.
+
+  `slot_header_nav` is one slot on purpose: the `style__flip_header_menu_on`
+  arms are a shipped apex_style setting, and exposing them separately would
+  let a sub-theme pin the flip and disable it. `slot_title_breadcrumb` is one
+  slot for the same reason: `style__breadcrumb_before_title_on` swaps its two
+  bands, and a vertical's preferred order ships as that setting's value in its
+  config/install, never as a pinned slot order.
+
+  The `apex-page--<vertical>` identity classes are built here from the
+  `apex_variant` include context, not in each vertical. A template that
+  extends another may not emit content outside blocks, so identity arrives as
+  include context from the entry-point template rather than a `{% set %}`.
+
+  Regions are the `page.*` regions declared in apex_theme.info.yml.
+
+  @var string apex_variant
+    Optional. The vertical's machine name minus the `apex_` prefix, supplied
+    by a sub-theme's entry-point template. Absent when apex_theme itself (or
+    a wrapper like apex_studio's, which appends to `classes_apex_page`)
+    renders, and the page then carries `apex-page` alone, exactly as before.
+  @var bool apex_variant_is_front
+    Optional. TRUE on the vertical's front page; adds the
+    `apex-page--<variant>-front` modifier the layout CSS keys off.
+
+  @see template_preprocess_page()
+  @see html.html.twig
+#}
+
+{# twig-hygiene: file-context-needed: page.html.twig is a pure composition template. Every partial it includes (_header, _overlay-*, _messages, _title, etc.) reads page.* regions, classes_*, attributes_*, and skip-link flags from the page template scope. Rewriting as explicit prop-passes would be a dozens-of-args-per-include maintenance burden. #}
+{% set svg_bars %}
+{{ include('@apex_theme/partials/svg/_svg-bars.html.twig', {}, false) }}
+{% endset %}
+{% set svg_search %}
+{{ include('@apex_theme/partials/svg/_svg-search.html.twig', {}, false) }}
+{% endset %}
+
+{# Live Color Editor - wrap page in container when enabled #}
+{% if apex_color_editor_enabled %}
+<div id="apex-color-container" class="apex-color-container">
+  <div id="apex-color-preview" class="apex-color-preview">
+{% endif %}
+
+<!-- Start: Apex Page -->
+{%
+  set apex_page_classes = ['apex-page']
+%}
+{# Vertical identity. `|clean_class` guards the class attribute even though
+   apex_variant is a theme-authored literal. #}
+{% if apex_variant is defined and apex_variant %}
+  {% set apex_page_classes = apex_page_classes|merge(['apex-page--' ~ apex_variant|clean_class]) %}
+  {% if apex_variant_is_front is defined and apex_variant_is_front %}
+    {% set apex_page_classes = apex_page_classes|merge(['apex-page--' ~ apex_variant|clean_class ~ '-front']) %}
+  {% endif %}
+{% endif %}
+{% if classes_apex_page %}
+  {% set apex_page_classes = apex_page_classes|merge(classes_apex_page|split(' ')|filter(c => c)) %}
+{% endif %}
+{% set apex_page_attributes = attributes_apex_page|default(create_attribute()) %}
+<div id="apex-page" {{ apex_page_attributes.addClass(apex_page_classes) }}>
+
+  {# ==================== OVERLAY REGIONS ==================== #}
+
+  {% block overlays %}
+  {% block slot_overlay_search %}
+  {# Search Overlay #}
+  {% if page.overlay_search %}
+  {{ include('@apex_theme/partials/_overlay-search.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_overlay_login %}
+  {# Login Overlay #}
+  {% if page.overlay_login %}
+  {{ include('@apex_theme/partials/_overlay-login.html.twig') }}
+  {% endif %}
+  {% endblock %}
+  {% endblock %}
+
+  {# Empty by design: a vertical that only inserts a band above the flow
+     overrides this and touches nothing else. #}
+  {% block chrome_leading %}{% endblock %}
+
+  {# ==================== PRE-CONTENT REGIONS ==================== #}
+
+  {% block flow %}
+  {% block slot_highlight %}
+  {# Highlight Region #}
+  {% if page.highlight %}
+  {{ include('@apex_theme/partials/_highlight.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_nav_offcanvas %}
+  {# Off-Canvas Navigation #}
+  {% if page.nav_offcanvas %}
+  {{ include('@apex_theme/partials/_nav-offcanvas.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_header_nav %}
+  {# Header and Primary Navigation (can be flipped) #}
+  {% if style__flip_header_menu_on %}
+    {{ include('@apex_theme/partials/_nav-primary.html.twig') }}
+    {{ include('@apex_theme/partials/_header.html.twig') }}
+  {% else %}
+    {{ include('@apex_theme/partials/_header.html.twig') }}
+    {{ include('@apex_theme/partials/_nav-primary.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_hero %}
+  {# Hero Region #}
+  {% if page.hero %}
+  {{ include('@apex_theme/partials/_hero.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_top_container %}
+  {# Top Container (First, Second, Third) #}
+  {% if page.top_first or page.top_second or page.top_third %}
+  {{ include('@apex_theme/partials/_top-container.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_messages %}
+  {# Messages Region #}
+  {% if page.messages %}
+  {{ include('@apex_theme/partials/_messages.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_title_breadcrumb %}
+  {# Title and Breadcrumb (can be swapped) #}
+  {% if style__breadcrumb_before_title_on %}
+    {% if page.breadcrumb %}
+    {{ include('@apex_theme/partials/_breadcrumb.html.twig') }}
+    {% endif %}
+    {% if page.title %}
+    {{ include('@apex_theme/partials/_title.html.twig') }}
+    {% endif %}
+  {% else %}
+    {% if page.title %}
+    {{ include('@apex_theme/partials/_title.html.twig') }}
+    {% endif %}
+    {% if page.breadcrumb %}
+    {{ include('@apex_theme/partials/_breadcrumb.html.twig') }}
+    {% endif %}
+  {% endif %}
+  {% endblock %}
+
+  {# ==================== CONTENT REGIONS ==================== #}
+
+  {% block slot_content_above %}
+  {# Content Above Region #}
+  {% if page.content_above %}
+  {{ include('@apex_theme/partials/_content-above.html.twig') }}
+  {% endif %}
+  {% endblock %}
+  {% endblock %}
+
+  {% block main %}
+  {% block slot_main_container %}
+  {# Main Container (Sidebar First, Content, Sidebar Second) #}
+  {{ include('@apex_theme/partials/_main-container.html.twig') }}
+  {% endblock %}
+
+  {% block slot_content_below %}
+  {# Content Below Region #}
+  {% if page.content_below %}
+  {{ include('@apex_theme/partials/_content-below.html.twig') }}
+  {% endif %}
+  {% endblock %}
+  {% endblock %}
+
+  {# ==================== POST-CONTENT REGIONS ==================== #}
+
+  {% block tail %}
+  {% block slot_bottom_container %}
+  {# Bottom Container (First, Second, Third, Fourth) #}
+  {% if page.bottom_first or page.bottom_second or page.bottom_third or page.bottom_fourth %}
+  {{ include('@apex_theme/partials/_bottom-container.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {# ==================== FOOTER REGIONS ==================== #}
+
+  {% block slot_footer_container %}
+  {# Footer Container (First, Second, Third) #}
+  {% if page.footer_first or page.footer_second or page.footer_third %}
+  {{ include('@apex_theme/partials/_footer-container.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_nav_footer %}
+  {# Footer Navigation Region #}
+  {% if page.nav_footer %}
+  {{ include('@apex_theme/partials/_nav-footer.html.twig') }}
+  {% endif %}
+  {% endblock %}
+
+  {% block slot_copyright %}
+  {# Copyright Region #}
+  {% if page.copyright %}
+  {{ include('@apex_theme/partials/_copyright.html.twig') }}
+  {% endif %}
+  {% endblock %}
+  {% endblock %}
+
+</div>
+<!-- End: Apex Page -->
+
+{# Close Live Color Editor container and add panel #}
+{% if apex_color_editor_enabled %}
+  </div>
+  <div id="apex-color-panel" class="apex-color-panel">
+    {# Panel content populated by JavaScript #}
+  </div>
+</div>
+{% endif %}

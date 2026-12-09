@@ -1,0 +1,126 @@
+{#
+/**
+ * @file
+ * Footer Container region partial (footer_first, footer_second, footer_third).
+ *
+ * Variables:
+ * - page.footer_first: First footer region content.
+ * - page.footer_second: Second footer region content.
+ * - page.footer_third: Third footer region content.
+ * - style__footer_first_align: Block alignment class for footer first (optional).
+ * - style__footer_second_align: Block alignment class for footer second (optional).
+ * - style__footer_third_align: Block alignment class for footer third (optional).
+ * - style__footer_first_valign: Vertical alignment class for footer first (optional).
+ * - style__footer_second_valign: Vertical alignment class for footer second (optional).
+ * - style__footer_third_valign: Vertical alignment class for footer third (optional).
+ * - attributes_footer_container: Additional HTML attributes (custom CSS
+ *   classes from theme settings arrive pre-added by apex_style; ARIA
+ *   landmarks added by apex_a11y; animation classes added by
+ *   apex_animation).
+ * - attributes_footer_first: Additional HTML attributes for footer first
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_footer_second: Additional HTML attributes for footer
+ *   second (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_footer_third: Additional HTML attributes for footer third
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - footer_layout: Layout class for the footer container.
+ * Width settings come at two scopes: full-width and gap-off are container
+ * decisions (a column cannot break out of a constrained parent grid), while
+ * padding-off is per child.
+ *
+ * - width__footer_container_fullwidth_on: Boolean for full-width mode.
+ * - width__footer_container_padding_inline_off_on: Boolean for container side padding off.
+ * - width__footer_container_padding_block_off_on: Boolean for container top and bottom padding off.
+ * - width__footer_container_gap_off_on: Boolean for footer container gap-off mode.
+ * - width__footer_first_padding_inline_off_on: Boolean for footer first side padding off mode.
+ * - width__footer_first_padding_block_off_on: Boolean for footer first top and bottom padding off mode.
+ * - width__footer_second_padding_inline_off_on: Boolean for footer second side padding off mode.
+ * - width__footer_second_padding_block_off_on: Boolean for footer second top and bottom padding off mode.
+ * - width__footer_third_padding_inline_off_on: Boolean for footer third side padding off mode.
+ * - width__footer_third_padding_block_off_on: Boolean for footer third top and bottom padding off mode.
+ */
+#}
+{% set footer_first = page.footer_first is not empty ? page.footer_first : null %}
+{% set footer_second = page.footer_second is not empty ? page.footer_second : null %}
+{% set footer_third = page.footer_third is not empty ? page.footer_third : null %}
+
+{% if footer_first or footer_second or footer_third %}
+
+{% set footer_regions = 0 %}
+
+{% if footer_first %}
+  {% set footer_regions = footer_regions + 1 %}
+  {% set footer_first_outer_classes = 'apex-region-slot apex-footer__slot apex-footer__slot--1' ~
+    (style__footer_first_valign is defined and style__footer_first_valign ? ' ' ~ style__footer_first_valign) %}
+  {% set footer_first_inner_classes = ['apex-region-slot__inner', 'apex-footer__slot-inner', 'apex-footer__slot-inner--1', 'apex-fade', style__footer_first_align ?? null, width__footer_first_padding_inline_off_on ? 'apex-padding-inline-off', width__footer_first_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_footer_first = attributes_footer_first|default(create_attribute()) %}
+{% endif %}
+
+{% if footer_second %}
+  {% set footer_regions = footer_regions + 1 %}
+  {% set footer_second_outer_classes = 'apex-region-slot apex-footer__slot apex-footer__slot--2' ~
+    (style__footer_second_valign is defined and style__footer_second_valign ? ' ' ~ style__footer_second_valign) %}
+  {% set footer_second_inner_classes = ['apex-region-slot__inner', 'apex-footer__slot-inner', 'apex-footer__slot-inner--2', 'apex-fade', style__footer_second_align ?? null, width__footer_second_padding_inline_off_on ? 'apex-padding-inline-off', width__footer_second_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_footer_second = attributes_footer_second|default(create_attribute()) %}
+{% endif %}
+
+{% if footer_third %}
+  {% set footer_regions = footer_regions + 1 %}
+  {% set footer_third_outer_classes = 'apex-region-slot apex-footer__slot apex-footer__slot--3' ~
+    (style__footer_third_valign is defined and style__footer_third_valign ? ' ' ~ style__footer_third_valign) %}
+  {% set footer_third_inner_classes = ['apex-region-slot__inner', 'apex-footer__slot-inner', 'apex-footer__slot-inner--3', 'apex-fade', style__footer_third_align ?? null, width__footer_third_padding_inline_off_on ? 'apex-padding-inline-off', width__footer_third_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_footer_third = attributes_footer_third|default(create_attribute()) %}
+{% endif %}
+
+{% set footer_active = 'apex-active-' ~ footer_regions %}
+
+{% set footer_outer_classes = ['apex-container', 'apex-container--multi', 'apex-footer', footer_active]|filter(c => c) %}
+{% set attributes_footer_container = attributes_footer_container|default(create_attribute()) %}
+
+{% set footer_inner = 'apex-container__inner apex-grid apex-footer__inner' ~
+  (footer_layout ? ' ' ~ footer_layout) ~
+  (width__footer_container_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__footer_container_padding_block_off_on ? ' apex-padding-block-off') ~
+  (width__footer_container_gap_off_on ? ' apex-gap-off') ~
+  (width__footer_container_fullwidth_on ? ' apex-full-width') %}
+
+<!-- Start: Footer -->
+<div id="footer-container" {{ attributes_footer_container.addClass(footer_outer_classes) }}>
+  <div id="footer-container-inner" class="{{ footer_inner }}"{% if footer_grid_columns %} style="--apex-grid-dynamic: {{ footer_grid_columns }}"{% endif %}>
+
+    {% if footer_first %}
+    <!-- Start: Footer First -->
+    <div id="footer-first" class="{{ footer_first_outer_classes }}">
+      <div {{ attributes_footer_first.addClass(footer_first_inner_classes) }}>
+        {{ footer_first }}
+      </div>
+    </div>
+    <!-- End: Footer First -->
+    {% endif %}
+
+    {% if footer_second %}
+    <!-- Start: Footer Second Region -->
+    <div id="footer-second" class="{{ footer_second_outer_classes }}">
+      <div {{ attributes_footer_second.addClass(footer_second_inner_classes) }}>
+        {{ footer_second }}
+      </div>
+    </div>
+    <!-- End: Footer Second -->
+    {% endif %}
+
+    {% if footer_third %}
+    <!-- Start: Footer Third -->
+    <div id="footer-third" class="{{ footer_third_outer_classes }}">
+      <div {{ attributes_footer_third.addClass(footer_third_inner_classes) }}>
+        {{ footer_third }}
+      </div>
+    </div>
+    <!-- End: Footer Third -->
+    {% endif %}
+
+  </div>
+</div>
+<!-- End: Footer -->
+{% endif %}

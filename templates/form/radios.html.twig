@@ -1,0 +1,18 @@
+{#
+@file
+  APEX theme (front-end). Radios form element.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables
+  - attributes: A list of HTML attributes for the wrapper element.
+  - children: The rendered radios.
+
+  @see template_preprocess_radios()
+#}
+{% set classes = [
+    'apex-clear',
+    'form-radios',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>{{ children }}</div>

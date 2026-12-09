@@ -1,0 +1,114 @@
+{#
+@file
+  APEX theme (front-end). Item list override for Layout Builder layouts.
+
+  This template is used for the layout chooser in Layout Builder
+  (theme hook: item_list__layouts).
+
+  Goal:
+  - Keep APEX layouts visually grouped together and listed first.
+  - Clearly separate APEX layouts from core/other layouts.
+
+  Strategy:
+  - Reuse the base item-list.html.twig structure and classes so styling
+    remains consistent.
+  - Split items into two groups based on rendered label:
+    - APEX group: items whose rendered label contains "APEX:".
+    - Core/other group: everything else.
+  - Render the APEX group first with a small label, followed by the
+    remaining layouts with their own label.
+
+  Note:
+  - The actual plugin ordering is already adjusted in
+    apex_layout_builder via plugin_filter_layout_alter() so that all
+    apex_* layouts come first. This template adds a visual grouping on
+    top of that ordering.
+
+  Available variables (same as base template):
+  - items: A list of items. Each item contains:
+    - attributes: HTML attributes to be applied to each list item.
+    - value: The content of the list element.
+  - title: The title of the list.
+  - list_type: The tag for list element ("ul" or "ol").
+  - wrapper_attributes: HTML attributes to be applied to the list wrapper.
+  - attributes: HTML attributes to be applied to the list.
+  - empty: A message to display when there are no items. Allowed value is a
+    string or render array.
+  - context: A list of contextual data associated with the list.
+
+  @see template_preprocess_item_list()
+#}
+
+{# Attach the same library as the base item-list template. #}
+{% if items or empty %}
+  {{ attach_library('apex_theme/item-list') }}
+{% endif %}
+
+{# Apply list_style classes if present. #}
+{% if context.list_style is defined and context.list_style %}
+  {%- set wrapper_attributes = wrapper_attributes.addClass('apex-item-list--' ~ context.list_style) %}
+  {%- set attributes = attributes.addClass('apex-item-list__' ~ context.list_style) %}
+{% endif %}
+
+{% if items or empty -%}
+  {# Split items into APEX layouts and other layouts based on rendered label. #}
+  {% set apex_items = [] %}
+  {% set other_items = [] %}
+
+  {% for item in items %}
+    {# Render once so we can inspect the label text. #}
+    {% set rendered = item.value|render %}
+    {% set text = rendered|striptags %}
+
+    {#
+      Detect APEX layouts by the visible label text, which is always
+      prefixed with \"APEX:\" in the layout title, for example:
+      - \"APEX: One Column\"
+      - \"APEX: Two Column\"
+    #}
+    {% if 'APEX:' in text %}
+      {% set apex_items = apex_items|merge([item|merge({_rendered: rendered})]) %}
+    {% else %}
+      {% set other_items = other_items|merge([item|merge({_rendered: rendered})]) %}
+    {% endif %}
+  {% endfor %}
+
+  <div{{ wrapper_attributes.addClass('item-list', 'apex-clear', 'apex-item-list', 'apex-item-list--layouts') }}>
+    {%- if title is not empty -%}
+      <h3>{{ title }}</h3>
+    {%- endif -%}
+
+    {# APEX layouts group. #}
+    {% if apex_items %}
+      <div class="apex-layouts-group apex-layouts-group--apex">
+        <div class="apex-layouts-group__label">{{ 'APEX layouts'|t }}</div>
+        <{{ list_type }} {{ attributes.addClass('apex-ul') }}>
+          {%- for item in apex_items -%}
+            <li{{ item.attributes.addClass('apex-li-list') }}>
+              {{- item._rendered -}}
+            </li>
+          {%- endfor -%}
+        </{{ list_type }}>
+      </div>
+    {% endif %}
+
+    {# Core / other layouts group. #}
+    {% if other_items %}
+      <div class="apex-layouts-group apex-layouts-group--core">
+        <div class="apex-layouts-group__label">{{ 'Core layouts'|t }}</div>
+        <{{ list_type }} {{ attributes.addClass('apex-ul') }}>
+          {%- for item in other_items -%}
+            <li{{ item.attributes.addClass('core-li-list') }}>
+              {{- item._rendered -}}
+            </li>
+          {%- endfor -%}
+        </{{ list_type }}>
+      </div>
+    {% endif %}
+
+    {# Fallback when there are no items. #}
+    {% if not apex_items and not other_items and empty %}
+      {{- empty -}}
+    {% endif %}
+  </div>
+{%- endif %}

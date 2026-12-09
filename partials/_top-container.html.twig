@@ -1,0 +1,122 @@
+{#
+/**
+ * @file
+ * Top Container region partial (top_first, top_second, top_third).
+ *
+ * Variables:
+ * - page.top_first: First top region content.
+ * - page.top_second: Second top region content.
+ * - page.top_third: Third top region content.
+ * - style__top_first_align: Block alignment class for top first (optional).
+ * - style__top_second_align: Block alignment class for top second (optional).
+ * - style__top_third_align: Block alignment class for top third (optional).
+ * - style__top_first_valign: Vertical alignment class for top first (optional).
+ * - style__top_second_valign: Vertical alignment class for top second (optional).
+ * - style__top_third_valign: Vertical alignment class for top third (optional).
+ * - attributes_top_container: Additional HTML attributes (custom CSS
+ *   classes from theme settings arrive pre-added by apex_style; ARIA
+ *   landmarks added by apex_a11y; animation classes added by
+ *   apex_animation).
+ * - attributes_top_first: Additional HTML attributes for top first
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_top_second: Additional HTML attributes for top second
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_top_third: Additional HTML attributes for top third
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - top_layout: Layout class for the top container.
+ * - width__top_container_fullwidth_on: Boolean for top container (parent) full-width.
+ * - width__top_container_padding_inline_off_on: Boolean for top container (parent) side padding off.
+ * - width__top_container_padding_block_off_on: Boolean for top container (parent) top and bottom padding off.
+ * - width__top_first_padding_inline_off_on: Boolean for top first (child) side padding off.
+ * - width__top_first_padding_block_off_on: Boolean for top first (child) top and bottom padding off.
+ * - width__top_second_padding_inline_off_on: Boolean for top second (child) side padding off.
+ * - width__top_second_padding_block_off_on: Boolean for top second (child) top and bottom padding off.
+ * - width__top_third_padding_inline_off_on: Boolean for top third (child) side padding off.
+ * - width__top_third_padding_block_off_on: Boolean for top third (child) top and bottom padding off.
+ * - width__top_container_gap_off_on: Boolean for top container gap-off mode.
+ */
+#}
+{% set top_first = page.top_first is not empty ? page.top_first : null %}
+{% set top_second = page.top_second is not empty ? page.top_second : null %}
+{% set top_third = page.top_third is not empty ? page.top_third : null %}
+
+{% if top_first or top_second or top_third %}
+
+{% set top_regions = 0 %}
+
+{% if top_first %}
+  {% set top_regions = top_regions + 1 %}
+  {% set top_first_outer_classes = 'apex-region-slot apex-top__slot apex-top__slot--1' ~
+    (style__top_first_valign is defined and style__top_first_valign ? ' ' ~ style__top_first_valign) %}
+  {% set top_first_inner_classes = ['apex-region-slot__inner', 'apex-top__slot-inner', 'apex-top__slot-inner--1', 'apex-fade', style__top_first_align ?? null, width__top_first_padding_inline_off_on ? 'apex-padding-inline-off', width__top_first_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_top_first = attributes_top_first|default(create_attribute()) %}
+{% endif %}
+
+{% if top_second %}
+  {% set top_regions = top_regions + 1 %}
+  {% set top_second_outer_classes = 'apex-region-slot apex-top__slot apex-top__slot--2' ~
+    (style__top_second_valign is defined and style__top_second_valign ? ' ' ~ style__top_second_valign) %}
+  {% set top_second_inner_classes = ['apex-region-slot__inner', 'apex-top__slot-inner', 'apex-top__slot-inner--2', 'apex-fade', style__top_second_align ?? null, width__top_second_padding_inline_off_on ? 'apex-padding-inline-off', width__top_second_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_top_second = attributes_top_second|default(create_attribute()) %}
+{% endif %}
+
+{% if top_third %}
+  {% set top_regions = top_regions + 1 %}
+  {% set top_third_outer_classes = 'apex-region-slot apex-top__slot apex-top__slot--3' ~
+    (style__top_third_valign is defined and style__top_third_valign ? ' ' ~ style__top_third_valign) %}
+  {% set top_third_inner_classes = ['apex-region-slot__inner', 'apex-top__slot-inner', 'apex-top__slot-inner--3', 'apex-fade', style__top_third_align ?? null, width__top_third_padding_inline_off_on ? 'apex-padding-inline-off', width__top_third_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_top_third = attributes_top_third|default(create_attribute()) %}
+{% endif %}
+
+{% set top_active = 'apex-active-' ~ top_regions %}
+
+{% set top_outer_classes = ['apex-container', 'apex-container--multi', 'apex-top', top_active]|filter(c => c) %}
+{% set attributes_top_container = attributes_top_container|default(create_attribute()) %}
+
+{% set top_inner = 'apex-container__inner apex-grid apex-top__inner' ~
+  (top_layout ? ' ' ~ top_layout) ~
+  (width__top_container_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__top_container_padding_block_off_on ? ' apex-padding-block-off') ~
+  (width__top_container_gap_off_on ? ' apex-gap-off') ~
+  (width__top_container_fullwidth_on ? ' apex-full-width') %}
+
+<!-- Start: Top Container -->
+<div id="top-container" {{ attributes_top_container.addClass(top_outer_classes) }}>
+  <div id="top-container-inner" class="{{ top_inner }}"{% if top_grid_columns %} style="--apex-grid-dynamic: {{ top_grid_columns }}"{% endif %}>
+
+    {% if top_first %}
+    <!-- Start: Top container first region -->
+    <div id="top-first" class="{{ top_first_outer_classes }}">
+      <div {{ attributes_top_first.addClass(top_first_inner_classes) }}>
+        {{ top_first }}
+      </div>
+    </div>
+    <!-- End: Top Container First -->
+    {% endif %}
+
+    {% if top_second %}
+    <!-- Start: Top Container Second -->
+    <div id="top-second" class="{{ top_second_outer_classes }}">
+      <div {{ attributes_top_second.addClass(top_second_inner_classes) }}>
+        {{ top_second }}
+      </div>
+    </div>
+    <!-- End: Top Container Second -->
+    {% endif %}
+
+    {% if top_third %}
+    <!-- Start: Top Container Third -->
+    <div id="top-third" class="{{ top_third_outer_classes }}">
+      <div {{ attributes_top_third.addClass(top_third_inner_classes) }}>
+        {{ top_third }}
+      </div>
+    </div>
+    <!-- End: Top Container Third -->
+    {% endif %}
+
+  </div>
+</div>
+<!-- End: Top container -->
+{% endif %}

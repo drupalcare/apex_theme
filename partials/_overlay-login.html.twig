@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Login Overlay region partial.
+ *
+ * This overlay region is initially hidden from screen readers and keyboard
+ * navigation using aria-hidden and inert attributes. JavaScript should toggle
+ * these attributes when the overlay is opened/closed.
+ *
+ * Variables:
+ * - page.overlay_login: Login overlay region content.
+ * - attributes_overlay_login: Additional HTML attributes for the overlay
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - svg_bars: SVG icon for close button.
+ */
+#}
+{% if page.overlay_login %}
+{% if apex_modules.apex_overlay_login %}{{ attach_library('apex_overlay_login/overlay') }}{% endif %}
+{% set attributes_overlay_login = attributes_overlay_login|default(create_attribute()) %}
+<!-- Start: Login Overlay -->
+{# popover="auto" gives native Escape, light-dismiss and the top layer; the UA display:none hides a closed popover from the accessibility tree, so aria-hidden/inert are not needed. #}
+<div id="overlay-login"
+     {{ attributes_overlay_login.addClass(['apex-container', 'apex-region--single', 'apex-overlay', 'apex-overlay-login']) }}
+     popover="auto"
+     role="dialog"
+     aria-label="{{ 'Login form'|t }}"
+     aria-modal="true">
+  <div id="overlay-login-inner" class="apex-container__inner apex-full-width apex-grid apex-grid-1 apex-overlay-login__inner">
+    <div class="apex-overlay-login__panel">
+      <div id="login-button-close" class="apex-svg-button__wrapper apex-overlay-login__trigger apex-overlay-login__trigger--close">
+        <button type="button"
+                class="apex-svg-toggle apex-svg-toggle--close"
+                data-drupal-selector="login-block-button-close-inner"
+                aria-label="{{ 'Close login'|t }}"
+                aria-controls="overlay-login"
+                popovertarget="overlay-login"
+                popovertargetaction="hide">
+          {# svg_bars is a bundled theme partial, not user input. #}
+          <span aria-hidden="true">{{ svg_bars|raw }}</span>
+          <span class="visually-hidden">{{ 'Close login'|t }}</span>
+        </button>
+      </div>
+      {{ page.overlay_login }}
+    </div>
+  </div>
+</div>
+<!-- End: Login Overlay -->
+{% endif %}

@@ -1,0 +1,42 @@
+{#
+  APEX theme (front-end). Breadcrumb trail.
+
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - breadcrumb: Breadcrumb trail items.
+  - apex_modules: Map of enabled APEX modules (keyed by module name).
+  - breadcrumb_scroll_enabled: Whether breadcrumb scroll setting is on.
+
+  Performance: Libraries are attached via lazy loading - only when breadcrumb
+  exists. This ensures CSS is not loaded on pages without breadcrumbs.
+#}
+{% if breadcrumb %}
+{# Lazy load: Only attach library when breadcrumb exists #}
+{{ attach_library('apex_theme/breadcrumb') }}
+{% if apex_modules.apex_breadcrumb and breadcrumb_scroll_enabled %}
+{{ attach_library('apex_breadcrumb/breadcrumb-scroll') }}
+{% endif %}
+  <nav class="breadcrumb apex-block apex-breadcrumb__nav" role="navigation" aria-label="{{ 'Breadcrumb'|t }}">
+    <ul class="apex-ul apex-medium apex-breadcrumb__menu">
+      {% for item in breadcrumb %}
+        <li class="apex-breadcrumb__link">
+          {% if item.text %}
+            {% if item.url %}
+              <a class="apex-breadcrumb__url" href="{{ item.url }}">{{ item.text }}</a>
+            {% else %}
+              <span class="apex-breadcrumb__title">{{ item.text }}</span>
+            {% endif %}
+            {# Add the separator if it's not the last item and the text is not empty. #}
+            {% if not loop.last %}
+              <svg class="apex-icon apex-breadcrumb__sep" viewBox="0 -960 960 960" xmlns="http://www.w3.org/2000/svg">
+                <path d="m504-480-184-184 56-56 240 240-240 240-56-56z"/>
+              </svg>
+            {% endif %}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

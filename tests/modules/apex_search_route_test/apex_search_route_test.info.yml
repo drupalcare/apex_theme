@@ -1,0 +1,6 @@
+name: 'APEX search route test'
+type: module
+description: 'Test-only. Routes /search so a sub-theme test can prove its finder resolves the path through the router. Ships nothing; hidden from the module list.'
+package: Testing
+core_version_requirement: ^11.3 || ^12
+hidden: true

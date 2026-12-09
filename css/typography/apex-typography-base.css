@@ -1,0 +1,287 @@
+/**
+ * @file
+ * APEX Typography - Unified heading and body typography rules.
+ *
+ * Maps heading and body elements to unified CSS variables. This file is
+ * the ONE owner of the heading map: h1 = 4xl, h2 = 3xl, h3 = 2xl, h4 = xl,
+ * h5 = lg, h6 = base (the body). PHP writes only the steps and the body line
+ * height, differently per mode:
+ *
+ * Auto mode (ApexTokenHooks):
+ *   --apex-text-<step>: clamp(...)    (fluid; only when the base or width
+ *                                      differs from apex-tokens.css)
+ *   --apex-heading-margin: var(--apex-space-s)
+ *
+ * Fixed mode (TypographyInlineCssBuilder):
+ *   --apex-text-<step>: 2.441rem      (owner's body x ratio^k, per breakpoint)
+ *   --apex-body-line-height: 1.5      (owner's, or the curve's for the body)
+ *   --apex-heading-margin: 1rem       (owner's body size)
+ *
+ * A heading line height is the body line height times the step's ratio to
+ * the base leading (`--apex-leading-<step>` / `--apex-leading-base`), so it
+ * follows the owner's line height; at the default body line height (the
+ * base leading) it is exactly `--apex-leading-<step>`. The font's x-height
+ * adjustment is applied once, by the heading rules below.
+ *
+ * The map is declared on `body, .apex-page` because a var() resolves where
+ * the custom property is declared: the steps are re-declared on body and on
+ * .apex-page by the setting, so the map is re-declared there too. Every
+ * rendered heading is inside body, so `:root` is not needed (rule 35).
+ *
+ * This file depends on:
+ * - apex-variables.css (font stacks, weights)
+ * - <style data-apex-tokens> or <style data-apex-typography> for values
+ *
+ * The inline var() fallbacks below restate no default this tree declares:
+ *
+ *   --apex-font-heading, inherit          a chain to a keyword, not a value
+ *                                         copy. The verticals feed the
+ *                                         variable; when none does, headings
+ *                                         inherit.
+ *   --apex-font-title, var(--apex-font-heading, inherit)
+ *                                         apex_font owns it
+ *                                         (apex_font/assets/css/base/
+ *                                         variables.css:37); this stands in
+ *                                         while apex_font is off.
+ *
+ * `--apex-font-lh-adjust` carries no fallback (rule 34): its default, 1, is
+ * declared once on `:root` in css/base/apex-tokens.css.
+ *
+ * The `--apex-*: value` lines in the mode table above are documentation, not
+ * declarations.
+ *
+ * Why `@layer apex.tokens`, not un-layered and not apex.base:
+ *
+ * 1. A theme default must be losable. The heading `font-family` and
+ *    `font-weight` below are defaults, so a module or a vertical must be able
+ *    to outrank them.
+ * 2. APEX module CSS sits above every theme rung. `apex.base` would put this
+ *    level with `apex_font`'s own `h1,h2,h3` rule and let source order
+ *    decide, and Drupal loads theme CSS after module CSS, so the theme would
+ *    win by accident. `apex.tokens` is below `apex.base`, so `apex_font`
+ *    wins on purpose.
+ *
+ * Un-layered would be a silent veto, since un-layered CSS beats every layered
+ * rule at any specificity: `apex_typography`'s Page Title Font Size setting
+ * would be inert, and the bare `h3` rule below would beat
+ * `search-result.css`'s `.apex-search-result__title`.
+ *
+ * Parse order is satisfied by the library chain: `apex_theme/typography` ->
+ * `variables` -> `tokens` -> `normalize` -> `apex/layers`, which declares the
+ * ladder at `css.base` weight -1000.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.tokens {
+
+/* ==========================================================================
+   HEADINGS - The heading map (sizes from the steps, line heights from body)
+   ========================================================================== */
+
+body,
+.apex-page {
+  --apex-h1-font-size: var(--apex-text-4xl);
+  --apex-h2-font-size: var(--apex-text-3xl);
+  --apex-h3-font-size: var(--apex-text-2xl);
+  --apex-h4-font-size: var(--apex-text-xl);
+  --apex-h5-font-size: var(--apex-text-lg);
+  --apex-h6-font-size: var(--apex-text-base);
+  --apex-h1-line-height: calc(
+    var(--apex-body-line-height) * var(--apex-leading-4xl)
+    / var(--apex-leading-base)
+  );
+  --apex-h2-line-height: calc(
+    var(--apex-body-line-height) * var(--apex-leading-3xl)
+    / var(--apex-leading-base)
+  );
+  --apex-h3-line-height: calc(
+    var(--apex-body-line-height) * var(--apex-leading-2xl)
+    / var(--apex-leading-base)
+  );
+  --apex-h4-line-height: calc(
+    var(--apex-body-line-height) * var(--apex-leading-xl)
+    / var(--apex-leading-base)
+  );
+  --apex-h5-line-height: calc(
+    var(--apex-body-line-height) * var(--apex-leading-lg)
+    / var(--apex-leading-base)
+  );
+  --apex-h6-line-height: var(--apex-body-line-height);
+}
+
+/* ==========================================================================
+   HEADINGS - Structural rules
+   ========================================================================== */
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--apex-font-heading, inherit);
+  font-weight: var(--apex-font-bold);
+  margin-block-start: 0;
+  margin-block-end: var(--apex-heading-margin);
+}
+
+h6 { font-weight: var(--apex-font-semibold); }
+
+/* Page title uses optional title font stack.
+
+   The fallback is kept on purpose and is not a duplicated default.
+   `--apex-font-title` is owned by `apex_font`, which declares it as `inherit`
+   in its own `@layer apex.tokens` (assets/css/base/variables.css:37) and
+   overwrites it at runtime. With that module disabled nothing declares it,
+   so this fallback is all that stands between a page title and an unstyled
+   font stack. A competing default here would put two owners in the same
+   layer, decided by stylesheet order. `var(--apex-font-heading, ...)` rather
+   than bare `inherit` so a title with no font of its own follows the
+   headings, not the body text. */
+.page-title {
+  font-family: var(--apex-font-title, var(--apex-font-heading, inherit));
+}
+
+/* ==========================================================================
+   HEADINGS - Unified sizing (same variables, mode sets the steps via PHP)
+
+   `--apex-font-lh-adjust` has no inline fallback. Its default, 1, is
+   declared on `:root` in css/base/apex-tokens.css, so the `calc()` stays
+   valid with `apex_font` off. `apex_font` writes the x-height ratio at
+   runtime onto `:root` in `@layer apex.base` (FontTypographyBuilder.php,
+   injected by ApexFontHooks.php:100), which outranks that default, so the
+   theme declaration never decides against an owner's font.
+   ========================================================================== */
+
+h1 {
+  font-size: var(--apex-h1-font-size);
+  line-height: calc(
+    var(--apex-h1-line-height) * var(--apex-font-lh-adjust)
+  );
+}
+
+/* The hero channel: a hero heading is a multiple of the h1 size, so it
+   follows the typography setting. The factor's default (1) is declared on
+   `.apex-hero` in css/base/apex-tokens.css. */
+.apex-hero h1 {
+  font-size: calc(var(--apex-h1-font-size) * var(--apex-hero-title-scale));
+}
+
+h2 {
+  font-size: var(--apex-h2-font-size);
+  line-height: calc(
+    var(--apex-h2-line-height) * var(--apex-font-lh-adjust)
+  );
+}
+
+h3 {
+  font-size: var(--apex-h3-font-size);
+  line-height: calc(
+    var(--apex-h3-line-height) * var(--apex-font-lh-adjust)
+  );
+}
+
+h4 {
+  font-size: var(--apex-h4-font-size);
+  line-height: calc(
+    var(--apex-h4-line-height) * var(--apex-font-lh-adjust)
+  );
+}
+
+h5 {
+  font-size: var(--apex-h5-font-size);
+  line-height: calc(
+    var(--apex-h5-line-height) * var(--apex-font-lh-adjust)
+  );
+}
+
+h6 {
+  font-size: var(--apex-h6-font-size);
+  line-height: calc(
+    var(--apex-h6-line-height) * var(--apex-font-lh-adjust)
+  );
+}
+
+/* ==========================================================================
+   Accessibility: Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  /* No animations or transitions in typography. */
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast adjustments needed for heading sizes. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-color adjustments needed for heading sizes. */
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    page-break-after: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+} /* end @layer apex.tokens */
+
+/* ==========================================================================
+   TYPE UTILITIES - classes an editor or a vertical puts on text
+
+   Styling, not defaults, so they sit in `apex.components` (a module rule can
+   still outrank them by layer order). They are not inside the tokens layer
+   above because a bare element rule from a component would beat them there.
+   The values are the sizes and colors the sites already use; the letter
+   spacing and the link gap stay as literals because no token has those values.
+   ========================================================================== */
+
+@layer apex.components {
+  .apex-page .lede {
+    font-size: var(--apex-text-lg);
+    max-width: 38em;
+  }
+
+  .apex-page .kicker {
+    font-size: var(--apex-text-xs);
+    font-weight: var(--apex-font-bold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--r-text);
+  }
+
+  .apex-page a.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: var(--apex-font-bold);
+    text-decoration: none;
+  }
+
+  .apex-page a.more:hover {
+    text-decoration: underline;
+  }
+
+  .apex-page .pull {
+    font-family: var(--apex-font-heading);
+    font-size: var(--apex-text-xl);
+    line-height: var(--apex-leading-tight);
+    color: var(--r-text);
+    max-width: 24em;
+  }
+}

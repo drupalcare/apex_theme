@@ -1,0 +1,77 @@
+################################################################################
+# GitLab CI for APEX Theme on drupal.org.
+#
+# The gates must run for someone who is not on the maintainer's machine, so
+# the theme carries its own CI rather than relying on the harness root's
+# vendor/, rulesets and PHPStan baseline.
+#
+# Deliberately not copied from modules/apex/.gitlab-ci.yml:
+#
+#   - `_STYLELINT_EXTRA: --config-basedir` IS required here. The theme ships a
+#     .stylelintrc.json, so the job leaves STYLELINT_CONFIG empty and stylelint
+#     discovers ours; its `extends: stylelint-config-standard` cannot resolve
+#     on a d.o. checkout (it looks only in the config's directory, the cwd and
+#     global node_modules) and the job dies exit 78, ConfigurationError. The
+#     config is shipped because core's own .stylelintrc.json contradicts three
+#     project rules: `layer-name-pattern` rejects the `@layer apex.*` ladder,
+#     `unit-allowed-list` has no print units so the mandatory `@media print`
+#     block's 11pt errors, and `value-keyword-case` demands `sRGB` where every
+#     APEX file says `srgb`.
+#
+#   - `_CSPELL_IGNORE_PATHS` for vendored fonts: this theme vendors no
+#     third-party assets, so an ignore list would misdescribe the tree.
+#
+# Shape: the three upstream includes, no pinned template ref, no PHP or core
+# version, no command overrides; the upstream jobs find phpcs.xml and
+# phpstan.neon at the project root, and this theme ships both.
+# https://www.drupal.org/docs/develop/git/using-gitlab-to-contribute-to-drupal/gitlab-ci
+################################################################################
+
+include:
+  - project: $_GITLAB_TEMPLATES_REPO
+    ref: $_GITLAB_TEMPLATES_REF
+    file:
+      - '/includes/include.drupalci.main.yml'
+      - '/includes/include.drupalci.variables.yml'
+      - '/includes/include.drupalci.workflows.yml'
+
+variables:
+  # Both ends of `core_version_requirement: ^11.3 || ^12` get exercised.
+  #
+  # Two switches per variant: `OPT_IN_TEST_*` decides whether the job is
+  # created; `_AUTORUN_*` decides whether it runs by itself. The DA template
+  # defaults every _AUTORUN_ except _AUTORUN_CURRENT to 'none', so opting in
+  # alone creates jobs that never run, leaving the ^12 end uncovered.
+  OPT_IN_TEST_PREVIOUS_MINOR: 1
+  _AUTORUN_PREVIOUS_MINOR: 'all'
+  OPT_IN_TEST_NEXT_MINOR: 1
+  _AUTORUN_NEXT_MINOR: 'all'
+  OPT_IN_TEST_NEXT_MAJOR: 1
+  _AUTORUN_NEXT_MAJOR: 'all'
+  OPT_IN_TEST_MAX_PHP: 1
+  _AUTORUN_MAX_PHP: 'all'
+  _PHPUNIT_CONCURRENT: '1'
+
+  # twig-cs-fixer is skipped upstream by default and cannot run today: the job
+  # requires core/.twig-cs-fixer.php, which exists only in Drupal 11.5+, and
+  # CORE_STABLE is 11.4.5 (the job exits 1 "This job can only be run for
+  # Drupal Core versions 11.5+"). Revisit when 11.5 is stable; the
+  # repository's pre-commit hook gates the theme's Twig meanwhile.
+  SKIP_TWIG_CS_FIXER: '1'
+  # Required for stylelint to load this project's config; see the header.
+  _STYLELINT_EXTRA: '--config-basedir $CI_PROJECT_DIR/$_WEB_ROOT/core'
+
+  ##############################################################################
+  # FAILURE POLICY. Every upstream lint job ends `allow_failure: true`, so left
+  # alone a red job still yields a green pipeline.
+  #
+  # Binding: phpcs and phpstan, green against the configs that ship
+  # (phpcs.xml; phpstan.neon at level 6, no baseline), so a red one is a real
+  # regression.
+  #
+  # Advisory: stylelint, eslint and cspell have never run against
+  # drupal.org's toolchain for this theme. Tighten each to '0' as its first
+  # green pipeline lands.
+  ##############################################################################
+  _PHPCS_ALLOW_FAILURE: '0'
+  _PHPSTAN_ALLOW_FAILURE: '0'

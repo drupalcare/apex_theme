@@ -1,0 +1,31 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - apex_overlay_login
+  theme:
+    - apex_theme
+id: apex_theme_loginoverlay
+theme: apex_theme
+region: overlay_login
+weight: 0
+provider: null
+plugin: apex_overlay_login
+settings:
+  id: apex_overlay_login
+  label: 'Login Overlay'
+  label_display: '0'
+  provider: apex_overlay_login
+  use_menu_login_link: true
+  trigger_text: Login
+  custom_triggers: ''
+  animation_duration: 300
+  close_on_escape: true
+  close_on_outside_click: true
+  focus_trap: true
+  announce_to_screen_readers: true
+  return_focus_on_close: true
+  overlay_color: '#000000'
+  overlay_opacity: 50
+  panel_max_width: 450
+visibility: {  }

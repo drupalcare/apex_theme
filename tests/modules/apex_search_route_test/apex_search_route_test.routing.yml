@@ -1,0 +1,7 @@
+apex_search_route_test.search:
+  path: '/search'
+  defaults:
+    _controller: '\Drupal\apex_search_route_test\Controller\SearchRouteTestController::page'
+    _title: 'Search'
+  requirements:
+    _access: 'TRUE'

@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Title region partial.
+ *
+ * Variables:
+ * - page.title: Page title region content.
+ * - attributes_title: Additional HTML attributes for the title (custom
+ *   CSS classes from theme settings arrive pre-added by apex_style).
+ * - is_front: Whether the current page is the front page.
+ * - width__title_fullwidth_on: Boolean for full-width mode.
+ * - width__title_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__title_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.title and not is_front %}
+{% set title_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-fade apex-title__inner' ~
+  (width__title_fullwidth_on ? ' apex-full-width') ~
+  (width__title_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__title_padding_block_off_on ? ' apex-padding-block-off') %}
+{#
+  A landmark, because the page's h1 lives here and nothing else claims it: the
+  title region is a sibling of <main>, so the h1 would belong to no landmark
+  (axe `region` rule). role="region" with a name follows the pattern
+  apex_a11y uses for the hero, highlight, top, bottom and footer containers,
+  but is always on since a page title is not optional; `title` arguably
+  belongs in ARIA_REGION_LANDMARKS. The h1 is not moved inside <main>: the
+  title is a full-width band in the page grid and reparenting it would change
+  every theme's layout.
+#}
+{% set attributes_title = attributes_title|default(create_attribute()) %}
+<!-- Start: Title -->
+<div id="title" {{ attributes_title.addClass(['apex-container', 'apex-region--single', 'apex-title']) }} role="region" aria-label="{{ 'Page title'|t }}">
+  <div id="title-inner" class="{{ title_inner_classes }}">
+    {{ page.title }}
+  </div>
+</div>
+<!-- End: Title -->
+{% endif %}

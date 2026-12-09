@@ -1,0 +1,113 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - apex_social
+  theme:
+    - apex_theme
+id: apex_theme_socialicons
+theme: apex_theme
+region: nav_footer
+weight: 0
+provider: null
+plugin: apex_social_icons
+settings:
+  id: apex_social_icons
+  label: 'Social Icons'
+  label_display: '0'
+  provider: apex_social
+  social__links:
+    facebook:
+      platform: facebook
+      url: 'https://www.facebook.com/flashwebcenter'
+      weight: 0
+      enabled: true
+    twitter:
+      platform: twitter
+      url: 'https://x.com/flashwebcenter'
+      weight: 1
+      enabled: true
+    bluesky:
+      platform: bluesky
+      url: 'https://bsky.app/profile/alaahaddad.bsky.social'
+      weight: 2
+      enabled: true
+    linkedin:
+      platform: linkedin
+      url: 'https://www.linkedin.com/company/flash-web-center'
+      weight: 3
+      enabled: true
+    instagram:
+      platform: instagram
+      url: 'https://www.instagram.com/flashwebcenter'
+      weight: 4
+      enabled: true
+    youtube:
+      platform: youtube
+      url: 'https://www.youtube.com/user/flashwebcenter'
+      weight: 5
+      enabled: true
+    pinterest:
+      platform: pinterest
+      url: 'https://www.pinterest.com/alaahaddad'
+      weight: 6
+      enabled: true
+    mastodon:
+      platform: mastodon
+      url: 'https://mastodon.social/deck/@flashwebcenter'
+      weight: 7
+      enabled: true
+    threads:
+      platform: threads
+      url: 'https://www.drupal.org/u/flashwebcenter'
+      weight: 8
+      enabled: false
+    tiktok:
+      platform: tiktok
+      url: 'https://www.tiktok.com/@flashwebcenter'
+      weight: 9
+      enabled: true
+    reddit:
+      platform: reddit
+      url: 'https://www.reddit.com/user/flashwebcenter/'
+      weight: 10
+      enabled: true
+    whatsapp:
+      platform: whatsapp
+      url: ''
+      weight: 11
+      enabled: false
+    telegram:
+      platform: telegram
+      url: ''
+      weight: 12
+      enabled: false
+    snapchat:
+      platform: snapchat
+      url: ''
+      weight: 13
+      enabled: false
+    drupal:
+      platform: drupal
+      url: 'https://www.drupal.org/u/flashwebcenter'
+      weight: 14
+      enabled: true
+    rss:
+      platform: rss
+      url: '/rss.xml'
+      weight: 15
+      enabled: true
+    email:
+      platform: email
+      url: '/#email'
+      weight: 16
+      enabled: false
+  social__size: medium
+  social__color_mode: brand
+  social__custom_color: ''
+  social__shape: circle
+  social__fill: none
+  social__hover: scale
+  social__entrance: none
+  social__tooltip_on: false
+visibility: {  }

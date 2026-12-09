@@ -1,0 +1,58 @@
+{#
+@file
+  APEX theme (front-end). Maintenance page (site offline).
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  The page prints the same `#apex-page` / `.apex-page` wrapper as
+  page.html.twig. Every APEX base, form and typography rule is scoped to
+  `.apex-page` on purpose: the theme styles no `body` or `:root` beyond
+  tokens, so the admin toolbar and off-canvas UI that core prints on a
+  front-end page stay untouched. Without the wrapper this page got none of
+  those rules (browser defaults on an offline site).
+
+  Core renders this page through BareHtmlPageRenderer, which attaches the
+  active theme's libraries but runs no module hook_page_attachments(), so
+  the scheme palette and owner settings are absent here and colors fall
+  back to the browser's.
+
+  Status messages arrive in `page.highlighted` (core's key, set in
+  BareHtmlPageRenderer::renderBarePage()), not `page.highlight`.
+
+  @see template_preprocess_maintenance_page()
+  @see \Drupal\Core\Render\BareHtmlPageRenderer::renderBarePage()
+#}
+{{ attach_library('apex_theme/maintenance-page') }}
+<div id="apex-page" class="apex-page apex-maintenance">
+  <header class="apex-maintenance__header">
+    {% if logo %}
+      <a class="apex-maintenance__logo" href="{{ front_page }}" title="{{ 'Home'|t }}" rel="home">
+        <img src="{{ logo }}" alt="{{ 'Home'|t }}"/>
+      </a>
+    {% endif %}
+    {% if site_name or site_slogan %}
+      <div class="apex-maintenance__branding">
+        {% if site_name %}
+          <a class="apex-maintenance__site-name" href="{{ front_page }}" title="{{ 'Home'|t }}" rel="home">{{ site_name }}</a>
+        {% endif %}
+        {% if site_slogan %}
+          <p class="apex-maintenance__slogan">{{ site_slogan }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+  <main class="apex-maintenance__main">
+    <a id="main-content" tabindex="-1"></a>
+    {% if title %}
+      <h1 class="apex-maintenance__title">{{ title }}</h1>
+    {% endif %}
+    {% if page.highlighted %}
+      <div class="apex-maintenance__messages">
+        {{ page.highlighted }}
+      </div>
+    {% endif %}
+    <div class="apex-maintenance__content">
+      {{ page.content }}
+    </div>
+  </main>
+</div>

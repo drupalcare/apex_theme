@@ -1,0 +1,103 @@
+{#
+@file
+  APEX theme (front-end). Status messages with ARIA live regions.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Displays status, error, and warning messages, grouped by type.
+
+  Available variables:
+  - message_list: List of messages to be displayed, grouped by type.
+  - status_headings: List of all status types.
+  - attributes: HTML attributes for the element, including:
+  - class: HTML classes.
+  - apex_modules: Map of enabled APEX modules (keyed by module name).
+  - apex_toast_enabled: TRUE when apex_toast module converts messages to toasts.
+  - apex_msg_design_library: the chosen message design library, set by
+    apex_form only (so set means apex_form is enabled and the theme is APEX).
+  - apex_msg_dark_library: the Dark add-on library, set by apex_form only
+    when Dark is on.
+
+  Performance: Library is attached via lazy loading - only when messages exist.
+#}
+{% if message_list %}
+{# Lazy load: Only attach library when messages exist #}
+{{ attach_library('apex_theme/messages') }}
+{# Design and Dark: lazy, only when apex_form passed them (module check). #}
+{% if apex_msg_design_library is defined and apex_msg_design_library %}
+{{ attach_library(apex_msg_design_library) }}
+{% endif %}
+{% if apex_msg_dark_library is defined and apex_msg_dark_library %}
+{{ attach_library(apex_msg_dark_library) }}
+{% endif %}
+{% endif %}
+{% set _wrapper_attr = attributes is defined ? attributes : create_attribute() %}
+{% if apex_toast_enabled is defined and apex_toast_enabled %}
+  {% set _wrapper_attr = _wrapper_attr.addClass('visually-hidden') %}
+{% endif %}
+<div{{ _wrapper_attr.addClass('messages-list') }} data-drupal-messages>
+  <div class="messages__wrapper layout-container">
+    {% for type, messages in message_list %}
+      {%
+        set classes = [
+          'apex-clear',
+          'messages-list__item',
+          'apex-message',
+          'apex-message--' ~ type,
+          'messages',
+          'messages--' ~ type,
+        ]
+      %}
+      {#
+        Configure ARIA live region attributes based on message type.
+        - Errors/warnings: assertive (interrupts immediately)
+        - Status/info: polite (waits for natural pause)
+        - All types: atomic=true (announces complete message)
+      #}
+      {% set is_critical = type in ['error', 'warning'] %}
+      {% set role = is_critical ? 'alert' : 'status' %}
+      {% set aria_live = is_critical ? 'assertive' : 'polite' %}
+      {% set heading_id = 'msg-heading-' ~ type ~ '-' ~ loop.index %}
+
+      {# Create fresh attributes object to avoid cross-iteration bleed. #}
+      {% set msg_attributes = create_attribute()
+        .addClass(classes)
+        .setAttribute('data-drupal-selector', 'messages')
+        .setAttribute('role', role)
+        .setAttribute('aria-live', aria_live)
+        .setAttribute('aria-atomic', 'true')
+        .setAttribute('aria-relevant', 'additions text')
+      %}
+
+      {# Add aria-labelledby if heading exists - MUST be before rendering div. #}
+      {% if status_headings[type] %}
+        {% set msg_attributes = msg_attributes.setAttribute('aria-labelledby', heading_id) %}
+      {% endif %}
+
+      <div{{ msg_attributes }}>
+        <div class="messages__container" data-drupal-selector="messages-container">
+          {% if status_headings[type] %}
+            <div class="messages__header">
+              <h2 class="visually-hidden" id="{{ heading_id }}">{{ status_headings[type] }}</h2>
+              {# Decorative: the glyph is a Google Material SVG file drawn by
+                 css/components/messages.css (mask-image on ::before, picked
+                 by the apex-message--{type} class). No inline SVG markup. #}
+              <div class="messages__icon" aria-hidden="true"></div>
+            </div>
+          {% endif %}
+          <div class="messages__content">
+            {% if messages|length > 1 %}
+              <ul class="messages__list">
+                {% for message in messages %}
+                  <li class="messages__item">{{ message }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              {{ messages|first }}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

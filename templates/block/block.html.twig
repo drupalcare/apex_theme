@@ -1,0 +1,46 @@
+{#
+  APEX theme (front-end). Override to display a block.
+
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - plugin_id: The ID of the block implementation.
+  - label: The configured label of the block if visible.
+  - configuration: A list of the block's configuration values.
+  - in_preview: Whether the plugin is being rendered in preview mode.
+  - content: The content of this block.
+  - attributes: HTML attributes for the main container.
+  - title_attributes: Attributes for the main title tag.
+  - title_prefix: Output before the main title.
+  - title_suffix: Output after the main title.
+
+  @see template_preprocess_block()
+#}
+
+{% set classes = [
+    'apex-clear',
+    'apex-block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+
+<section{{ attributes.addClass(classes) }}>
+  {% if block__title_visibility_enabled %}
+    {# Use new conditional logic with visibility control. #}
+    {# twig-hygiene: context-needed: block-title reads title_attributes, configuration, heading_id, title_prefix/suffix from the block template scope. #}
+    {{ include('@apex_theme/templates/block/block-title.html.twig') }}
+  {% else %}
+    {# Use fallback title output for sites not using visibility setting. #}
+    {{ title_prefix }}
+    {% if label %}
+      <h2{{ title_attributes.addClass('apex-block-title') }}>{{ label }}</h2>
+    {% endif %}
+    {{ title_suffix }}
+  {% endif %}
+
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</section>

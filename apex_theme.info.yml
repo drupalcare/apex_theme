@@ -1,0 +1,142 @@
+name: APEX Theme
+description: 'Provides a minimal base theme for Drupal 11.3+ focused on front-end presentation. It adds region structure and settings powered by APEX modules. Admin UI theming is not the focus; enable apex and its sub-modules for full functionality.'
+package: APEX
+type: theme
+base theme: false
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+
+# Module dependencies for APEX theme functionality.
+# Core's ThemeInstaller and the Appearance page refuse the install while any
+# of these is missing (MissingDependencyException). `drush theme:install`
+# installs them first, as do `drush apex:install` and the recipes.
+# Uninstalling any listed module requires uninstalling the theme first.
+# Declared as bare module names (not `project:module` form): core's
+# ModuleRequiredByThemesUninstallValidator matches these against the raw
+# dependency strings, so `apex:apex` would never match and the "uninstall
+# the theme first" guard below would silently do nothing.
+dependencies:
+  # Core infrastructure.
+  - apex
+  - apex_theme_settings
+  # Design system (layout, sizing, colors, fonts).
+  - apex_layout
+  - apex_width
+  - apex_typography
+  - apex_color
+  - apex_color_editor
+  - apex_font
+  - apex_schemes
+  # UI controls (style, form, display, menu).
+  - apex_style
+  - apex_form
+  - apex_menu
+  - apex_display
+  # Accessibility and navigation.
+  - apex_a11y
+  - apex_breadcrumb
+  - apex_off_canvas
+  # Overlays.
+  - apex_overlay_search
+  - apex_overlay_login
+  # Footer features.
+  - apex_copyright
+  - apex_social
+  # UX enhancements.
+  - apex_back_to_top
+  # Blocks (title visibility, per-block CSS classes).
+  - apex_block
+  # No core `search` dependency, deliberately. The theme's only search
+  # placement is config/optional/block.block.apex_theme_searchoverlay.yml,
+  # which declares its own module dependency (`apex_search`); core's
+  # ConfigInstaller::installOptionalConfig() skips optional config with unmet
+  # dependencies (ConfigInstaller.php:219). A hard dependency would also make
+  # the theme uninstallable on Drupal 12, where Search moves to contrib.
+
+# Global libraries attached to all pages.
+# Core's progress CSS is dropped: core/misc/components/progress.module.css is
+# un-layered, and an un-layered declaration beats every layered one regardless
+# of specificity, so its hardcoded values defeat APEX tokens (bar width and
+# color, track background and height, description color, floats).
+# `libraries-override` removes the file rather than fighting it with
+# `!important`. css/components/progress-bar.css must therefore cover the whole
+# set core's file covered (.progress, __track, __bar, __description,
+# __percentage, --small); DroppedCoreCssIsCoveredDriftTest pins both halves.
+# This applies only while apex_theme or a sub-theme is active; admin themes
+# keep core's file.
+libraries-override:
+  core/drupal.progress:
+    css:
+      component:
+        misc/components/progress.module.css: false
+
+  # Same defect: core's un-layered `user.module.css` sets gray backgrounds on
+  # `.password-strength__meter` and `__indicator` that beat `apex_form`'s
+  # `var(--r-border)` and `var(--r-link)`. `apex-form-elements.css` already
+  # styles the `.password-strength` set.
+  user/drupal.user:
+    css:
+      component:
+        css/user.module.css: false
+
+  # Same defect: core's un-layered `misc/vertical-tabs.css` paints the
+  # selected tab title `#000` (dark on dark under a dark scheme, bug 6d) and
+  # lays the tabs out with physical floats and margins that beat
+  # `apex_form`'s layered flex layout. `apex-form-elements.css` styles the
+  # whole `.vertical-tabs` set.
+  core/drupal.vertical-tabs:
+    css:
+      component:
+        misc/vertical-tabs.css: false
+
+libraries:
+  - apex_theme/global
+
+# Core popups (jQuery UI dialogs): loaded only when a popup opens. Sub-themes
+# inherit it (core merges a base theme's libraries-extend). Core's jQuery UI
+# theme.css is deliberately NOT removed: autocomplete needs it.
+libraries-extend:
+  core/drupal.dialog:
+    - apex_theme/core-dialog
+
+# Regions - organized by page layout order
+regions:
+  # Overlay regions
+  overlay_search: 'Overlay Search'
+  overlay_login: 'Overlay Login'
+
+  # Pre-content regions
+  highlight: 'Highlight'
+  header: 'Header'
+  nav_primary: 'Primary Navigation'
+  nav_offcanvas: 'Off-Canvas Navigation'
+  hero: 'Hero'
+  top_first: 'Top First'
+  top_second: 'Top Second'
+  top_third: 'Top Third'
+  messages: 'Messages'
+  title: 'Title'
+  breadcrumb: 'Breadcrumb'
+
+  # Content regions
+  content_above: 'Content Above'
+  sidebar_first: 'Sidebar First'
+  content: 'Content'
+  sidebar_second: 'Sidebar Second'
+  content_below: 'Content Below'
+
+  # Post-content regions
+  bottom_first: 'Bottom First'
+  bottom_second: 'Bottom Second'
+  bottom_third: 'Bottom Third'
+  bottom_fourth: 'Bottom Fourth'
+
+  # Footer regions
+  footer_first: 'Footer First'
+  footer_second: 'Footer Second'
+  footer_third: 'Footer Third'
+  nav_footer: 'Footer Navigation'
+  copyright: 'Copyright'
+
+  # Utility
+  hidden: 'Hidden'

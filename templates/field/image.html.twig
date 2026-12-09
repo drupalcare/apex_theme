@@ -1,0 +1,24 @@
+{#
+@file
+  APEX theme (front-end). Image formatter.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - attributes: HTML attributes for the img tag.
+  - style_name: (optional) The name of the image style applied.
+
+  Accessibility note:
+  Alt text is provided by the preprocess layer (Drupal core's
+  template_preprocess_image) and passed via the `attributes` variable.
+  Authors set alt text on the image field widget; no additional handling
+  is needed in this template.
+
+  @see template_preprocess_image()
+#}
+{% set classes = [
+  'apex-image',
+  style_name ? 'image-style-' ~ style_name|clean_class,
+]
+%}
+<img{{ attributes.addClass(classes) }} />

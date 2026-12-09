@@ -1,0 +1,31 @@
+{#
+@file
+  APEX theme (front-end). Progress bar.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Note that the core Batch API uses this only for non-JavaScript batch jobs.
+
+  Available variables:
+  - label: The label of the working task.
+  - percent: The percentage of the progress.
+  - message: A string containing information to be displayed.
+
+  Performance: Library is attached via lazy loading - only when progress bar exists.
+#}
+{# Lazy load: Only attach library when progress bar exists #}
+{{ attach_library('apex_theme/progress-bar') }}
+{#
+  The percentage is published as a custom property, not a width: it is a
+  design input read by `css/components/progress-bar.css`, and only reaches the
+  bar because `apex_theme.info.yml` drops core's un-layered
+  `progress.module.css`. The two halves are one mechanism.
+#}
+<div class="apex-clear progress" data-drupal-progress style="--apex-progress-percent: {{ percent }}%;">
+  {% if label %}
+    <div class="progress__label">{{ label }}</div>
+  {% endif %}
+  <div class="progress__track"><div class="apex-clear progress__bar"></div></div>
+  <div class="progress__percentage">{{ percent }}%</div>
+  <div class="progress__description">{{ message }}</div>
+</div>

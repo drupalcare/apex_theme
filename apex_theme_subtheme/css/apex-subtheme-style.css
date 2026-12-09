@@ -1,0 +1,50 @@
+/**
+ * @file
+ * APEX Sub-theme custom styles.
+ *
+ * Write every rule inside an APEX layer, as the shipped verticals do.
+ * Un-layered CSS would beat the modules' CSS at any specificity, including
+ * the site owner's scheme, region colors and region backgrounds.
+ *
+ *     @layer apex.components {
+ *       .apex-header { background: var(--r-background); }
+ *     }
+ *
+ * See `docs/architecture/css-cascade-layers.md` for the layer order and the
+ * `!important` reversal caveat.
+ *
+ * Region color variables (15 per region, set by apex_schemes / apex_color on
+ * the region selector and inherited by descendants):
+ *   --r-background              Region background color.
+ *   --r-text                    Body text color.
+ *   --r-heading                 Heading color (h1–h3).
+ *   --r-link                    Link text color.
+ *   --r-link-hover              Link text hover color.
+ *   --r-border                  Border color.
+ *   --r-form-background         Form input background color.
+ *   --r-menu-text               Menu link text color.
+ *   --r-menu-text-hover         Menu link hover text color.
+ *   --r-menu-background         Menu link background color.
+ *   --r-menu-background-hover   Menu link hover background color.
+ *   --r-button-text             Button text color.
+ *   --r-button-text-hover       Button hover text color.
+ *   --r-button-background       Button background color.
+ *   --r-button-background-hover Button hover background color.
+ *
+ * Use these variables, not raw hex, so the sub-theme respects the admin's
+ * scheme and region-color choices.
+ *
+ * Each region has an id matching its machine name and a `.apex-<hyphenated>`
+ * class; the authoritative list is `modules/apex/config/install/apex.regions.yml`.
+ *
+ * Base typography default (`apex.base` is below generated CSS, so the
+ * owner's settings still win):
+ *
+ *   @layer apex.base {
+ *     .site-branding__name {
+ *       font-family: 'Acme Display', sans-serif;
+ *     }
+ *   }
+ */
+
+/* Add your custom CSS below this line. */

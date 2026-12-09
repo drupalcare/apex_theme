@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Content Above region partial.
+ *
+ * Variables:
+ * - page.content_above: Content above region content.
+ * - attributes_content_above: Additional HTML attributes for the region
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style; ARIA landmarks from apex_a11y when enabled).
+ * - width__content_above_fullwidth_on: Boolean for full-width mode.
+ * - width__content_above_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__content_above_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.content_above %}
+{% set content_above_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-content-above__inner' ~
+  (width__content_above_fullwidth_on ? ' apex-full-width') ~
+  (width__content_above_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__content_above_padding_block_off_on ? ' apex-padding-block-off') %}
+{% set attributes_content_above = attributes_content_above|default(create_attribute()) %}
+<!-- Start: Content Above -->
+<div id="content-above" {{ attributes_content_above.addClass(['apex-container', 'apex-region--single', 'apex-content-above']) }}>
+  <div id="content-above-inner" class="{{ content_above_inner_classes }}">
+    {{ page.content_above }}
+  </div>
+</div>
+<!-- End: Content Above -->
+{% endif %}

@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Primary Navigation region partial.
+ *
+ * Variables:
+ * - page.nav_primary: Primary navigation region content.
+ * - attributes_nav_primary: Additional HTML attributes for the navigation
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - aria_label_nav_primary: Custom ARIA label from theme settings (optional).
+ * - enabled_skip_links.skip_navigation_content: Whether to show skip link anchor.
+ * - width__nav_primary_fullwidth_on: Boolean for full-width mode.
+ * - width__nav_primary_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__nav_primary_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.nav_primary %}
+{% set nav_primary_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-nav-primary__inner' ~
+  (width__nav_primary_fullwidth_on ? ' apex-full-width') ~
+  (width__nav_primary_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__nav_primary_padding_block_off_on ? ' apex-padding-block-off') %}
+{#
+  A layout container that becomes a landmark only when the owner names one.
+
+  The menu block it contains is itself <nav aria-labelledby="…-menu"> over a
+  visually-hidden h2 "Main navigation", so an unconditional wrapper
+  <div role="navigation" aria-label="Main Navigation"> nested two landmarks
+  whose names differ only in case (axe landmark-unique). The block keeps the
+  landmark, as in _breadcrumb.html.twig.
+
+  It is gated rather than dropped because the region is owner-configurable:
+  apex_a11y's ARIA_SEMANTIC_LABELS carries 'aria_label_nav_primary'
+  (ApexA11yHooks.php:81). Unset, the block's own <nav> is the single landmark.
+
+  Known gap: addSemanticAriaLabels() (ApexA11yHooks.php:328-345) assigns ''
+  both when the checkbox is off and when it is on with an empty label, so this
+  template cannot tell them apart. See docs/planning/APEX-MODULE-BUG-PROMPTS.md.
+
+  @see themes/apex_theme/partials/_breadcrumb.html.twig
+#}
+{% set attributes_nav_primary = attributes_nav_primary|default(create_attribute()) %}
+<!-- Start: Primary Navigation -->
+<div id="nav-primary" {{ attributes_nav_primary.addClass(['apex-container', 'apex-region--single', 'apex-nav--main', 'apex-nav-primary']) }}{% if aria_label_nav_primary %} role="navigation" aria-label="{{ aria_label_nav_primary }}"{% endif %}>
+  <div id="nav-primary-inner" class="{{ nav_primary_inner_classes }}">
+    {% if enabled_skip_links.skip_navigation_content %}
+    <a id="main-navigation-content" tabindex="-1"></a>
+    {% endif %}
+    {{ page.nav_primary }}
+  </div>
+</div>
+<!-- End: Primary Navigation -->
+{% endif %}

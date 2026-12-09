@@ -1,0 +1,17 @@
+{#
+@file
+  APEX theme (front-end). Messages block.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Removes wrapper elements from block so that empty block does not appear when
+  there are no messages.
+
+  Available variables:
+  - content: The content of this block.
+
+  @ingroup themeable
+#}
+{% if content %}
+    {{ content }}
+{% endif %}

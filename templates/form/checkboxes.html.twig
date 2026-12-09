@@ -1,0 +1,21 @@
+{#
+@file
+  APEX theme (front-end). Checkboxes form element.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables
+  - attributes: A list of HTML attributes for the wrapper element.
+  - children: The rendered checkboxes.
+
+  @see template_preprocess_checkboxes()
+  /
+   @todo: remove this file once https://www.drupal.org/node/1819284 is resolved.
+   This is identical to core/modules/system/templates/container.html.twig
+#}
+{% set classes = [
+    'apex-clear',
+    'form-checkboxes',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>{{ children }}</div>

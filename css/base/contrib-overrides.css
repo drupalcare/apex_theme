@@ -1,0 +1,148 @@
+/**
+ * @file
+ * The few contrib resets this theme has to take back. Deliberately
+ * un-layered: an un-layered declaration beats every `@layer` at any
+ * specificity, so nothing inside `apex.reset … apex.components` can win back
+ * what a contrib stylesheet resets un-layered.
+ *
+ * It wins by source order instead, without `!important`: theme CSS loads
+ * after module CSS in Drupal, and equal specificity means later wins.
+ *
+ * This is a host-theme correction, not a fix: the defect is in contrib (see
+ * `docs/planning/patches/x137-paragraphs-bundles-focus-and-underline.patch`),
+ * and the first rule becomes redundant once that lands upstream.
+ *
+ * Nothing goes in here that can be done in a layer: every rule must name the
+ * un-layered contrib declaration it answers.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+/**
+ * Answers `paragraphs_bundles`' `all: unset`.
+ *
+ * `paragraphs-bundles-base.css:80-86` declares `outline: revert` and then
+ * `all: unset` on the next line, so the reset wipes the outline it protects.
+ * `all: unset` also takes `text-decoration`, so links inside a bundle lose
+ * their underline as well as their focus ring (WCAG 2.4.7, 1.4.11, 1.4.1).
+ *
+ * The outline does not use `revert`: it restores the browser's fixed blue
+ * ring, which ignores the surface beneath it and can fall under 1.4.11's
+ * 3:1. The ring comes from the theme's tokens instead. The underline keeps
+ * `revert`, since a browser's underline carries no color to get wrong.
+ */
+.paragraphs-bundles a,
+.paragraphs-bundles button {
+  text-decoration: revert;
+}
+
+.paragraphs-bundles a:focus-visible,
+.paragraphs-bundles button:focus-visible {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/**
+ * A link inside running text still needs to be identifiable without color.
+ *
+ * Covers a bundle whose own styling already removed the underline, so
+ * WCAG 1.4.1 does not depend on the user-agent default that `revert` restores.
+ */
+.paragraphs-bundles p a[href],
+.paragraphs-bundles li a[href] {
+  text-decoration-line: underline;
+}
+
+/**
+ * Answers core's float-based Views grid -- views.module.css:2-9.
+ *
+ * `core/modules/views/css/views.module.css` declares, un-layered:
+ *   .views-view-grid .views-col { float: left; }
+ *   .views-view-grid .views-row { float: left; clear: both; width: 100%; }
+ *
+ * Columns therefore lay out as floats with no gutter, and a layered rule
+ * cannot add one. The theme's own `apex-padding` / `apex-clear` classes
+ * (templates/views/views-view-grid.html.twig) have no rules.
+ *
+ * It lives here, not in `apex.components`, because a layered `float: none`
+ * loses to core's un-layered `float: left`.
+ *
+ * The floats are taken back without naming `float` (stylelint's
+ * `property-disallowed-list`): `float` and `clear` have no effect on a grid
+ * or flex item (CSS Display 3), so a flex-column wrapper with grid rows
+ * neutralizes them structurally.
+ *
+ * The column count comes from Views' `cols-N`, which is one source of truth;
+ * `auto-fit` would produce an extra empty track for a three-card row.
+ */
+.views-view-grid {
+  /* Declared on the component, never on :root. */
+  --apex-views-grid-cols: 1;
+
+  /* The grid is its own query container so the collapse below reacts to the
+     width the grid has, not the window's. */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--apex-space-m);
+}
+
+.views-view-grid.cols-2 {
+  --apex-views-grid-cols: 2;
+}
+
+.views-view-grid.cols-3 {
+  --apex-views-grid-cols: 3;
+}
+
+.views-view-grid.cols-4 {
+  --apex-views-grid-cols: 4;
+}
+
+.views-view-grid.cols-5 {
+  --apex-views-grid-cols: 5;
+}
+
+.views-view-grid .views-row {
+  display: grid;
+  grid-template-columns:
+    repeat(var(--apex-views-grid-cols), minmax(0, 1fr));
+  gap: var(--apex-space-m);
+}
+
+.views-view-grid .views-col {
+  /* A grid child defaults to min-width:auto and will not shrink below its
+     content, which is what makes a long word overflow a narrow column. */
+  min-width: 0;
+}
+
+/**
+ * The collapse is a container query: a narrow region (e.g. 292px) on a wide
+ * window would otherwise keep three columns and break words mid-syllable.
+ *
+ * `.views-view-grid` declares `container-type: inline-size` above, and the
+ * count is set on `.views-row`, a descendant of that container, since an
+ * element cannot query itself. The grid is queried rather than `apex-region`
+ * or `apex-container` so a grid with no container ancestor still collapses.
+ *
+ * Order matters: both blocks match at 20rem, so the 2-column step comes first
+ * and the 1-column step overwrites it.
+ */
+@container (max-width: 48rem) {
+  .views-view-grid .views-row {
+    --apex-views-grid-cols: 2;
+  }
+}
+
+@container (max-width: 30rem) {
+  .views-view-grid .views-row {
+    --apex-views-grid-cols: 1;
+  }
+}
+
+@media print {
+  .views-view-grid .views-row {
+    --apex-views-grid-cols: 2;
+  }
+}

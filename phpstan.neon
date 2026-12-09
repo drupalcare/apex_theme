@@ -1,0 +1,33 @@
+# PHPStan for APEX Theme, shipped WITH the theme.
+#
+# WHY IT EXISTS (Stage 4, S4-D — nothing in the package points outside it).
+# The theme shipped no phpstan config at all, so anyone running `phpstan` from
+# a packaged apex_theme either got nothing, or — inside this monorepo — silently
+# picked up the HARNESS ROOT's phpstan.neon, a file no release tarball contains.
+# That is the same defect the parent module recorded in a form the checklist's
+# `../..` grep cannot see, because nothing spells a path at all.
+#
+# Comparables, from the measurement the module run already made against the
+# drupalcode GitLab API on 2026-08-25: commerce 3.0.x, webform 6.3.x and
+# search_api 8.x-1.x all ship a project-root `phpstan.neon` — 3 of 3.
+#
+# NO BASELINE, DELIBERATELY. The harness root carries phpstan-baseline.neon;
+# this does not, because a baseline shipped with a release is a list of problems
+# a contributor is told to ignore. If this file needs suppressions later they go
+# in `ignoreErrors` with a reason each, not in a generated dump.
+#
+# A THEME IS MOSTLY TWIG AND CSS. What is analysable here is the procedural
+# `.theme` file and the test classes — which is why
+# `tests/` is NOT excluded the way the module excludes it: for a theme, the
+# tests are most of the PHP that exists, and analyzing them is most of the value.
+parameters:
+  level: 6
+  paths:
+    - .
+  excludePaths:
+    - '*/node_modules/*'
+    - 'scripts/*'
+  # .theme is not a PHP extension PHPStan knows about by default.
+  fileExtensions:
+    - php
+    - theme

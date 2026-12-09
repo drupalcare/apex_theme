@@ -1,0 +1,47 @@
+{#
+/**
+ * @file
+ * Search Overlay region partial.
+ *
+ * This overlay region is initially hidden from screen readers and keyboard
+ * navigation using aria-hidden and inert attributes. JavaScript should toggle
+ * these attributes when the overlay is opened/closed.
+ *
+ * Variables:
+ * - page.overlay_search: Search overlay region content.
+ * - attributes_overlay_search: Additional HTML attributes for the overlay
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - svg_bars: SVG icon for close button.
+ */
+#}
+{% if page.overlay_search %}
+{% if apex_modules.apex_overlay_search %}{{ attach_library('apex_overlay_search/overlay') }}{% endif %}
+{% set attributes_overlay_search = attributes_overlay_search|default(create_attribute()) %}
+<!-- Start: Search Overlay -->
+<div id="overlay-search"
+     {{ attributes_overlay_search.addClass(['apex-container', 'apex-region--single', 'apex-overlay', 'apex-overlay-search']) }}
+     role="search"
+     aria-label="{{ 'Search form'|t }}"
+     aria-hidden="true"
+     inert>
+  {# Close button positioned absolutely in outer container - unaffected by user content #}
+  <div id="overlay-search-close" class="apex-svg-button__wrapper apex-overlay-search__trigger apex-overlay-search__trigger--close">
+    <button type="button"
+            class="apex-svg-toggle apex-svg-toggle--close"
+            data-drupal-selector="search-block-button-close-inner"
+            aria-label="{{ 'Close search'|t }}"
+            aria-controls="overlay-search"
+            aria-expanded="false"
+            tabindex="-1">
+      {# svg_bars is a bundled theme partial, not user input. #}
+      <span aria-hidden="true">{{ svg_bars|raw }}</span>
+      <span class="visually-hidden">{{ 'Close search'|t }}</span>
+    </button>
+  </div>
+  <div id="overlay-search-inner" class="apex-container__inner apex-padding-inline-off apex-padding-block-off apex-grid apex-grid-1 apex-overlay-search__inner">
+    {{ page.overlay_search }}
+  </div>
+</div>
+<!-- End: Search Overlay -->
+{% endif %}

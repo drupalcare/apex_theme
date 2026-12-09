@@ -1,0 +1,70 @@
+# cspell dictionary for this theme.
+#
+# WHY EACH THEME HAS ITS OWN. Every APEX theme ships to drupal.org as its
+# own project, and d.o.'s cspell job reads `.cspell-project-words.txt` from
+# the project root. A shared file cannot be reached from a sibling package,
+# so this is a declared duplication, not an oversight.
+#
+# WHAT BELONGS HERE: real organizations and products named in demo content,
+# and APEX machine names. American English is the house style (owner rule,
+# 2026-10-12: "I want also the english set to be american english, not british"),
+# so a British spelling is a word to correct, not one to allow. WHAT DOES NOT: a
+# misspelling. A dictionary that hides a real typo is worse than no dictionary at
+# all. Four were found and FIXED IN THE SOURCE while this file was built.
+alaa
+apexprobe
+basenames
+blinkmacsystemfont
+bvvj
+cann
+comeau's
+docblocks
+domcontentloaded
+drupalcode
+empting
+entr
+fatals
+findall
+fullwidth
+haddad
+interactable
+loginoverlay
+mainnavigation
+megamenu
+networkidle
+nolabel
+onlydir
+prepush
+propert
+provenanc
+quer
+readmore
+rels
+reparenting
+roleless
+searchform
+searchoverlay
+selftest
+snackbars
+socialicons
+sqlq
+tkklp
+uncentered
+unclassed
+unconfigured
+unlayered
+unloadable
+unrun
+unscanned
+unschema'd
+unschemed
+unvalidated
+unwired
+useraccountmenu
+uswds
+vvjh
+vvjl
+webform
+worktree
+xheavy
+zindex

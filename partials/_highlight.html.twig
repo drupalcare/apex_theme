@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Highlight region partial.
+ *
+ * Variables:
+ * - page.highlight: Highlight region content.
+ * - attributes_highlight: Additional HTML attributes (custom CSS classes
+ *   from theme settings arrive pre-added by apex_style; ARIA landmarks
+ *   added by apex_a11y).
+ * - width__highlight_fullwidth_on: Boolean for full-width mode.
+ * - width__highlight_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__highlight_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.highlight %}
+{% set highlight_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-highlight__inner' ~
+  (width__highlight_fullwidth_on ? ' apex-full-width') ~
+  (width__highlight_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__highlight_padding_block_off_on ? ' apex-padding-block-off') %}
+{% set attributes_highlight = attributes_highlight|default(create_attribute()) %}
+<!-- Start: Highlight -->
+<div id="highlight" {{ attributes_highlight.addClass(['apex-container', 'apex-region--single', 'apex-highlight']) }}>
+  <div id="highlight-inner" class="{{ highlight_inner_classes }}">
+    {{ page.highlight }}
+  </div>
+</div>
+<!-- End: Highlight -->
+{% endif %}

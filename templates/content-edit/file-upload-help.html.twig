@@ -1,0 +1,14 @@
+{#
+@file
+  APEX theme (front-end). Help text for file fields.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - descriptions: Lines of help text for uploading a file.
+
+  @see template_preprocess_file_upload_help()
+
+  @ingroup themeable
+#}
+{{ descriptions|safe_join("<span class='des-spacer'>  |  </span>") }}

@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Hero region partial.
+ *
+ * Variables:
+ * - page.hero: Hero region content.
+ * - attributes_hero: Additional HTML attributes (custom CSS classes from
+ *   theme settings arrive pre-added by apex_style; ARIA landmarks added
+ *   by apex_a11y).
+ * - width__hero_fullwidth_on: Boolean for full-width mode.
+ * - width__hero_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__hero_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.hero %}
+{% set hero_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-hero__inner' ~
+  (width__hero_fullwidth_on ? ' apex-full-width') ~
+  (width__hero_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__hero_padding_block_off_on ? ' apex-padding-block-off') %}
+{% set attributes_hero = attributes_hero|default(create_attribute()) %}
+<!-- Start: Hero -->
+<section id="hero" {{ attributes_hero.addClass(['apex-container', 'apex-region--single', 'apex-hero']) }}>
+  <div id="hero-inner" class="{{ hero_inner_classes }}">
+    {{ page.hero }}
+  </div>
+</section>
+<!-- End: Hero -->
+{% endif %}

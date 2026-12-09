@@ -1,0 +1,22 @@
+{#
+@file
+  APEX theme (front-end). Book outlines within a block.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  This template is used only when the block is configured to "show block on all
+  pages", which presents multiple independent books on all pages.
+
+  Available variables:
+  - book_menus: Book outlines.
+  - id: The parent book ID.
+  - title: The parent book title.
+  - menu: The top-level book links.
+
+  @see template_preprocess_book_all_books_block()
+#}
+{% for book in book_menus %}
+  <nav id="book-block-menu-{{ book.id }}" class="apex-clear book-block-menu" role="navigation" aria-label="{% trans %}Book outline for {{ book.title }}{% endtrans %}">
+    {{ book.menu }}
+  </nav>
+{% endfor %}

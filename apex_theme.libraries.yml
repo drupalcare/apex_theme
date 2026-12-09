@@ -1,0 +1,240 @@
+# APEX Theme Libraries
+#
+# Base styles and JavaScript for the APEX theme.
+
+# Global library - aggregates all base libraries for theme attachment
+global:
+  dependencies:
+    - apex/layers
+    - apex_theme/normalize
+    - apex_theme/tokens
+    - apex_theme/variables
+    - apex_theme/variables-regions
+    - apex_theme/base
+    - apex_theme/typography
+    - apex_theme/layout
+
+# Scratch test file: a local dev aid, deliberately not attached to any shipped
+# library (it uses !important and skips the capability-class gate). Add
+# `- apex_theme/test-file` to `global` locally, never commit that, and export-ignore
+# css/test-file.css in release packaging.
+test-file:
+  css:
+    theme:
+      css/test-file.css: { weight: 1000 }
+
+# Normalize - CSS reset/normalize (should load first)
+# Depends on apex/layers so the cascade declaration is parsed first.
+normalize:
+  css:
+    base:
+      css/base/apex-normalize.css: { weight: -300 }
+  dependencies:
+    - apex/layers
+
+# Fluid design tokens - Utopia-style clamp() type and space scale
+# Loads before variables so apex-variables.css can reference fluid tokens;
+# the apex module overrides them when the admin changes the base font size.
+tokens:
+  css:
+    base:
+      css/base/apex-tokens.css: { weight: -250 }
+  dependencies:
+    - apex_theme/normalize
+
+# Variables - CSS custom properties (static tokens, aliases, non-fluid values)
+variables:
+  css:
+    base:
+      css/base/apex-variables.css: { weight: -200 }
+  dependencies:
+    - apex_theme/tokens
+
+# Region Variables - CSS variables for region color theming
+# Set by apex_color. Depends on apex/region-properties so the typed @property
+# registrations for --r-* exist before any region selector assigns them.
+variables-regions:
+  css:
+    base:
+      css/base/apex-variables-regions.css: { weight: -150 }
+  dependencies:
+    - apex_theme/variables
+    - apex/region-properties
+
+# Base element styles (resets, images, typography)
+base:
+  css:
+    base:
+      css/base/apex-base.css: { weight: -100 }
+      css/base/apex-svg-toggle.css: { weight: -100 }
+      # contrib-overrides.css must load last: it is un-layered (an un-layered
+      # contrib reset beats every @layer) and wins by source order.
+      # landing-sections.css is layered, so it loads before it at weight 0.
+      css/components/landing-sections.css: { weight: 0 }
+      css/base/contrib-overrides.css: { weight: 100 }
+  dependencies:
+    - apex_theme/variables-regions
+
+layout:
+  css:
+    layout:
+      css/layout/apex-layout.css: { weight: -50 }
+      css/layout/apex-container-queries.css: { weight: -49 }
+  dependencies:
+    - apex_theme/variables-regions
+
+header:
+  css:
+    component:
+      css/components/header.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# System tabs (local tasks) - base styles
+system-tabs:
+  css:
+    component:
+      css/components/system-tabs.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Pager - pagination styles
+# Loaded via lazy loading in pager.html.twig
+pager:
+  css:
+    component:
+      css/components/pager.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Breadcrumb - breadcrumb trail styles
+# Loaded via lazy loading in breadcrumb.html.twig
+breadcrumb:
+  css:
+    component:
+      css/components/breadcrumb.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Table - data table styles
+# Loaded via lazy loading in table.html.twig
+table:
+  css:
+    component:
+      css/components/table.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Details - collapsible details/accordion styles
+# Loaded via lazy loading in details.html.twig
+details:
+  css:
+    component:
+      css/components/details.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+
+# Progress Bar - progress indicator styles
+# Loaded via lazy loading in progress-bar.html.twig
+progress-bar:
+  css:
+    component:
+      css/components/progress-bar.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Book Navigation - book module navigation styles
+# Loaded via lazy loading in book-navigation.html.twig
+book-navigation:
+  css:
+    component:
+      css/components/book-navigation.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Forum - forum listing styles
+# Loaded via lazy loading in forum templates
+forum:
+  css:
+    component:
+      css/components/forum.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Item List - styled item lists
+# Loaded via lazy loading in item-list.html.twig
+item-list:
+  css:
+    component:
+      css/components/item-list.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Typography - Unified heading and body typography rules.
+# The same CSS variable names apply in both modes; PHP sets the values:
+# ApexTokenHooks (auto, clamp()) or ApexTypographyHooks (manual, per breakpoint).
+typography:
+  css:
+    component:
+      css/typography/apex-typography-base.css: { weight: -90 }
+  dependencies:
+    - apex_theme/variables
+
+# Action links - local action link styles ("Add content" buttons).
+# Loaded via lazy loading in menu-local-action.html.twig
+action-links:
+  css:
+    component:
+      css/components/action-links.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Maintenance page - layout for the site-offline page only (css/pages/).
+# Attached in maintenance-page.html.twig, so no other page loads it.
+maintenance-page:
+  css:
+    component:
+      css/pages/maintenance-page.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Messages - status/error/warning/info messages
+# Loaded via lazy loading in status-messages.html.twig
+# Light mode by default, dark mode available via apex_style/messages-dark
+messages:
+  css:
+    component:
+      css/components/messages.css: { weight: 0 }
+  js:
+    js/components/messages.js: {}
+  dependencies:
+    - core/drupal
+    # Owns #drupal-live-announce, which messages.js uses on close.
+    - core/drupal.announce
+    - core/once
+    - apex_theme/variables-regions
+
+# Back-to-top defaults: the theme's declaration of every
+# --apex-back-to-top-* property, in @layer apex.tokens so a stored setting
+# injected by apex_back_to_top (@layer apex.components) wins. Attached in
+# templates/layout/html.html.twig beside the button, under the same guard.
+back-to-top-defaults:
+  css:
+    component:
+      css/components/back-to-top.css: { weight: 0 }
+
+search-result:
+  css:
+    component:
+      css/components/search-result.css: { weight: 0 }
+  dependencies:
+    - apex_theme/variables-regions
+
+# Core popups (jQuery UI dialogs) - attached through libraries-extend on
+# core/drupal.dialog in apex_theme.info.yml, so only pages that open a popup
+# load it. Unlayered on purpose (see the file header).
+core-dialog:
+  css:
+    component:
+      css/components/core-dialog.css: {}

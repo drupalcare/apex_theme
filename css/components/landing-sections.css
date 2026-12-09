@@ -1,0 +1,107 @@
+/**
+ * @file
+ * Vertical rhythm for authored landing-page sections.
+ *
+ * Gives authored landing-page bands a readable prose measure, heading
+ * spacing and table overflow fixes. It paints no background: the alternating
+ * tint it used to give every second band (with no padding, so the tint met
+ * the text) was removed on 2026-10-24 by the maintainer's rule that sections
+ * carry no theme background colour. A section that wants a ground takes one
+ * from its pattern, with its own padding.
+ *
+ * It decides nothing about a specific section: a rendered band carries only
+ * its bundle name and a paragraph id that changes on every sync.
+ *
+ * Scoped to the landing-page node type (`article.node--type-apex-landing-page`
+ * wraps the bands; `apex_sections` is declared on that one bundle), not every
+ * paragraph in `main`. The `apex_sections` field prints its children without
+ * a wrapper, so a nested paragraph (the cards inside a one-column band) is
+ * handed its plain treatment by the second rule below.
+ *
+ * Layered, unlike `contrib-overrides.css`, which is un-layered to beat an
+ * un-layered contrib reset. This file sets properties contrib leaves at their
+ * initial value, so it belongs in the normal cascade where a site owner's
+ * choice can outrank it.
+ *
+ * @copyright Copyright (c) 2025 Flash Web Center, LLC
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.theme {
+  /**
+   * Prose gets a measure; full-width lines run about twice the comfortable
+   * length. Set on the body field only, so a card grid, an image and a form
+   * keep their full width.
+   */
+  main .node--type-apex-landing-page .paragraph.paragraphs-bundles > .field--name-pb-content-body {
+    max-inline-size: 68ch;
+  }
+
+  /**
+   * A band heading needs to out-weigh the prose under it; the scale comes
+   * from the type tokens.
+   */
+  main .node--type-apex-landing-page .paragraph.paragraphs-bundles > .field--name-pb-content-title {
+    margin-block-end: var(--apex-space-s-m);
+  }
+
+  /**
+   * Reduced motion: no motion in this file; the query is present because every
+   * APEX stylesheet declares all four.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    main .node--type-apex-landing-page .paragraph.paragraphs-bundles {
+      transition: none;
+    }
+  }
+
+  /**
+   * More contrast, forced colors and print: this file paints no background or
+   * border, so none of them needs anything; the queries stay because every APEX
+   * stylesheet declares all four.
+   */
+  @media (prefers-contrast: more) {
+    main .node--type-apex-landing-page .paragraph.paragraphs-bundles > .field--name-pb-content-body {
+      max-inline-size: 68ch;
+    }
+  }
+
+  @media (forced-colors: active) {
+    main .node--type-apex-landing-page .paragraph.paragraphs-bundles > .field--name-pb-content-body {
+      max-inline-size: 68ch;
+    }
+  }
+
+  @media print {
+    main .node--type-apex-landing-page .paragraph.paragraphs-bundles > .field--name-pb-content-body {
+      max-inline-size: 68ch;
+    }
+  }
+} /* end @layer apex.theme */
+
+/**
+ * A table in a section body scrolls inside its own container; the page never
+ * scrolls sideways.
+ *
+ * `display: block` plus `overflow-x: auto` needs no wrapper element, which
+ * matters because the table is authored HTML inside a body field.
+ * `max-inline-size: 100%` stops the overflow; the scroll keeps the table
+ * readable.
+ *
+ * Un-layered because `paragraphs_bundles` sets table properties un-layered,
+ * and an un-layered declaration beats every `@layer`.
+ */
+main .node--type-apex-landing-page .paragraph.paragraphs-bundles table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/**
+ * A caption is the table's accessible name; `display: block` on the table
+ * changes how the caption box is generated, so it is restored here.
+ */
+main .node--type-apex-landing-page .paragraph.paragraphs-bundles table > caption {
+  display: table-caption;
+  text-align: start;
+}

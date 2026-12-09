@@ -1,0 +1,24 @@
+{% extends 'block.html.twig' %}
+{#
+/**
+ * @file
+ * APEX theme (front-end). Local action links (e.g. "Add content"). Minimal
+ * override when actions appear on front-end; admin UI is not the focus.
+ *
+ *
+ * Each action renders as an `<li>` (menu-local-action.html.twig), so the
+ * `<ul>` here is what makes the markup a valid list: without it the items
+ * were bare `<li>` children of `<nav>`, which is invalid HTML and is not
+ * announced as a list. Same shape as core's stable9 template.
+ *
+ * Copyright (c) 2025 Alaa Haddad
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+#}
+{% block content %}
+  {% if content %}
+    <nav class="action-links" aria-label="{{ 'Actions'|t }}">
+      <ul class="action-links__list">{{ content }}</ul>
+    </nav>
+  {% endif %}
+{% endblock %}

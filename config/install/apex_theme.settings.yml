@@ -1,0 +1,271 @@
+# APEX theme settings shipped with a fresh install.
+#
+# Sixteen values here deliberately differ from their module schema
+# `default_value`; they are listed so the difference reads as a decision, not
+# drift. The two are different facts with different owners:
+#
+#   schema `default_value` = what the MODULE does when no theme has an opinion
+#   this file             = what an APEX SITE gets
+#
+# A module shipping the opinionated value would impose it on every theme that
+# installs it; a theme shipping the timid one would make its own features
+# opt-in on its own sites.
+#
+#   a11y__skip_header_on        FALSE -> TRUE
+#   a11y__skip_navigation_on    FALSE -> TRUE
+#   a11y__skip_footer_on        FALSE -> TRUE
+#     apex_a11y ships only `a11y__skip_main_on`, the one WCAG 2.4.1 requires,
+#     because a module cannot know a theme has a header, primary nav and
+#     footer to skip to. This theme renders all four landmarks, and the links
+#     are visually hidden until focused.
+#
+#   breadcrumb__current_page_on FALSE -> TRUE
+#     Makes APEX's breadcrumb builder apply at all
+#     (`ApexBreadcrumbBuilder::applies()` returns FALSE when off). Off is right
+#     for the module, which must not hijack another theme's breadcrumbs.
+#
+#   breadcrumb__scroll_on       FALSE -> TRUE
+#     Horizontal scrolling for long trails; follows the builder above.
+#
+#   schemes__category           'none' -> 'enterprise'
+#   schemes__active             ''     -> 'enterprise-charcoal'
+#     apex_schemes ships no scheme, so installing it imposes no palette on
+#     another theme; an APEX site gets a designed scheme on first load.
+#
+#   font__global, font__heading, font__site_name, font__title, font__special,
+#   font__import_url_1, font__import_url_2, font__import_url_3   ~ -> ''
+#     Only a YAML type difference, both meaning "no font chosen": every reader
+#     tests `!empty()` (FontAttacher.php:66, :76, :131, :251) and the form
+#     falls back with `?? ''`. Recorded, not aligned.
+#
+# `comment__date_format` is not shipped: a theme cannot ship a value for a key
+# it has no schema for, and apex_comment is not a declared dependency, so
+# core's ThemeInstaller threw `SchemaIncompleteException`
+# (ConfigSchemaChecker.php:98; see SchemaDefaultReadTest). APEX sites get
+# apex_comment's own default, `medium`.
+#
+# Pinned by ShippedSettingDivergenceDriftTest: changing any of these on either
+# side turns it red. A new divergence must be listed there with its reason.
+favicon:
+  use_default: true
+features:
+  comment_user_picture: true
+  comment_user_verification: true
+  favicon: true
+  logo: true
+  name: true
+  node_user_picture: true
+  slogan: true
+logo:
+  use_default: true
+theme_settings__header_logo_alt: ''
+theme_settings__front_site_name_h1_on: true
+color_editor__on: true
+schemes__category: 'enterprise'
+schemes__active: 'enterprise-charcoal'
+schemes__mode: 'light'
+width__global_value: 1400.0
+width__global_unit: px
+width__region_padding_block_auto_on: true
+width__region_padding_block_value: 24.0
+width__region_padding_block_unit: px
+width__region_padding_inline_auto_on: true
+width__region_padding_inline_value: 16.0
+width__region_padding_inline_unit: px
+width__container_gap_auto_on: true
+width__container_gap_value: 24.0
+width__container_gap_unit: px
+width__per_type_on: false
+width__per_node_on: false
+layout__collapse_on: false
+layout__mobile_order: left_main_right
+layout__top_2col: apex-grid-1-1
+layout__top_3col: apex-grid-1-1-1
+layout__main_3col: apex-grid-1-2-1
+layout__bottom_2col: apex-grid-1-1
+layout__bottom_3col: apex-grid-1-1-1
+layout__bottom_4col: apex-grid-1-1-1-1
+layout__footer_2col: apex-grid-1-1
+layout__footer_3col: apex-grid-1-1-1
+typography__fluid_auto_on: true
+typography__base_size_value: 16.0
+typography__base_size_unit: px
+typography__line_height: 1.5
+typography__date_format: apex_date_l
+typography__site_name_auto_on: true
+typography__site_name_font_size_sm: 24.0
+typography__site_name_font_size_lg: 36.0
+typography__site_name_unit: px
+typography__title_auto_on: true
+typography__title_font_size_sm: 24.0
+typography__title_font_size_lg: 36.0
+typography__title_unit: px
+form__elements_auto_on: true
+form__border_width_value: 1.0
+form__border_width_unit: px
+form__border_style: solid
+form__border_radius_value: 4.0
+form__border_radius_unit: px
+form__padding_inline_value: 12.0
+form__padding_inline_unit: px
+form__padding_block_value: 8.0
+form__padding_block_unit: px
+# `telephone` is deliberately absent. The core module providing that field
+# type is optional on Drupal 11 and removed in Drupal 12, so `apex_form`
+# offers the checkbox only when the module is installed
+# (ThemeSettingsSubscriber::buildFieldDisplaySettings). Seeding it would store
+# a value the form cannot represent on a site without the module, and the next
+# save would silently drop it.
+#
+# On a telephone-enabled site, telephone fields therefore start stacked: the
+# render side reads only this stored list (ApexFormHooks::preprocessField).
+# The site owner ticks "Telephone" in Form Elements to make them inline.
+form__inline_field_types_list:
+  - entity_reference
+  - list_string
+  - list_integer
+  - list_float
+  - link
+  - email
+  - string
+style__login_centered_on: true
+style__flip_header_menu_on: false
+style__breadcrumb_before_title_on: false
+style__nav_sticky_on: true
+style__title_align: left
+style__top_border_width: 1
+style__top_border_style: solid
+style__top_border_color: ~
+style__top_border_radius: 0
+style__main_border_width: 1
+style__main_border_style: solid
+style__main_border_color: ~
+style__main_border_radius: 0
+style__bottom_border_width: 1
+style__bottom_border_style: solid
+style__bottom_border_color: ~
+style__bottom_border_radius: 0
+style__footer_border_width: 1
+style__footer_border_style: solid
+style__footer_border_color: ~
+style__footer_border_radius: 0
+style__top_first_align: region-left
+style__top_second_align: region-left
+style__top_third_align: region-left
+style__sidebar_first_align: region-left
+style__content_align: region-left
+style__sidebar_second_align: region-left
+style__bottom_first_align: region-left
+style__bottom_second_align: region-left
+style__bottom_third_align: region-left
+style__bottom_fourth_align: region-left
+style__footer_first_align: region-left
+style__footer_second_align: region-left
+style__footer_third_align: region-left
+style__top_first_valign: start
+style__top_second_valign: start
+style__top_third_valign: start
+style__sidebar_first_valign: start
+style__content_valign: start
+style__sidebar_second_valign: start
+style__bottom_first_valign: start
+style__bottom_second_valign: start
+style__bottom_third_valign: start
+style__bottom_fourth_valign: start
+style__footer_first_valign: start
+style__footer_second_valign: start
+style__footer_third_valign: start
+breadcrumb__current_page_on: true
+breadcrumb__parents_on: false
+breadcrumb__scroll_on: true
+overlay_search__use_default_trigger: true
+overlay_search__custom_triggers: ''
+overlay_search__trigger_svg: ''
+overlay_search__animation_duration: 300
+overlay_search__close_on_escape: true
+overlay_search__close_on_outside_click: true
+overlay_search__focus_trap: true
+overlay_search__announce_to_screen_readers: true
+overlay_search__return_focus_on_close: true
+overlay_search__auto_focus_input: true
+overlay_search__content_max_width_value: 1100.0
+overlay_search__content_max_width_unit: px
+overlay_search__content_max_height_value: 500.0
+overlay_search__content_max_height_unit: px
+overlay_search__content_margin_top_value: 74.0
+overlay_search__content_margin_top_unit: px
+overlay_search__z_index: 5000
+overlay_search__background_opacity: 100
+off_canvas__position: right
+off_canvas__animation_speed: 400
+# cspell:ignore zindex
+off_canvas__zindex: 5001
+off_canvas__width_sm_min: 288
+off_canvas__width_sm_max: 352
+off_canvas__width_lg_min: 400
+off_canvas__width_lg_max: 576
+off_canvas__trigger_svg: ''
+a11y__aria_highlight_on: false
+a11y__aria_highlight_label: ''
+a11y__aria_header_on: false
+a11y__aria_header_label: ''
+a11y__skip_header_on: true
+a11y__aria_nav_primary_on: false
+a11y__aria_nav_primary_label: ''
+a11y__skip_navigation_on: true
+a11y__aria_nav_offcanvas_on: false
+a11y__aria_nav_offcanvas_label: ''
+a11y__aria_hero_on: false
+a11y__aria_hero_label: ''
+a11y__aria_top_on: false
+a11y__aria_top_label: ''
+a11y__aria_main_on: false
+a11y__aria_main_label: ''
+a11y__aria_sidebar_first_on: false
+a11y__aria_sidebar_first_label: ''
+a11y__aria_sidebar_second_on: false
+a11y__aria_sidebar_second_label: ''
+a11y__skip_main_on: true
+a11y__aria_bottom_on: false
+a11y__aria_bottom_label: ''
+a11y__aria_footer_on: false
+a11y__aria_footer_label: ''
+a11y__aria_nav_footer_on: false
+a11y__aria_nav_footer_label: ''
+a11y__skip_footer_on: true
+a11y__aria_copyright_on: false
+a11y__aria_copyright_label: ''
+font__awesome: none
+font__awesome_local_on: false
+font__material_symbols: none
+font__material_symbols_local_on: false
+font__global: ''
+font__global_local_on: false
+font__heading: ''
+font__heading_local_on: false
+font__site_name: ''
+font__title: ''
+font__special: ''
+font__import_url_1: ''
+font__import_url_2: ''
+font__import_url_3: ''
+back_to_top__progress_on: true
+back_to_top__disable_authenticated_on: false
+back_to_top__hide_below_width_value: 0
+back_to_top__scroll_threshold_value: 400
+back_to_top__position: bottom-right
+back_to_top__shape: circle
+back_to_top__style: solid
+back_to_top__icon: arrow-up
+back_to_top__margin_vertical_value: 24
+back_to_top__margin_horizontal_value: 24
+back_to_top__scroll_duration_value: 500
+back_to_top__button_size_value: 48
+back_to_top__border_size_value: 2
+back_to_top__icon_size_value: 24
+back_to_top__progress_size_value: 3
+back_to_top__background_color: '#1c1917'
+back_to_top__border_color: '#1c1917'
+back_to_top__icon_color: '#ffffff'
+back_to_top__progress_color: '#2563eb'
+back_to_top__hover_color: '#2563eb'

@@ -1,0 +1,17 @@
+{#
+@file
+  APEX theme (front-end). Single local action link.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - attributes: HTML attributes for the wrapper element.
+  - link: A rendered link element.
+
+  @see template_preprocess_menu_local_action()
+
+  @ingroup themeable
+#}
+{{ attach_library('apex_theme/action-links') }}
+
+<li{{ attributes.addClass('action-links-item') }}>{{ link }}</li>

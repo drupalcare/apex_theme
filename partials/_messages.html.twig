@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Messages region partial.
+ *
+ * A layout container, not a live region. See the note above the markup.
+ *
+ * Variables:
+ * - page.messages: Messages region content.
+ * - attributes_messages: Additional HTML attributes for the messages
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ */
+#}
+{#
+  A layout container, not a live region. status-messages.html.twig gives every
+  message its own role, aria-live, aria-atomic and aria-relevant, so a live
+  wrapper would announce twice and at the wrong urgency (a polite wrapper
+  around an assertive error). It also could not work: inside
+  `{% if page.messages %}` it never exists empty, and a pre-populated live
+  region is unreliable. Core's status-messages.html.twig likewise puts the
+  announcement on the message (`role="alert"`) and leaves the wrapper bare.
+  Nothing owner-configurable is lost: apex_a11y's ARIA_SEMANTIC_LABELS has no
+  messages entry (ApexA11yHooks.php:75-95).
+
+  @see themes/apex_theme/partials/_breadcrumb.html.twig
+  @see themes/apex_theme/templates/misc/status-messages.html.twig
+#}
+{% if page.messages %}
+{% set attributes_messages = attributes_messages|default(create_attribute()) %}
+<!-- Start: Messages -->
+<div id="messages" {{ attributes_messages.addClass(['apex-container', 'apex-region--single', 'apex-messages']) }}>
+  <div id="messages-inner" class="apex-container__inner apex-grid apex-grid-1 apex-messages__inner">
+    {{ page.messages }}
+  </div>
+</div>
+<!-- End: Messages -->
+{% endif %}

@@ -1,0 +1,320 @@
+/**
+ * @file
+ * APEX Theme - Base Layout Structure.
+ *
+ * Mobile-first layout with CSS Grid. All regions stack vertically by default.
+ * Multi-column layouts are activated by breakpoint CSS files loaded dynamically.
+ *
+ * Class naming:
+ * - .apex-page    Page-level grid container
+ * - .apex-container       Section wrapper (header, main, footer sections)
+ * - .apex-container--multi  Container with multiple child regions
+ * - .apex-grid            Grid container for layout (replaces .apex-col)
+ * - .apex-grid-*          Layout configurations (e.g., apex-grid-1-2, apex-grid-1-1-1)
+ * - .apex-region          Individual content region
+ * - .apex-region--single  Standalone full-width region
+ * - .apex-region__inner   Inner wrapper for padding/spacing
+ * - .apex-active-*-N      Content indicator (N regions have content)
+ * - --apex-container-gap  Gap variable for spacing
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.layout {
+
+/* ==========================================================================
+   BOX MODEL & DEFENSIVE CSS FOUNDATION
+   ========================================================================== */
+
+.apex-page,
+.apex-page *,
+.apex-container,
+.apex-container *,
+.apex-grid,
+.apex-grid * {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   DEFENSIVE CSS - Prevent Content Overflow
+   Ref: https://defensivecss.dev/ & https://ishadeed.com/article/defensive-css/
+   ========================================================================== */
+
+/* Prevent long words/URLs from breaking layout */
+
+.apex-container,
+.apex-container__inner,
+.apex-region-slot,
+.apex-region-slot__inner {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Prevent images from overflowing containers */
+.apex-container img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Ensure replaced content (images, videos, iframes) fit their containers */
+.apex-container img,
+.apex-container video,
+.apex-container iframe {
+  max-inline-size: 100%;
+}
+
+/* ==========================================================================
+   CONTAINMENT - Prevent Grid Blowout
+   ========================================================================== */
+
+.apex-page > *,
+.apex-container__inner,
+.apex-container__inner > *,
+.apex-region-slot > * {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.apex-page,
+.apex-container,
+.apex-container__inner {
+  inline-size: 100%;
+}
+
+/* ==========================================================================
+   PAGE STRUCTURE
+   ========================================================================== */
+.apex-page {
+  margin-inline: auto;
+  margin-block: 0;
+  display: flex;
+  flex-direction: column;
+  /* svh = smallest viewport height. Guarantees the page is at least
+     as tall as the viewport when the mobile URL bar is showing; if
+     the bar collapses the page just has extra content room. Avoids
+     the dreaded `100vh` gap-at-bottom on iOS Safari. */
+  min-block-size: 100svh;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+/**
+ * The full-bleed band.
+ *
+ * HARD RULE: .apex-container is 100% wide, always — never capped, never
+ * centered. The site-width cap and the centering belong to
+ * .apex-container__inner (see SITE WIDTH APPLICATION below). This is what
+ * makes Mono's color bands full-bleed and gives Duo its outer frame.
+ * Locked by LayoutInvariantCssTest.
+ */
+.apex-container {
+  grid-auto-flow: row;
+  grid-auto-columns: 100%;
+  align-content: start;
+  justify-items: stretch;
+  margin-block: 0;
+}
+
+/* ==========================================================================
+   GRID CONTAINER (Mobile-First: Single Column)
+   ========================================================================== */
+
+.apex-grid {
+  display: grid;
+  grid-template-columns: 1fr;      /* Explicit single column */
+  grid-auto-flow: row;             /* Explicit vertical stacking */
+  inline-size: 100%;
+}
+
+/* Prevent grid children from overflowing */
+.apex-grid > * {
+  min-inline-size: 0;
+}
+
+.apex-flex {
+  display: flex;
+}
+
+/* Full height for containers and region slots (enables equal-height columns). */
+.apex-container,
+.apex-region-slot,
+.apex-container__inner,
+.apex-region-slot__inner {
+  block-size: 100%;
+}
+
+/* ==========================================================================
+   MULTI-REGION CONTAINERS
+   Gap for containers with multiple child regions.
+   Variable value set by:
+   - Auto mode: fluid token from apex-tokens.css (--apex-space-s-m)
+   - Manual mode: static override injected by apex_width on .apex-page
+   ========================================================================== */
+.apex-container--multi > .apex-grid:not(.apex-active-1, .apex-gap-off) {
+  gap: var(--apex-container-gap);
+}
+
+/* ==========================================================================
+   CONTAINER INNER ELEMENTS
+   ========================================================================== */
+
+/* ==========================================================================
+   REGION PADDING
+   Padding inside region slots and container inner wrappers.
+   Variable values set by:
+   - Auto mode: fluid tokens from apex-tokens.css
+   - Manual mode: static overrides injected by apex_width on .apex-page
+   ========================================================================== */
+
+/* Two axes, two owner switches (apex_width "Remove side padding" and "Remove
+   top and bottom padding"): each property is skipped only by its own class, so
+   a region can drop one and keep the other. Any rule elsewhere that sets
+   padding on a region inner must carry the same :not() for the axis it sets,
+   or it overrides the owner (RegionPaddingSwitchDriftTest). */
+.apex-region-slot .apex-region-slot__inner:not(.apex-padding-block-off),
+.apex-container .apex-container__inner:not(.apex-padding-block-off) {
+  padding-block: var(--apex-region-padding-block);
+}
+
+.apex-region-slot .apex-region-slot__inner:not(.apex-padding-inline-off),
+.apex-container .apex-container__inner:not(.apex-padding-inline-off) {
+  padding-inline: var(--apex-region-padding-inline);
+}
+
+/* The header and the breadcrumb are thin bands, not content regions: they take
+   HALF the region block padding (owner 2026-10-23 on apex.test; moved here from
+   apex_demo for every site, 2026-10-30). In auto mode that is half the fluid
+   token; in manual mode half of the value apex_width sets on .apex-page (CSS
+   cannot tell the two apart, so both halve). Same specificity as the rule above
+   and later, so it wins; .apex-padding-block-off still removes it. */
+.apex-container :is(.apex-header__inner, .apex-breadcrumb__inner):not(.apex-padding-block-off) {
+  padding-block: calc(var(--apex-region-padding-block) / 2);
+}
+
+/**
+ * Remove spacing from single-region containers that have no visible output.
+ *
+ * Keep the wrapper in the DOM so Drupal placeholders, AJAX messages, and
+ * behavior-managed elements can still become visible later. Do not use
+ * display: none here.
+ *
+ * Empty means: no child other than a region wrapper or an empty skip-link
+ * anchor, and no visible block in that region. The header and navigation
+ * containers render their own markup without a region wrapper, so they are
+ * never treated as empty and keep their padding.
+ */
+.apex-region--single > .apex-container__inner:not(:has(> :not(.apex-region, a:empty)), :has(> .apex-region > :not(.hidden))),
+/* Drupal's message script turns the hidden fallback into an empty messages
+   container the first time any script calls it (a cookie banner closing, an
+   AJAX form): `[data-drupal-messages] > .messages__wrapper` with nothing in
+   it, unhidden. That is still no visible output, in whichever region holds
+   the messages block, bare or inside one block wrapper. :has() cannot nest,
+   so each shape is spelled out. */
+.apex-region--single > .apex-container__inner:not(:has(> :not(.apex-region, a:empty))):has(> .apex-region > [data-drupal-messages]:only-child > .messages__wrapper:empty:only-child),
+.apex-region--single > .apex-container__inner:not(:has(> :not(.apex-region, a:empty))):has(> .apex-region > :only-child > [data-drupal-messages]:only-child > .messages__wrapper:empty:only-child) {
+  padding-block: 0;
+  padding-inline: 0;
+  gap: 0;
+  min-block-size: 0;
+}
+
+/* ==========================================================================
+   REGION BOX STYLES
+   Flex layout for region content areas
+   ========================================================================== */
+
+.apex-region-slot,
+.apex-region-slot > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Defensive: prevent flex children from overflowing */
+
+/* ==========================================================================
+   OVERLAY REGIONS
+   Note: Overlay visibility is controlled by their respective modules
+   using opacity, visibility, and pointer-events for smooth animations.
+   ========================================================================== */
+
+/* ==========================================================================
+   SITE WIDTH APPLICATION
+   ========================================================================== */
+
+/* The --apex-site-width cap lives on .apex-container__inner (injected by
+   apex_width) and the inner is always centered inside the full-bleed outer.
+   Both halves are HARD RULES; moving either onto the outer collapses the two
+   boxes into one rectangle and destroys Mono's bands and Duo's frame.
+   Locked by LayoutInvariantCssTest. */
+.apex-container__inner {
+  margin-inline: auto;
+}
+
+.apex-container__inner.apex-full-width {
+  inline-size: 100%;
+}
+
+/* ==========================================================================
+   EXCEPTIONS - Elements Without Width Constraints
+   ========================================================================== */
+
+/* Overlay regions - full viewport. The outer carries .apex-overlay and the
+   inner is the ordinary .apex-container__inner the site-width cap lives on
+   (see partials/_overlay-search.html.twig and _overlay-login.html.twig). */
+.apex-overlay .apex-container__inner {
+  max-inline-size: none;
+}
+
+/* Specific exclusions - drop the site-width cap on the inner (where the cap
+   lives), so these regions run edge to edge. */
+.apex-offcanvas__inner,
+.page-node-type-pb-content .apex-main__inner {
+  max-inline-size: none;
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+@media print {
+  /* .apex-nav--main is printed by both _nav-primary and _nav-offcanvas. */
+  .apex-overlay,
+  .apex-nav--main {
+    display: none !important;
+  }
+
+  .apex-grid {
+    display: block;
+    max-inline-size: none;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY - Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-container,
+  .apex-grid,
+  .apex-region {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* No high-contrast adjustments needed for layout structure. */
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  /* No forced-color adjustments needed for layout structure. */
+}
+
+} /* end @layer apex.layout */

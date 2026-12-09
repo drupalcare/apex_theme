@@ -1,0 +1,36 @@
+{#
+@file
+  APEX theme (front-end). Generic layout (Layout Builder / discovery).
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Used by Layout Builder and layout discovery. Preserves default Drupal classes
+  for compatibility with core and contrib; adds apex-* classes for styling.
+
+  Available variables:
+  - layout: The layout plugin instance.
+  - content: Keyed array of regions and their content.
+  - attributes: HTML attributes for the layout wrapper.
+  - region_attributes: Keyed array of HTML attributes per region.
+
+  @see \Drupal\Core\Layout\LayoutDefault::build()
+#}
+{%
+  set classes = [
+    'layout',
+    'layout--' ~ layout.id|clean_class,
+    'apex-layout',
+    'apex-layout--' ~ layout.id|clean_class,
+  ]
+%}
+{% if content %}
+  <div{{ attributes.addClass(classes) }}>
+    {% for region in layout.getRegionNames() %}
+      {% if content[region] %}
+        <div{{ region_attributes[region].addClass('layout__region', 'layout__region--' ~ region|clean_class, 'apex-layout__region', 'apex-layout__region--' ~ region|clean_class) }}>
+          {{ content[region] }}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

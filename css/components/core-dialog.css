@@ -1,0 +1,237 @@
+/**
+ * @file
+ * Core popups (jQuery UI dialogs) in the APEX style.
+ *
+ * Loaded only when a popup opens: apex_theme.info.yml extends
+ * core/drupal.dialog with apex_theme/core-dialog (libraries-extend, the
+ * Olivero/Claro pattern). Sub-themes inherit it: core merges a base theme's
+ * libraries-extend into the active theme (ThemeInitialization.php, the
+ * base-theme loop).
+ *
+ * UNLAYERED on purpose. Core's jQuery UI theme.css is unlayered, and an
+ * unlayered rule beats every @layer rule, so these selectors must be
+ * unlayered too to win a fair fight with core's. Core's theme.css stays
+ * loaded (autocomplete needs it); the selectors below are a little stronger
+ * (.ui-dialog.ui-widget) instead. jQuery UI writes width/left/top as inline
+ * styles, so the phone rule uses !important, the only way to beat them.
+ *
+ * The markup is core's, so no BEM here. Every selector starts with
+ * .ui-dialog or .ui-widget-overlay (UiDialogCssDriftTest pins that).
+ *
+ * Colors: the dialog is appended to <body>, outside .apex-page, where the
+ * --r-* region colors are registered but empty (transparent / currentcolor).
+ * No scheme color exists at body level, so only CSS system colors are used
+ * (Canvas, CanvasText, color-mix), no hex. A scheme-aware version needs the
+ * module's cascade-root companion list to include .ui-dialog (owner decision
+ * pending).
+ *
+ * Design source: apex_overlay_login/css/overlay-login.css.
+ */
+
+/* Backdrop. Not inside .ui-dialog: core renders it as a sibling of the dialog. */
+.ui-widget-overlay {
+  background: color-mix(in srgb, CanvasText 50%, transparent);
+  opacity: 1;
+}
+
+.ui-dialog.ui-widget {
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 2rem);
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--apex-font-system);
+  font-size: var(--apex-text-base);
+  line-height: var(--apex-body-line-height);
+  color: CanvasText;
+  background: Canvas;
+  border: var(--apex-border-thin) solid color-mix(in srgb, CanvasText 25%, transparent);
+  border-radius: var(--apex-radius-lg);
+  box-shadow: var(--apex-shadow-lg);
+}
+
+/* Title bar: title wraps, close button sits at the end. */
+.ui-dialog.ui-widget .ui-dialog-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--apex-space-s);
+  padding: var(--apex-space-s) var(--apex-space-m);
+  color: CanvasText;
+  background: color-mix(in srgb, CanvasText 6%, Canvas);
+  border: 0;
+  border-block-end: var(--apex-border-thin) solid color-mix(in srgb, CanvasText 20%, transparent);
+  border-radius: 0;
+}
+
+.ui-dialog.ui-widget .ui-dialog-title {
+  flex: 1 1 auto;
+  /* stylelint-disable-next-line property-disallowed-list -- cancels jQuery UI's float: left on the title */
+  float: none;
+  inline-size: auto;
+  margin: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+  font-size: var(--apex-text-lg);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-tight);
+}
+
+.ui-dialog.ui-widget .ui-dialog-titlebar-close {
+  position: static;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  color: CanvasText;
+  background-color: transparent;
+  border: var(--apex-border-medium) solid color-mix(in srgb, CanvasText 40%, transparent);
+  border-radius: var(--apex-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--apex-transition);
+}
+
+/* jQuery UI draws the cross with a sprite span; replace it with a text cross.
+   The "Close" text stays in the DOM (font-size 0) so the name is still read. */
+.ui-dialog.ui-widget .ui-dialog-titlebar-close :is(.ui-icon, .ui-button-icon-space) {
+  display: none;
+}
+
+.ui-dialog.ui-widget .ui-dialog-titlebar-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+  text-indent: 0;
+  overflow: visible;
+}
+
+.ui-dialog.ui-widget .ui-dialog-titlebar-close::before {
+  content: "\00d7";
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.ui-dialog.ui-widget .ui-dialog-titlebar-close:hover {
+  background-color: color-mix(in srgb, CanvasText 10%, transparent);
+}
+
+.ui-dialog.ui-widget .ui-dialog-titlebar-close:focus-visible {
+  outline: var(--apex-focus-ring-width) solid CanvasText;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Content. */
+.ui-dialog.ui-widget .ui-dialog-content {
+  padding: var(--apex-space-m);
+  overflow: auto;
+  color: inherit;
+  background: transparent;
+}
+
+.ui-dialog.ui-widget .ui-dialog-content a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.ui-dialog.ui-widget .ui-dialog-content a:hover {
+  text-decoration: none;
+}
+
+.ui-dialog.ui-widget .ui-dialog-content a:focus-visible {
+  outline: var(--apex-focus-ring-width) solid CanvasText;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Form fields. */
+.ui-dialog.ui-widget .form-item {
+  margin-block: 0 var(--apex-space-s);
+}
+
+.ui-dialog.ui-widget label,
+.ui-dialog.ui-widget .form-item__label {
+  display: block;
+  margin-block-end: var(--apex-space-2xs);
+  font-weight: var(--apex-font-semibold);
+}
+
+.ui-dialog.ui-widget :is(input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="url"], input[type="tel"], input[type="number"], textarea, select) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  font-family: inherit;
+  font-size: var(--apex-text-base);
+  color: CanvasText;
+  background: Canvas;
+  border: var(--apex-border-thin) solid color-mix(in srgb, CanvasText 55%, transparent);
+  border-radius: var(--apex-radius-sm);
+}
+
+.ui-dialog.ui-widget :is(input, textarea, select):focus-visible {
+  outline: var(--apex-focus-ring-width) solid CanvasText;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* The page's .form-actions rule (a top border and spacing) must not draw stray
+   lines inside a dialog; the button pane carries the one divider. */
+.ui-dialog.ui-widget .form-actions {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Buttons, like the page's .button (and the login overlay's). */
+.ui-dialog.ui-widget :is(.button, input[type="submit"], input[type="button"], .ui-dialog-buttonpane button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding-block: 0.75rem;
+  padding-inline: 1.5rem;
+  font-family: inherit;
+  font-size: var(--apex-text-base);
+  font-weight: var(--apex-font-semibold);
+  line-height: var(--apex-leading-tight);
+  color: Canvas;
+  background: CanvasText;
+  border: 0;
+  border-radius: var(--apex-radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--apex-transition);
+}
+
+.ui-dialog.ui-widget :is(.button, input[type="submit"], input[type="button"], .ui-dialog-buttonpane button):hover {
+  background: color-mix(in srgb, CanvasText 80%, Canvas);
+}
+
+.ui-dialog.ui-widget :is(.button, input[type="submit"], input[type="button"], .ui-dialog-buttonpane button):focus-visible {
+  outline: var(--apex-focus-ring-width) solid CanvasText;
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.ui-dialog.ui-widget .ui-dialog-buttonpane {
+  padding: var(--apex-space-s) var(--apex-space-m);
+  background: transparent;
+  border: 0;
+  border-block-start: var(--apex-border-thin) solid color-mix(in srgb, CanvasText 20%, transparent);
+}
+
+/* Phones: full width minus a side margin. jQuery UI writes width/left/top as
+   inline styles, so !important is the only way to beat them here. */
+@media (max-width: 40rem) {
+  .ui-dialog.ui-widget {
+    inline-size: calc(100vw - 2rem) !important;
+    inset-inline-start: 1rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dialog.ui-widget * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Sub-theme hook implementations.
+ *
+ * Add custom preprocess / theme-suggestion logic here. The sub-theme
+ * automatically inherits every template and hook from apex_theme.
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ *
+ * Remaps parent-theme template suggestions so this sub-theme can
+ * provide its own overrides without redefining every template.
+ *
+ * Value types use the analyzer-only tag below: Drupal's standard forbids
+ * duplicating a hook's parameter docs, while PHPStan level 6 needs the types.
+ *
+ * @phpstan-param list<string> $suggestions
+ * @phpstan-param array<string, mixed> $variables
+ */
+function apex_theme_subtheme_theme_suggestions_block_alter(
+  array &$suggestions,
+  array $variables,
+): void {
+  foreach ($suggestions as &$suggestion) {
+    $suggestion = str_replace(
+      'apex_theme_',
+      'apex_theme_subtheme_',
+      (string) $suggestion,
+    );
+  }
+}

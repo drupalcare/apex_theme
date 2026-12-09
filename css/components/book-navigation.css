@@ -1,0 +1,305 @@
+/**
+ * @file
+ * APEX Theme: Book Navigation
+ *
+ * Base styles for book module navigation.
+ * This CSS is loaded when book navigation is present (lazy loading in Twig).
+ *
+ * IMPORTANT: All colors use region variables from apex-variables-regions.css.
+ * No static/hardcoded colors allowed. This ensures book nav inherits site colors.
+ *
+ * Region Variable Reference:
+ *   --r-background      : Background color
+ *   --r-text      : Text color
+ *   --r-border      : Border color
+ *   --r-menu-text   : Link text color
+ *   --r-menu-text-hover : Link hover color
+ *   --r-menu-background-hover : Link hover background
+ *   --r-link      : Link color (focus outline)
+ *
+ * Two layers: the component's own custom properties are defaults, so they go
+ * in `@layer apex.tokens` (a theme default must be losable); everything else
+ * is styling in `@layer apex.theme`. See
+ * docs/architecture/css-cascade-layers.md § Layer Order. The `book` module
+ * ships its own un-layered book-navigation CSS.
+ *
+ * Parse order comes from the library dependency chain; see this file's entry
+ * in apex_theme.libraries.yml.
+ *
+ * @package apex_theme
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.tokens {
+/* Declared on the component, never on :root: only the .apex-book-nav rules
+   in this file read them. Custom properties inherit, so the children receive
+   them. */
+.apex-book-nav {
+  /* Book navigation spacing - fluid tokens from apex-tokens.css */
+  --apex-book-nav-padding: var(--apex-space-s);
+  --apex-book-nav-gap: var(--apex-space-2xs);
+
+  /* Book navigation typography - fluid type scale tokens */
+  --apex-book-nav-font-size: var(--apex-text-base);
+  --apex-book-nav-title-size: var(--apex-text-2xs);
+
+  /* Book navigation transitions - duration/easing tokens */
+  --apex-book-nav-transition: var(--apex-transition);
+}
+}
+
+@layer apex.theme {
+
+/* ==========================================================================
+   CSS Custom Properties (spacing/sizing only - colors from region vars)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Book Navigation Container
+   ========================================================================== */
+
+.apex-book-nav {
+  margin-block: var(--apex-space-l);
+  padding: var(--apex-book-nav-padding);
+  background-color: var(--r-background);
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+}
+
+/* ==========================================================================
+   Book Pager (Previous/Next Links)
+   ========================================================================== */
+
+.apex-book-nav__pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--apex-book-nav-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.apex-book-nav__pager-item {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.apex-book-nav__pager-item--previous {
+  text-align: start;
+}
+
+.apex-book-nav__pager-item--center {
+  text-align: center;
+  flex-grow: 0;
+}
+
+.apex-book-nav__pager-item--next {
+  text-align: end;
+}
+
+/* ==========================================================================
+   Book Pager Links
+   ========================================================================== */
+
+.apex-book-nav__pager-item a {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--apex-space-3xs);
+  padding: var(--apex-space-xs) var(--apex-space-s);
+  color: var(--r-menu-text);
+  text-decoration: none;
+  background-color: transparent;
+  border: var(--apex-border-thin) solid var(--r-border);
+  border-radius: var(--apex-radius-md);
+  font-size: var(--apex-book-nav-font-size);
+  transition:
+    color var(--apex-book-nav-transition),
+    background-color var(--apex-book-nav-transition),
+    border-color var(--apex-book-nav-transition);
+}
+
+.apex-book-nav__pager-item a:hover {
+  color: var(--r-menu-text-hover);
+  background-color: var(--r-menu-background-hover);
+  border-color: var(--r-menu-text-hover);
+}
+
+.apex-book-nav__pager-item a:focus {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* WCAG 2.5.5 AAA target size on touch devices. Book-nav links are wide
+   rectangles (direction label + page title stacked), so block-axis only.
+   `apex-has-touch` is set on <body> by apex/capabilities when
+   any-pointer:coarse matches. Admins who want AAA on every device opt
+   in via Global > Accessibility (the apex_a11y/aaa library covers that
+   case). */
+.apex-has-touch .apex-book-nav__pager-item a {
+  min-block-size: var(--apex-interactive-min-size);
+}
+
+/* Direction labels */
+.apex-book-nav__pager__direction {
+  font-size: var(--apex-book-nav-title-size);
+  font-weight: var(--apex-font-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--apex-tracking-wider);
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* Page titles */
+.apex-book-nav__pager__title {
+  font-weight: var(--apex-font-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 15rem;
+}
+
+/* Up link */
+.apex-book-nav__pager-item--center a {
+  padding: var(--apex-space-2xs) var(--apex-space-s);
+}
+
+/* ==========================================================================
+   Book Tree (Hierarchical Menu)
+   ========================================================================== */
+
+.apex-book-nav__tree {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.apex-book-nav__tree ul {
+  padding-inline-start: var(--apex-space-m);
+  margin: 0;
+  list-style: none;
+}
+
+.apex-book-nav__tree li {
+  margin-block: var(--apex-space-3xs);
+}
+
+.apex-book-nav__tree a {
+  display: block;
+  padding: var(--apex-px6) var(--apex-px8);
+  color: var(--r-menu-text);
+  text-decoration: none;
+  border-radius: var(--apex-radius-md);
+  transition:
+    color var(--apex-book-nav-transition),
+    background-color var(--apex-book-nav-transition);
+}
+
+.apex-book-nav__tree a:hover {
+  color: var(--r-menu-text-hover);
+  background-color: var(--r-menu-background-hover);
+}
+
+.apex-book-nav__tree a:focus {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* Active/current page */
+.apex-book-nav__tree .is-active > a {
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-text);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 47.99875rem) {
+  .apex-book-nav__pager {
+    flex-direction: column;
+  }
+
+  .apex-book-nav__pager-item {
+    text-align: center;
+  }
+
+  .apex-book-nav__pager-item a {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .apex-book-nav__pager__title {
+    max-inline-size: none;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .apex-book-nav {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-book-nav__pager-item a {
+    border-width: var(--apex-border-medium);
+  }
+
+  .apex-book-nav__pager-item a:focus,
+  .apex-book-nav__tree a:focus {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-book-nav {
+    border-color: CanvasText;
+  }
+
+  .apex-book-nav__pager-item a {
+    border-color: CanvasText;
+  }
+
+  .apex-book-nav__pager-item a:focus,
+  .apex-book-nav__tree a:focus {
+    outline-color: Highlight;
+  }
+
+  .apex-book-nav__tree .is-active > a {
+    forced-color-adjust: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-book-nav__pager-item a,
+  .apex-book-nav__tree a {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  .apex-book-nav {
+    border: var(--apex-border-thin) solid var(--apex-print-border);
+  }
+
+  .apex-book-nav__pager-item a {
+    border-color: var(--apex-print-border);
+    color: inherit;
+  }
+}
+
+} /* end @layer apex.theme */

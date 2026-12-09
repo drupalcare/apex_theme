@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * Copyright region partial.
+ *
+ * Contains site information typically found at the bottom of the page,
+ * such as copyright notices and legal information.
+ *
+ * Variables:
+ * - page.copyright: Copyright region content.
+ * - attributes_copyright: Additional HTML attributes for the region
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - aria_label_copyright: Custom ARIA label from theme settings (optional).
+ * - width__copyright_fullwidth_on: Boolean for full-width mode.
+ * - width__copyright_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__copyright_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.copyright %}
+{% set copyright_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-copyright__inner' ~
+  (width__copyright_fullwidth_on ? ' apex-full-width') ~
+  (width__copyright_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__copyright_padding_block_off_on ? ' apex-padding-block-off') %}
+{% set attributes_copyright = attributes_copyright|default(create_attribute()) %}
+<!-- Start: Copyright -->
+<footer id="copyright" {{ attributes_copyright.addClass(['apex-container', 'apex-region--single', 'apex-copyright']) }} role="contentinfo" aria-label="{{ aria_label_copyright|default('Site information'|t) }}">
+  <div id="copyright-inner" class="{{ copyright_inner_classes }}">
+    {{ page.copyright }}
+  </div>
+</footer>
+<!-- End: Copyright -->
+{% endif %}

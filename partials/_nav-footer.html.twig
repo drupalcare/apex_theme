@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Footer Navigation region partial.
+ *
+ * Variables:
+ * - page.nav_footer: Footer navigation region content.
+ * - attributes_nav_footer: Additional HTML attributes for the navigation
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - aria_label_nav_footer: Custom ARIA label from theme settings (optional).
+ * - enabled_skip_links.skip_footer_content: Whether to show skip link anchor.
+ * - width__nav_footer_fullwidth_on: Boolean for full-width mode.
+ * - width__nav_footer_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__nav_footer_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.nav_footer %}
+{% set nav_footer_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-fade apex-nav-footer__inner' ~
+  (width__nav_footer_fullwidth_on ? ' apex-full-width') ~
+  (width__nav_footer_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__nav_footer_padding_block_off_on ? ' apex-padding-block-off') %}
+{% set attributes_nav_footer = attributes_nav_footer|default(create_attribute()) %}
+{#
+  A layout container that becomes a landmark only when the owner names one,
+  for the reason in _nav-primary.html.twig (apex_a11y's ARIA_SEMANTIC_LABELS
+  carries 'aria_label_nav_footer', ApexA11yHooks.php:86). A wrapper landmark
+  would only label whatever block was dropped in, around blocks that label
+  themselves; a footer with several menu blocks would get an extra navigation
+  landmark named after none of them.
+
+  @see themes/apex_theme/partials/_nav-primary.html.twig
+#}
+<!-- Start: Footer Navigation -->
+<div id="nav-footer" {{ attributes_nav_footer.addClass(['apex-container', 'apex-region--single', 'apex-nav-footer']) }}{% if aria_label_nav_footer %} role="navigation" aria-label="{{ aria_label_nav_footer }}"{% endif %}>
+  <div id="nav-footer-inner" class="{{ nav_footer_inner_classes }}">
+    {% if enabled_skip_links.skip_footer_content %}
+    <a id="footer-content" tabindex="-1" class="apex-skip-target"></a>
+    {% endif %}
+    {{ page.nav_footer }}
+  </div>
+</div>
+<!-- End: Footer Navigation -->
+{% endif %}

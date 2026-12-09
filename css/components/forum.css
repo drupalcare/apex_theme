@@ -1,0 +1,372 @@
+/**
+ * @file
+ * APEX Theme: Forum
+ *
+ * Base styles for forum listings.
+ * This CSS is loaded when forum content is present (lazy loading in Twig).
+ *
+ * IMPORTANT: All colors use region variables from apex-variables-regions.css.
+ * No static/hardcoded colors allowed. This ensures forums inherit site colors.
+ *
+ * Region Variable Reference:
+ *   --r-background      : Background color
+ *   --r-text      : Text color
+ *   --r-border      : Border color
+ *   --r-menu-text   : Link text color
+ *   --r-menu-text-hover : Link hover color
+ *   --r-menu-background-hover : Link hover background
+ *   --r-link      : Link color (focus outline)
+ *
+ * Two layers: the component's own custom properties are defaults, so they go
+ * in `@layer apex.tokens` (a theme default must be losable); everything else
+ * is styling in `@layer apex.theme`. See
+ * docs/architecture/css-cascade-layers.md § Layer Order. The `forum` module
+ * ships its own un-layered forum.css.
+ *
+ * Parse order comes from the library dependency chain; see this file's entry
+ * in apex_theme.libraries.yml.
+ *
+ * @package apex_theme
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.tokens {
+/* Declared on the component, never on :root: only the .forum-list rules in
+   this file read them. Custom properties inherit, so the children receive
+   them. */
+.forum-list,
+.forum-topic-list {
+  /* Forum spacing - fluid tokens from apex-tokens.css */
+  --apex-forum-padding: var(--apex-space-s);
+  --apex-forum-gap: var(--apex-space-xs);
+
+  /* Forum typography - fluid type scale tokens */
+  --apex-forum-title-size: var(--apex-text-base);
+  --apex-forum-meta-size: var(--apex-text-2xs);
+
+  /* Forum transitions - duration/easing tokens */
+  --apex-forum-transition: var(--apex-transition);
+}
+}
+
+@layer apex.theme {
+
+/* ==========================================================================
+   CSS Custom Properties (spacing/sizing only - colors from region vars)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Forum Container
+   ========================================================================== */
+
+.forums {
+  margin-block-end: var(--apex-space-l);
+}
+
+/* ==========================================================================
+   Forum List (Table-based)
+   ========================================================================== */
+
+.forum-list {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background-color: var(--r-background);
+}
+
+.forum-list th {
+  padding: var(--apex-forum-padding);
+  text-align: start;
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border-block-end: var(--apex-border-medium) solid var(--r-border);
+}
+
+.forum-list td {
+  padding: var(--apex-forum-padding);
+  vertical-align: top;
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+  color: var(--r-text);
+}
+
+/* ==========================================================================
+   Forum Icon
+   ========================================================================== */
+
+.forum-list__icon {
+  inline-size: 2.5rem;
+  text-align: center;
+}
+
+.forum-list__icon .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background-color: var(--r-menu-background-hover);
+  color: var(--r-text);
+}
+
+/* New posts indicator */
+.forum-list__icon--new .icon {
+  background-color: var(--r-link);
+  color: var(--r-background);
+}
+
+/* ==========================================================================
+   Forum Title and Description
+   ========================================================================== */
+
+.forum-list__forum {
+  min-inline-size: 40%;
+}
+
+.forum-list__title {
+  margin: 0 0 var(--apex-space-3xs);
+  font-size: var(--apex-forum-title-size);
+  font-weight: var(--apex-font-semibold);
+}
+
+.forum-list__title a {
+  color: var(--r-menu-text);
+  text-decoration: none;
+  transition: color var(--apex-forum-transition);
+}
+
+.forum-list__title a:hover {
+  color: var(--r-menu-text-hover);
+  text-decoration: underline;
+}
+
+.forum-list__title a:focus {
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+.forum-list__description {
+  margin: 0;
+  font-size: var(--apex-forum-meta-size);
+  color: var(--r-text);
+  opacity: var(--apex-opacity-tertiary);
+}
+
+/* ==========================================================================
+   Forum Statistics (Topics, Posts)
+   ========================================================================== */
+
+.forum-list__topics,
+.forum-list__posts {
+  text-align: center;
+  font-size: var(--apex-forum-meta-size);
+}
+
+/* ==========================================================================
+   Last Post Info
+   ========================================================================== */
+
+.forum-list__last-reply {
+  font-size: var(--apex-forum-meta-size);
+}
+
+.forum-list__last-reply a {
+  color: var(--r-menu-text);
+  text-decoration: none;
+}
+
+.forum-list__last-reply a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Topic List
+   ========================================================================== */
+
+.forum-topic-list {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background-color: var(--r-background);
+}
+
+.forum-topic-list th {
+  padding: var(--apex-forum-padding);
+  text-align: start;
+  font-weight: var(--apex-font-semibold);
+  color: var(--r-text);
+  background-color: var(--r-background);
+  border-block-end: var(--apex-border-medium) solid var(--r-border);
+}
+
+.forum-topic-list td {
+  padding: var(--apex-forum-padding);
+  vertical-align: top;
+  border-block-end: var(--apex-border-thin) solid var(--r-border);
+  color: var(--r-text);
+}
+
+/* Row hover — avoids tbody (tables may lack it) */
+.forum-topic-list tr:hover,
+.forum-list tr:hover {
+  background-color: var(--r-menu-background-hover);
+}
+
+/* ==========================================================================
+   Sub-forums (Nested)
+   ========================================================================== */
+
+.forum-list--nested {
+  margin-inline-start: var(--apex-space-l);
+  font-size: var(--apex-text-base);
+}
+
+.forum-list--nested th,
+.forum-list--nested td {
+  padding: var(--apex-space-xs);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 61.99875rem) {
+  /* Hide less important columns on smaller screens */
+  .forum-list__posts {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99875rem) {
+  .forum-list,
+  .forum-topic-list {
+    display: block;
+  }
+
+  .forum-list th,
+  .forum-topic-list th {
+    display: none;
+  }
+
+  .forum-list tr,
+  .forum-list td,
+  .forum-topic-list tr,
+  .forum-topic-list td {
+    display: block;
+  }
+
+  .forum-list tr,
+  .forum-topic-list tr {
+    padding: var(--apex-forum-padding);
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
+
+  .forum-list td,
+  .forum-topic-list td {
+    padding: var(--apex-space-3xs) 0;
+    border: none;
+  }
+
+  .forum-list__icon {
+    position: absolute;
+    inset-inline-end: var(--apex-forum-padding);
+  }
+
+  .forum-list tr,
+  .forum-topic-list tr {
+    position: relative;
+  }
+}
+
+/* ==========================================================================
+   Container Query - Responsive White-Space
+   ========================================================================== */
+
+@container apex-region (min-width: 36rem) {
+  .forum-list__topics,
+  .forum-list__posts,
+  .forum-list__last-reply {
+    white-space: nowrap;
+  }
+}
+
+@container apex-region (max-width: 35.99875rem) {
+  .forum-list__topics,
+  .forum-list__posts,
+  .forum-list__last-reply {
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  .forum-list,
+  .forum-topic-list {
+    border: var(--apex-border-medium) solid var(--r-text);
+  }
+
+  .forum-list__title a:focus {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .forum-list,
+  .forum-topic-list {
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+
+  .forum-list th,
+  .forum-topic-list th {
+    border-color: CanvasText;
+  }
+
+  .forum-list td,
+  .forum-topic-list td {
+    border-color: CanvasText;
+  }
+
+  .forum-list__icon .icon {
+    border: var(--apex-border-thin) solid CanvasText;
+  }
+
+  .forum-list__title a:focus {
+    outline-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .forum-list__title a {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  .forum-list,
+  .forum-topic-list {
+    border: var(--apex-border-thin) solid var(--apex-print-border);
+  }
+
+  .forum-list tr:hover,
+  .forum-topic-list tr:hover {
+    background-color: inherit;
+  }
+}
+
+} /* end @layer apex.theme */

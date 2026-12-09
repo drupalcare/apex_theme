@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Content Below region partial.
+ *
+ * Variables:
+ * - page.content_below: Content below region content.
+ * - attributes_content_below: Additional HTML attributes for the region
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - width__content_below_fullwidth_on: Boolean for full-width mode.
+ * - width__content_below_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__content_below_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.content_below %}
+{% set content_below_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-content-below__inner' ~
+  (width__content_below_fullwidth_on ? ' apex-full-width') ~
+  (width__content_below_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__content_below_padding_block_off_on ? ' apex-padding-block-off') %}
+{% set attributes_content_below = attributes_content_below|default(create_attribute()) %}
+<!-- Start: Content Below -->
+<div id="content-below" {{ attributes_content_below.addClass(['apex-container', 'apex-region--single', 'apex-content-below']) }}>
+  <div id="content-below-inner" class="{{ content_below_inner_classes }}">
+    {{ page.content_below }}
+  </div>
+</div>
+<!-- End: Content Below -->
+{% endif %}

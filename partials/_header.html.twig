@@ -1,0 +1,95 @@
+{#
+/**
+ * @file
+ * Header region partial.
+ *
+ * Variables:
+ * - page.header: Header region content.
+ * - page.nav_offcanvas: Off-canvas navigation region.
+ * - page.overlay_search: Search overlay region.
+ * - attributes_header: Additional HTML attributes for the header (custom
+ *   CSS classes from theme settings arrive pre-added by apex_style).
+ * - aria_label_header: Custom ARIA label from theme settings (optional).
+ * - enabled_skip_links.skip_header_content: Whether to show skip link anchor.
+ * - svg_bars: SVG icon for menu bars (default).
+ * - svg_search: SVG icon for search (default).
+ * - offcanvas_trigger_svg: Custom SVG icon for off-canvas trigger (optional).
+ * - overlay_search_trigger_svg: Custom SVG icon for search trigger (optional).
+ * - overlay_search_default_trigger: FALSE hides the header search button
+ *   (apex_overlay_search's "use default trigger" setting; optional).
+ * - width__header_fullwidth_on: Boolean for full-width mode.
+ * - width__header_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__header_padding_block_off_on: Boolean for top and bottom padding off mode.
+ * - header_layout_class: Header layout class (e.g., 'apex-header--layout-default').
+ * - header_libraries: Array of library IDs to attach (theme base + apex_style layout + optional responsive).
+ * - style__header_sticky_on: Boolean, apex_style's sticky header setting. The
+ *   apex-header--sticky class is added only when it is TRUE and
+ *   page.nav_primary is empty, so the header and the sticky navigation never
+ *   stack.
+ * - page.nav_primary: Primary navigation region content (read for the sticky
+ *   header condition only).
+ */
+#}
+{% if page.header or page.nav_offcanvas %}
+{% set header_inner_classes = 'apex-container__inner apex-flex apex-header__inner' ~
+  (header_layout_class ? ' ' ~ header_layout_class : ' apex-header--layout-default') ~
+  (width__header_fullwidth_on ? ' apex-full-width') ~
+  (width__header_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__header_padding_block_off_on ? ' apex-padding-block-off') %}
+{% for lib in header_libraries|default(['apex_theme/header']) %}
+{{ attach_library(lib) }}
+{% endfor %}
+{% set attributes_header = attributes_header|default(create_attribute()) %}
+<!-- Start: Header -->
+<header id="header" {{ attributes_header.addClass(['apex-container', 'apex-region--single', 'apex-header', style__header_sticky_on and not page.nav_primary ? 'apex-header--sticky']) }} role="banner" aria-label="{{ aria_label_header|default('Site header'|t) }}">
+  <div id="header-inner" class="{{ header_inner_classes }}">
+
+    {# Skip link anchor #}
+    {% if enabled_skip_links.skip_header_content %}
+      <a id="header-content" tabindex="-1" class="apex-skip-target"></a>
+    {% endif %}
+
+    {# Main header content (logo, menu, etc.) #}
+    {{ page.header }}
+
+    {# Utility controls (after content in DOM) #}
+    {# apex_overlay_search sets overlay_search_default_trigger FALSE when the
+       site uses only its own trigger selectors; absent means show. #}
+    {% set show_search_trigger = page.overlay_search and (overlay_search_default_trigger ?? true) %}
+    {% if show_search_trigger or page.nav_offcanvas %}
+    <div class="apex-header__utilities">
+      {% if show_search_trigger %}
+      <div class="apex-svg-button__wrapper apex-header__utility apex-overlay-search__trigger apex-overlay-search__trigger--open">
+        <button
+          type="button"
+          class="apex-overlay-search__trigger"
+          aria-label="{{ 'Open search'|t }}"
+          aria-controls="overlay-search"
+          aria-expanded="false">
+          {# Sanitized by ApexOverlaySearchHooks; svg_search is a bundled partial. #}
+          <span aria-hidden="true">{{ overlay_search_trigger_svg|default(svg_search)|raw }}</span>
+          <span class="visually-hidden">{{ 'Open search'|t }}</span>
+        </button>
+      </div>
+      {% endif %}
+      {% if page.nav_offcanvas %}
+      <div class="apex-svg-button__wrapper apex-header__utility apex-menu__off-canvas-trigger apex-menu__off-canvas-trigger--open">
+        <button
+          type="button"
+          class="apex-svg-toggle"
+          aria-label="{{ 'Open menu'|t }}"
+          aria-controls="nav-offcanvas"
+          aria-expanded="false">
+          {# Sanitized by ApexOffCanvasHooks; svg_bars is a bundled partial. #}
+          <span aria-hidden="true">{{ offcanvas_trigger_svg|default(svg_bars)|raw }}</span>
+          <span class="visually-hidden">{{ 'Open menu'|t }}</span>
+        </button>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+
+</header>
+<!-- End: Header -->
+{% endif %}

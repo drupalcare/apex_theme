@@ -1,0 +1,155 @@
+{#
+/**
+ * @file
+ * Main Container region partial (sidebar_first, content, sidebar_second).
+ *
+ * Variables:
+ * - page.sidebar_first: First sidebar region content.
+ * - page.content: Main content region.
+ * - page.sidebar_second: Second sidebar region content.
+ * - style__sidebar_first_align: Block alignment class for sidebar first (optional).
+ * - style__content_align: Block alignment class for content (optional).
+ * - style__sidebar_second_align: Block alignment class for sidebar second (optional).
+ * - style__sidebar_first_valign: Vertical alignment class for sidebar first (optional).
+ * - style__content_valign: Vertical alignment class for content (optional).
+ * - style__sidebar_second_valign: Vertical alignment class for sidebar second (optional).
+ * - attributes_main_container: Additional HTML attributes for the
+ *   container (custom CSS classes from theme settings arrive pre-added
+ *   by apex_style).
+ * - attributes_sidebar_first: Additional HTML attributes for sidebar
+ *   first (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_content: Additional HTML attributes for content (custom
+ *   CSS classes from theme settings arrive pre-added by apex_style).
+ * - attributes_sidebar_second: Additional HTML attributes for sidebar
+ *   second (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - enabled_skip_links.skip_main_content: Whether to show skip link anchor.
+ * - main_layout: Layout class for the main container.
+ * - main_layout_order: Layout order class for the main container.
+ * - aria_label_main: Custom ARIA label for main content (optional).
+ * - aria_label_sidebar_first: Custom ARIA label for first sidebar (optional).
+ * - aria_label_sidebar_second: Custom ARIA label for second sidebar (optional).
+ * Width settings come at two scopes: full-width and gap-off are container
+ * decisions (a sidebar cannot break out of a constrained parent grid), while
+ * padding-off is per child. apex_width's schema declares the same 14
+ * `*_fullwidth_on` keys the partials use.
+ *
+ * - width__main_container_fullwidth_on: Boolean for full-width mode.
+ * - width__main_container_padding_inline_off_on: Boolean for container side padding off.
+ * - width__main_container_padding_block_off_on: Boolean for container top and bottom padding off.
+ * - width__main_container_gap_off_on: Boolean for main container gap-off mode.
+ * - width__sidebar_first_padding_inline_off_on: Boolean for sidebar first side padding off mode.
+ * - width__sidebar_first_padding_block_off_on: Boolean for sidebar first top and bottom padding off mode.
+ * - width__content_padding_inline_off_on: Boolean for content side padding off mode.
+ * - width__content_padding_block_off_on: Boolean for content top and bottom padding off mode.
+ * - width__sidebar_second_padding_inline_off_on: Boolean for sidebar second side padding off mode.
+ * - width__sidebar_second_padding_block_off_on: Boolean for sidebar second top and bottom padding off mode.
+ */
+#}
+{% set main_left = page.sidebar_first is not empty ? page.sidebar_first : null %}
+{% set main_middle = page.content is not empty ? page.content : null %}
+{% set main_right = page.sidebar_second is not empty ? page.sidebar_second : null %}
+
+{% if main_left or main_middle or main_right %}
+
+{% set main_regions = 0 %}
+{% if main_left %}
+  {% set main_regions = main_regions + 1 %}
+  {% set sidebar_first_outer_classes = 'apex-region-slot apex-main__slot apex-main__slot--aside apex-main__slot--sidebar-1' ~
+    (style__sidebar_first_valign is defined and style__sidebar_first_valign ? ' ' ~ style__sidebar_first_valign) %}
+  {% set sidebar_first_inner_classes = ['apex-region-slot__inner', 'apex-main__slot-inner', 'apex-main__slot-inner--sidebar-1', 'apex-fade', style__sidebar_first_align ?? null, width__sidebar_first_padding_inline_off_on ? 'apex-padding-inline-off', width__sidebar_first_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_sidebar_first = attributes_sidebar_first|default(create_attribute()) %}
+{% endif %}
+
+{% if main_middle %}
+  {% set main_regions = main_regions + 1 %}
+  {% set content_outer_classes = 'apex-region-slot apex-main__slot apex-main__slot--content' ~
+    (style__content_valign is defined and style__content_valign ? ' ' ~ style__content_valign) %}
+  {% set content_inner_classes = ['apex-region-slot__inner', 'apex-main__slot-inner', 'apex-main__slot-inner--content', 'apex-fade', style__content_align ?? null, width__content_padding_inline_off_on ? 'apex-padding-inline-off', width__content_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_content = attributes_content|default(create_attribute()) %}
+{% endif %}
+
+{% if main_right %}
+  {% set main_regions = main_regions + 1 %}
+  {% set sidebar_second_outer_classes = 'apex-region-slot apex-main__slot apex-main__slot--aside apex-main__slot--sidebar-2' ~
+    (style__sidebar_second_valign is defined and style__sidebar_second_valign ? ' ' ~ style__sidebar_second_valign) %}
+  {% set sidebar_second_inner_classes = ['apex-region-slot__inner', 'apex-main__slot-inner', 'apex-main__slot-inner--sidebar-2', 'apex-fade', style__sidebar_second_align ?? null, width__sidebar_second_padding_inline_off_on ? 'apex-padding-inline-off', width__sidebar_second_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_sidebar_second = attributes_sidebar_second|default(create_attribute()) %}
+{% endif %}
+
+{% set main_active = 'apex-active-' ~ main_regions %}
+
+{% set main_outer_classes = ['apex-container', 'apex-container--multi', 'apex-main', main_active]|filter(c => c) %}
+{% set attributes_main_container = attributes_main_container|default(create_attribute()) %}
+
+{% set main_inner = 'apex-container__inner apex-grid apex-main__inner' ~
+  (main_layout ? ' ' ~ main_layout) ~
+  (main_layout_order ? ' ' ~ main_layout_order) ~
+  (width__main_container_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__main_container_padding_block_off_on ? ' apex-padding-block-off') ~
+  (width__main_container_gap_off_on ? ' apex-gap-off') ~
+  (width__main_container_fullwidth_on ? ' apex-full-width') %}
+
+<!-- Start: Main -->
+<div id="main-container" {{ attributes_main_container.addClass(main_outer_classes) }}>
+  <div id="main-container-inner" class="{{ main_inner }}"{% if main_grid_columns %} style="--apex-grid-dynamic: {{ main_grid_columns }}"{% endif %}>
+
+    {% if sidebar_collapsible and (main_left or main_right) %}
+    <!-- Start: Sidebar Toggle Bar -->
+    {% set toggle_classes = ['apex-sidebar__toggle-bar'] %}
+    {% set toggle_attrs = create_attribute({role: 'toolbar', 'aria-label': 'Sidebar controls'|t, hidden: 'hidden'}) %}
+    {% if sidebar_scroll_toggle is defined and sidebar_scroll_toggle %}
+      {% set toggle_classes = toggle_classes|merge(['apex-sidebar__toggle-bar--scroll']) %}
+      {% set toggle_attrs = toggle_attrs.setAttribute('data-apex-sidebar-scroll-toggle', '') %}
+    {% endif %}
+    <div{{ toggle_attrs.addClass(toggle_classes) }}>
+      {% if main_left %}
+      <button type="button" class="apex-sidebar__toggle apex-sidebar__toggle--left" aria-expanded="true" aria-controls="sidebar-first" aria-label="{{ 'Collapse left sidebar'|t }}" title="{{ 'Collapse left sidebar'|t }}" data-apex-sidebar-target="left"></button>
+      {% endif %}
+      {% if main_left and main_right %}
+      <button type="button" class="apex-sidebar__toggle apex-sidebar__toggle--both" aria-expanded="true" aria-controls="sidebar-first sidebar-second" aria-label="{{ 'Collapse both sidebars'|t }}" title="{{ 'Collapse both sidebars'|t }}" data-apex-sidebar-target="both"></button>
+      {% endif %}
+      {% if main_right %}
+      <button type="button" class="apex-sidebar__toggle apex-sidebar__toggle--right" aria-expanded="true" aria-controls="sidebar-second" aria-label="{{ 'Collapse right sidebar'|t }}" title="{{ 'Collapse right sidebar'|t }}" data-apex-sidebar-target="right"></button>
+      {% endif %}
+    </div>
+    <!-- End: Sidebar Toggle Bar -->
+    {% endif %}
+
+    {% if main_left %}
+    <!-- Start: Left SideBar -->
+    <aside id="sidebar-first" class="{{ sidebar_first_outer_classes }}" role="complementary" aria-label="{{ aria_label_sidebar_first|default('Sidebar First'|t) }}">
+      <div {{ attributes_sidebar_first.addClass(sidebar_first_inner_classes) }}>
+        {{ main_left }}
+      </div>
+    </aside>
+    <!-- End: Left SideBar -->
+    {% endif %}
+
+    {% if main_middle %}
+    <!-- Start: Main Content -->
+    <main id="main-middle" class="{{ content_outer_classes }}" role="main"{% if aria_label_main %} aria-label="{{ aria_label_main }}"{% endif %}>
+      <div {{ attributes_content.addClass(content_inner_classes) }}>
+        {% if enabled_skip_links.skip_main_content %}
+        <a id="main-content" tabindex="-1"></a>
+        {% endif %}
+        {{ main_middle }}
+      </div>
+    </main>
+    <!-- End: Main Content -->
+    {% endif %}
+
+    {% if main_right %}
+    <!-- Start: Right SideBar -->
+    <aside id="sidebar-second" class="{{ sidebar_second_outer_classes }}" role="complementary" aria-label="{{ aria_label_sidebar_second|default('Sidebar Second'|t) }}">
+      <div {{ attributes_sidebar_second.addClass(sidebar_second_inner_classes) }}>
+        {{ main_right }}
+      </div>
+    </aside>
+    <!-- End: Right SideBar -->
+    {% endif %}
+
+  </div>
+</div>
+<!-- End: Main -->
+{% endif %}

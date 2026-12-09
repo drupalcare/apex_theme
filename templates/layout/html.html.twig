@@ -1,0 +1,129 @@
+{#
+  APEX theme (front-end). Basic structure of a single Drupal page.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Variables:
+  - logged_in: A flag indicating if user is logged in.
+  - root_path: The root path of the current page (e.g., node, admin, user).
+  - node_type: The content type for the current node, if the page is a node.
+  - head_title: List of text elements that make up the head_title variable.
+  May contain one or more of the following:
+  - title: The title of the page.
+  - name: The name of the site.
+  - slogan: The slogan of the site.
+  - page_top: Initial rendered markup. This should be printed before 'page'.
+  - page: The rendered page markup.
+  - page_bottom: Closing rendered markup. This variable should be printed after
+  'page'.
+  - db_offline: A flag indicating if the database is offline.
+  - placeholder_token: The token for generating head, css, js and js-bottom
+  placeholders.
+
+  @see template_preprocess_html()
+#}
+{% set body_classes = [
+    logged_in ? 'user-logged-in',
+    not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
+    db_offline ? 'db-offline',
+  ]
+%}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes.addClass(body_classes) }}>
+    {% if apex_modules.apex_preloader is defined and apex_modules.apex_preloader and preloader_show is defined and preloader_show %}
+      {# `preloader_message_html` must be in the hash below: `only` replaces the
+         context, and an embed's block bodies render in that replaced context,
+         so without it the "message" block references an undefined variable.
+         `apex_preloader` sets it in preprocess (ApexPreloaderHooks.php:81-83).
+         Remove `only` or this line, never both. #}
+      {% embed 'apex_preloader:overlay' with {
+        style: preloader_config.style ?? 'spinner',
+        animation: preloader_config.animation ?? 'spinner',
+        transition: preloader_config.transition ?? 'fade',
+        progress: preloader_config.progress ?? 'none',
+        progress_position: preloader_config.progress_position ?? 'below',
+        hide_on: preloader_config.hide_on ?? 'load',
+        text_text: preloader_config.text_text,
+        logo_url: preloader_config.logo_url,
+        logo_width: preloader_config.logo_width_value ?? 160,
+        logo_height: preloader_config.logo_height_value ?? 80,
+        preloader_message_html: preloader_message_html ?? '',
+      } only %}
+        {# Block must be a direct child of {% embed %}; the conditional
+           lives INSIDE the block. overlay.twig's has_message check (via
+           |trim is not empty) hides the .apex-preloader__message wrapper
+           when the block renders empty. #}
+        {% block message %}
+          {% if preloader_message_html %}{{ preloader_message_html }}{% endif %}
+        {% endblock %}
+      {% endembed %}
+    {% endif %}
+    {% if apex_modules.apex_back_to_top is defined and apex_modules.apex_back_to_top and back_to_top_show is defined and back_to_top_show %}
+      {#
+        The theme's declaration of every --apex-back-to-top-* default, in
+        @layer apex.tokens (the module writes only what the owner changed).
+        Attached here so a site with the module off never loads it.
+      #}
+      {{ attach_library('apex_theme/back-to-top-defaults') }}
+      {{ include('apex_back_to_top:button', {
+        position: back_to_top_config.position ?? 'bottom-right',
+        shape: back_to_top_config.shape ?? 'circle',
+        style: back_to_top_config.style ?? 'solid',
+        icon: back_to_top_config.icon ?? 'arrow-up',
+        progress_on: back_to_top_config.progress_on ?? false,
+      }, false) }}
+    {% endif %}
+    {# Rendered once, here, and printed below. #}
+    {% set page_markup %}{{ page }}{% endset %}
+    {#
+      Skip links to four sections in page.html.twig. The skip-links library is
+      lazy-loaded only when the module is enabled and a skip link is on.
+    #}
+    {% if apex_modules.apex_a11y is defined and apex_modules.apex_a11y and enabled_skip_links is defined and (enabled_skip_links.skip_header_content or enabled_skip_links.skip_navigation_content or enabled_skip_links.skip_main_content or enabled_skip_links.skip_footer_content) %}
+      {{ attach_library('apex_a11y/skip-links') }}
+    {% endif %}
+    {% if apex_modules.apex_a11y is defined and apex_modules.apex_a11y and enabled_skip_links is defined %}
+      {# A link prints only when the rendered page holds its target. A region
+         can be removed while the page renders, so the region variables
+         cannot tell. #}
+      {% if enabled_skip_links.skip_header_content and 'id="header-content"' in page_markup %}
+        <a href="#header-content" class="visually-hidden focusable apex-skip-link">{{ 'Skip to header'|t }}</a>
+      {% endif %}
+      {% if enabled_skip_links.skip_navigation_content and 'id="main-navigation-content"' in page_markup %}
+        <a href="#main-navigation-content" class="visually-hidden focusable apex-skip-link">{{ 'Skip to main navigation'|t }}</a>
+      {% endif %}
+      {% if enabled_skip_links.skip_main_content and 'id="main-content"' in page_markup %}
+        <a href="#main-content" class="visually-hidden focusable apex-skip-link">{{ 'Skip to main content'|t }}</a>
+      {% endif %}
+      {% if enabled_skip_links.skip_footer_content and 'id="footer-content"' in page_markup %}
+        <a href="#footer-content" class="visually-hidden focusable apex-skip-link">{{ 'Skip to footer'|t }}</a>
+      {% endif %}
+    {% endif %}
+
+    {# Broken image placeholder - lazy load when enabled #}
+    {% if apex_modules.apex_a11y is defined and apex_modules.apex_a11y and a11y_broken_image_placeholder is defined and a11y_broken_image_placeholder %}
+      {{ attach_library('apex_a11y/broken-images') }}
+    {% endif %}
+    {# Display enhancements - lazy load when enabled #}
+    {% if apex_modules.apex_display is defined and apex_modules.apex_display %}
+      {% if display_file_extensions is defined and display_file_extensions %}
+        {{ attach_library('apex_display/file-extensions') }}
+      {% endif %}
+      {% if display_clickable_images is defined and display_clickable_images %}
+        {{ attach_library('apex_display/clickable-images') }}
+      {% endif %}
+    {% endif %}
+
+    {{ page_top }}
+    {{ page_markup }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{#
+@file
+  APEX theme (front-end). User profile page.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Used when viewing a user profile page (e.g. /user/123).
+  Preserves default structure; use user--compact.html.twig for teaser/compact.
+
+  Available variables:
+  - content: A list of content items. Use 'content' to print all content, or
+  print a subset such as 'content.field_example'. Fields such as
+  'content.user_picture' are available.
+  - attributes: HTML attributes for the container element.
+  - user: The user entity.
+
+  @see \Drupal\user\UserThemeHooks::preprocessUser()
+#}
+<article{{ attributes.addClass('apex-user', 'apex-clear') }}>
+  {% if content %}
+    {{- content -}}
+  {% endif %}
+</article>

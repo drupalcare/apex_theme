@@ -1,0 +1,20 @@
+{#
+@file
+  APEX theme (front-end). Marker for new or updated content.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - status: Number representing the marker status to display. Use the constants
+  below for comparison:
+  - MARK_NEW
+  - MARK_UPDATED
+  - MARK_READ
+#}
+{% if logged_in %}
+  {% if status is constant('MARK_NEW') %}
+    <span class="marker marker-is-red">{{ 'New'|t }}</span>
+  {% elseif status is constant('MARK_UPDATED') %}
+    <span class="marker marker-is-green">{{ 'Updated'|t }}</span>
+  {% endif %}
+{% endif %}

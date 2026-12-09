@@ -1,0 +1,70 @@
+/**
+ * @file
+ * APEX Theme - back-to-top custom-property defaults.
+ *
+ * The theme owns the default of the thirteen `--apex-back-to-top-*`
+ * properties `apex_back_to_top` reads, so the module can emit only what the
+ * site owner changed and needs no inline `var(--x, 46px)` fallbacks.
+ *
+ * Why `@layer apex.tokens`, not un-layered: the default has to be losable.
+ * `ApexBackToTopHooks::preprocessHtml()` injects the owner's values through
+ * `ApexInlineCssInjector` into `@layer apex.components`, which outranks
+ * `apex.tokens`. Un-layered, these declarations would beat the module at any
+ * specificity and every back-to-top setting would go inert.
+ *
+ * The values are the module's constants, and `apex_theme.settings.yml` ships
+ * the same ones, so every APEX site starts with one look.
+ *
+ * CSS cannot read a PHP constant, so this file is the one copy that cannot be
+ * deleted: `BackToTopThemeDefaultsDriftTest` fails by name when any line
+ * disagrees with `Drupal\apex_back_to_top\BackToTopDefaults`.
+ *
+ * Scoped to the module's own selectors (`.apex-back-to-top` and
+ * `.apex-back-to-top-sentinel-wrapper`), not `:root`, so a default sits where
+ * the value it replaces sits.
+ *
+ * No `prefers-reduced-motion` / `prefers-contrast` / `forced-colors` / `print`
+ * block, as in `css/base/apex-tokens.css`: this file paints nothing, and
+ * `apex_back_to_top`'s `button.css`, which consumes every property, carries
+ * all four.
+ *
+ * @see Drupal\apex_back_to_top\BackToTopDefaults
+ * @see modules/apex/modules/apex_back_to_top/components/button/button.css
+ *
+ * @license SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.tokens {
+  .apex-back-to-top {
+    /* Colors. None of these had a fallback anywhere before this file, so an
+     un-injected button was a transparent box with inherited text. */
+    --apex-back-to-top-background: #1c1917;
+    --apex-back-to-top-border: #1c1917;
+    --apex-back-to-top-icon: #fff;
+    --apex-back-to-top-progress: #2563eb;
+    --apex-back-to-top-hover: #2563eb;
+
+    /* Dimensions. */
+    --apex-back-to-top-size: 48px;
+    --apex-back-to-top-border-size: 2px;
+    --apex-back-to-top-icon-size: 24px;
+    --apex-back-to-top-progress-size: 3px;
+    --apex-back-to-top-margin-vertical: 24px;
+    --apex-back-to-top-margin-horizontal: 24px;
+
+    /* Derived rather than stored: the module computes this from the SHAPE
+     setting (square 0, rounded-square 12px, circle 9999px) rather than from a
+     radius setting, so the default here is the radius of the default shape,
+     which is `circle`. A shape change still overrides it from
+     `apex.components`. */
+    --apex-back-to-top-radius: 9999px;
+  }
+
+  .apex-back-to-top-sentinel-wrapper {
+    /* Derived likewise: the sentinel is as tall as the scroll distance after
+     which the button appears, so this is SCROLL_THRESHOLD. It is declared on
+     the wrapper because that is the element the module writes it on -- the
+     sentinel inside reads it by inheritance. */
+    --apex-back-to-top-sentinel-height: 400px;
+  }
+} /* end @layer apex.tokens */

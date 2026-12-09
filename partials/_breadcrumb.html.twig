@@ -1,0 +1,38 @@
+{#
+/**
+ * @file
+ * Breadcrumb region partial.
+ *
+ * Variables:
+ * - page.breadcrumb: Breadcrumb region content.
+ * - attributes_breadcrumb: Additional HTML attributes for the breadcrumb
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - is_front: Whether the current page is the front page.
+ * - width__breadcrumb_fullwidth_on: Boolean for full-width mode.
+ * - width__breadcrumb_padding_inline_off_on: Boolean for side padding off mode.
+ * - width__breadcrumb_padding_block_off_on: Boolean for top and bottom padding off mode.
+ */
+#}
+{% if page.breadcrumb and not is_front %}
+{% set breadcrumb_inner_classes = 'apex-container__inner apex-grid apex-grid-1 apex-fade apex-breadcrumb__inner' ~
+  (width__breadcrumb_fullwidth_on ? ' apex-full-width') ~
+  (width__breadcrumb_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__breadcrumb_padding_block_off_on ? ' apex-padding-block-off') %}
+{#
+  A layout container, not a landmark: the breadcrumb block is itself a <nav>,
+  and a wrapping <nav> would nest two landmarks with the same name (axe
+  landmark-unique). The block keeps the landmark because it carries it
+  wherever it is placed. Not owner-configurable (apex_a11y's
+  ARIA_SEMANTIC_LABELS has no breadcrumb entry).
+
+  @see themes/apex_theme/templates/navigation/breadcrumb.html.twig
+#}
+{% set attributes_breadcrumb = attributes_breadcrumb|default(create_attribute()) %}
+<!-- Start: Breadcrumb -->
+<div id="breadcrumb" {{ attributes_breadcrumb.addClass(['apex-container', 'apex-region--single', 'apex-breadcrumb']) }}>
+  <div id="breadcrumb-inner" class="{{ breadcrumb_inner_classes }}">
+    {{ page.breadcrumb }}
+  </div>
+</div>
+<!-- End: Breadcrumb -->
+{% endif %}

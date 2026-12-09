@@ -1,0 +1,18 @@
+{#
+@file
+  APEX theme (front-end). Datetime form element.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - attributes: HTML attributes for the datetime form element.
+  - content: The datelist form element to be output.
+
+  @see template_preprocess_datetime_form()
+#}
+{% set classes = [
+    'apex-clear',
+    'container-inline',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>{{ content }}</div>

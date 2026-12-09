@@ -1,0 +1,12 @@
+features:
+  favicon: 1
+  logo: true
+  name: true
+  node_user_picture: 1
+  comment_user_picture: 1
+  comment_user_verification: 1
+  slogan: true
+logo:
+  use_default: 1
+favicon:
+  use_default: 1

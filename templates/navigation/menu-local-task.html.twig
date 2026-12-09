@@ -1,0 +1,70 @@
+{#
+@file
+  APEX theme (front-end). Local task link.
+  Copyright (c) 2025 Flash Web Center, LLC
+  SPDX-License-Identifier: GPL-2.0-or-later
+
+  Available variables:
+  - attributes: HTML attributes for the wrapper element.
+  - is_active: Whether the task item is an active tab.
+  - link: A rendered link element.
+  - tab_type: Tab type detected from route. Supported types:
+  - view: Canonical/view page
+  - edit: Edit form
+  - delete: Delete form
+  - revisions: Revision history
+  - clone: Entity clone (entity_clone module)
+  - translate: Translation overview (content_translation module)
+  - devel: Devel tools (devel module)
+  - layout: Layout builder (layout_builder module)
+  - login: User login page
+  - register: User registration page
+  - reset-password: Password reset page
+
+  Note: This template renders the content for each task item in
+  menu-local-tasks.html.twig.
+
+  All eight tab styles include per-tab-type color coding and icons.
+  The tab_type variable (set in preprocess) drives both the CSS
+  color assignment and the icon selection.
+
+  @see template_preprocess_menu_local_task()
+  @see \Drupal\apex_tabs\Hook\ApexTabsHooks::preprocessMenuLocalTask()
+#}
+{# Build classes array #}
+{%
+  set classes = [
+    'task-local',
+    is_active ? 'is-active',
+    tab_type ? 'apex-style-tabs__item',
+    tab_type ? 'apex-style-tabs__item--' ~ tab_type,
+  ]
+%}
+
+<li{{ attributes.addClass(classes) }}>
+  {{ link }}
+  {# Tab type icons: SVG partials #}
+  {% if tab_type == 'view' %}
+    {{ include('@apex_theme/partials/svg/_view-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'edit' %}
+    {{ include('@apex_theme/partials/svg/_edit-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'delete' %}
+    {{ include('@apex_theme/partials/svg/_delete-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'revisions' %}
+    {{ include('@apex_theme/partials/svg/_revisions-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'clone' %}
+    {{ include('@apex_theme/partials/svg/_clone-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'translate' %}
+    {{ include('@apex_theme/partials/svg/_translate-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'devel' %}
+    {{ include('@apex_theme/partials/svg/_devel-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'layout' %}
+    {{ include('@apex_theme/partials/svg/_layout-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'login' %}
+    {{ include('@apex_theme/partials/svg/_login-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'register' %}
+    {{ include('@apex_theme/partials/svg/_register-icon.html.twig', {}, false) }}
+  {% elseif tab_type == 'reset-password' %}
+    {{ include('@apex_theme/partials/svg/_reset-password-icon.html.twig', {}, false) }}
+  {% endif %}
+</li>

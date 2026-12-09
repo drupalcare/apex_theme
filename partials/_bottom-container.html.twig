@@ -1,0 +1,153 @@
+{#
+/**
+ * @file
+ * Bottom Container region partial (bottom_first, bottom_second, bottom_third, bottom_fourth).
+ *
+ * Variables:
+ * - page.bottom_first: First bottom region content.
+ * - page.bottom_second: Second bottom region content.
+ * - page.bottom_third: Third bottom region content.
+ * - page.bottom_fourth: Fourth bottom region content.
+ * - style__bottom_first_align: Block alignment class for bottom first (optional).
+ * - style__bottom_second_align: Block alignment class for bottom second (optional).
+ * - style__bottom_third_align: Block alignment class for bottom third (optional).
+ * - style__bottom_fourth_align: Block alignment class for bottom fourth (optional).
+ * - style__bottom_first_valign: Vertical alignment class for bottom first (optional).
+ * - style__bottom_second_valign: Vertical alignment class for bottom second (optional).
+ * - style__bottom_third_valign: Vertical alignment class for bottom third (optional).
+ * - style__bottom_fourth_valign: Vertical alignment class for bottom fourth (optional).
+ * - attributes_bottom_container: Additional HTML attributes (custom CSS
+ *   classes from theme settings arrive pre-added by apex_style; ARIA
+ *   landmarks added by apex_a11y; animation classes added by
+ *   apex_animation).
+ * - attributes_bottom_first: Additional HTML attributes for bottom first
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_bottom_second: Additional HTML attributes for bottom
+ *   second (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_bottom_third: Additional HTML attributes for bottom third
+ *   (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - attributes_bottom_fourth: Additional HTML attributes for bottom
+ *   fourth (custom CSS classes from theme settings arrive pre-added by
+ *   apex_style).
+ * - bottom_layout: Layout class for the bottom container.
+ * Width settings come at two scopes: full-width and gap-off are container
+ * decisions (a column cannot break out of a constrained parent grid), while
+ * padding-off is per child.
+ *
+ * - width__bottom_container_fullwidth_on: Boolean for full-width mode.
+ * - width__bottom_container_padding_inline_off_on: Boolean for container side padding off.
+ * - width__bottom_container_padding_block_off_on: Boolean for container top and bottom padding off.
+ * - width__bottom_container_gap_off_on: Boolean for bottom container gap-off mode.
+ * - width__bottom_first_padding_inline_off_on: Boolean for bottom first side padding off mode.
+ * - width__bottom_first_padding_block_off_on: Boolean for bottom first top and bottom padding off mode.
+ * - width__bottom_second_padding_inline_off_on: Boolean for bottom second side padding off mode.
+ * - width__bottom_second_padding_block_off_on: Boolean for bottom second top and bottom padding off mode.
+ * - width__bottom_third_padding_inline_off_on: Boolean for bottom third side padding off mode.
+ * - width__bottom_third_padding_block_off_on: Boolean for bottom third top and bottom padding off mode.
+ * - width__bottom_fourth_padding_inline_off_on: Boolean for bottom fourth side padding off mode.
+ * - width__bottom_fourth_padding_block_off_on: Boolean for bottom fourth top and bottom padding off mode.
+ */
+#}
+{% set bottom_first = page.bottom_first is not empty ? page.bottom_first : null %}
+{% set bottom_second = page.bottom_second is not empty ? page.bottom_second : null %}
+{% set bottom_third = page.bottom_third is not empty ? page.bottom_third : null %}
+{% set bottom_fourth = page.bottom_fourth is not empty ? page.bottom_fourth : null %}
+
+{% if bottom_first or bottom_second or bottom_third or bottom_fourth %}
+
+{% set bottom_regions = 0 %}
+
+{% if bottom_first %}
+  {% set bottom_regions = bottom_regions + 1 %}
+  {% set bottom_first_outer_classes = 'apex-region-slot apex-bottom__slot apex-bottom__slot--1' ~
+    (style__bottom_first_valign is defined and style__bottom_first_valign ? ' ' ~ style__bottom_first_valign) %}
+  {% set bottom_first_inner_classes = ['apex-region-slot__inner', 'apex-bottom__slot-inner', 'apex-bottom__slot-inner--1', 'apex-fade', style__bottom_first_align ?? null, width__bottom_first_padding_inline_off_on ? 'apex-padding-inline-off', width__bottom_first_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_bottom_first = attributes_bottom_first|default(create_attribute()) %}
+{% endif %}
+
+{% if bottom_second %}
+  {% set bottom_regions = bottom_regions + 1 %}
+  {% set bottom_second_outer_classes = 'apex-region-slot apex-bottom__slot apex-bottom__slot--2' ~
+    (style__bottom_second_valign is defined and style__bottom_second_valign ? ' ' ~ style__bottom_second_valign) %}
+  {% set bottom_second_inner_classes = ['apex-region-slot__inner', 'apex-bottom__slot-inner', 'apex-bottom__slot-inner--2', 'apex-fade', style__bottom_second_align ?? null, width__bottom_second_padding_inline_off_on ? 'apex-padding-inline-off', width__bottom_second_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_bottom_second = attributes_bottom_second|default(create_attribute()) %}
+{% endif %}
+
+{% if bottom_third %}
+  {% set bottom_regions = bottom_regions + 1 %}
+  {% set bottom_third_outer_classes = 'apex-region-slot apex-bottom__slot apex-bottom__slot--3' ~
+    (style__bottom_third_valign is defined and style__bottom_third_valign ? ' ' ~ style__bottom_third_valign) %}
+  {% set bottom_third_inner_classes = ['apex-region-slot__inner', 'apex-bottom__slot-inner', 'apex-bottom__slot-inner--3', 'apex-fade', style__bottom_third_align ?? null, width__bottom_third_padding_inline_off_on ? 'apex-padding-inline-off', width__bottom_third_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_bottom_third = attributes_bottom_third|default(create_attribute()) %}
+{% endif %}
+
+{% if bottom_fourth %}
+  {% set bottom_regions = bottom_regions + 1 %}
+  {% set bottom_fourth_outer_classes = 'apex-region-slot apex-bottom__slot apex-bottom__slot--4' ~
+    (style__bottom_fourth_valign is defined and style__bottom_fourth_valign ? ' ' ~ style__bottom_fourth_valign) %}
+  {% set bottom_fourth_inner_classes = ['apex-region-slot__inner', 'apex-bottom__slot-inner', 'apex-bottom__slot-inner--4', 'apex-fade', style__bottom_fourth_align ?? null, width__bottom_fourth_padding_inline_off_on ? 'apex-padding-inline-off', width__bottom_fourth_padding_block_off_on ? 'apex-padding-block-off']|filter(c => c) %}
+  {% set attributes_bottom_fourth = attributes_bottom_fourth|default(create_attribute()) %}
+{% endif %}
+
+{% set bottom_active = 'apex-active-' ~ bottom_regions %}
+
+{% set bottom_outer_classes = ['apex-container', 'apex-container--multi', 'apex-bottom', bottom_active]|filter(c => c) %}
+{% set attributes_bottom_container = attributes_bottom_container|default(create_attribute()) %}
+
+{% set bottom_inner = 'apex-container__inner apex-grid apex-bottom__inner' ~
+  (bottom_layout ? ' ' ~ bottom_layout) ~
+  (width__bottom_container_padding_inline_off_on ? ' apex-padding-inline-off') ~ (width__bottom_container_padding_block_off_on ? ' apex-padding-block-off') ~
+  (width__bottom_container_gap_off_on ? ' apex-gap-off') ~
+  (width__bottom_container_fullwidth_on ? ' apex-full-width') %}
+
+<!-- Start: Bottom Container -->
+<div id="bottom-container" {{ attributes_bottom_container.addClass(bottom_outer_classes) }}>
+  <div id="bottom-container-inner" class="{{ bottom_inner }}"{% if bottom_grid_columns %} style="--apex-grid-dynamic: {{ bottom_grid_columns }}"{% endif %}>
+
+    {% if bottom_first %}
+    <!-- Start: Bottom First -->
+    <div id="bottom-first" class="{{ bottom_first_outer_classes }}">
+      <div {{ attributes_bottom_first.addClass(bottom_first_inner_classes) }}>
+        {{ bottom_first }}
+      </div>
+    </div>
+    <!-- End: Bottom First -->
+    {% endif %}
+
+    {% if bottom_second %}
+    <!-- Start: Bottom Second -->
+    <div id="bottom-second" class="{{ bottom_second_outer_classes }}">
+      <div {{ attributes_bottom_second.addClass(bottom_second_inner_classes) }}>
+        {{ bottom_second }}
+      </div>
+    </div>
+    <!-- End: Bottom Second -->
+    {% endif %}
+
+    {% if bottom_third %}
+    <!-- Start: Bottom Third -->
+    <div id="bottom-third" class="{{ bottom_third_outer_classes }}">
+      <div {{ attributes_bottom_third.addClass(bottom_third_inner_classes) }}>
+        {{ bottom_third }}
+      </div>
+    </div>
+    <!-- End: Bottom Third -->
+    {% endif %}
+
+    {% if bottom_fourth %}
+    <!-- Start: Bottom Fourth -->
+    <div id="bottom-fourth" class="{{ bottom_fourth_outer_classes }}">
+      <div {{ attributes_bottom_fourth.addClass(bottom_fourth_inner_classes) }}>
+        {{ bottom_fourth }}
+      </div>
+    </div>
+    <!-- End: Bottom Fourth -->
+    {% endif %}
+
+  </div>
+</div>
+<!-- End: Bottom Container -->
+{% endif %}

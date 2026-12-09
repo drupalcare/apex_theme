@@ -1,0 +1,669 @@
+/**
+ * @file
+ * APEX Theme - Modern CSS Reset/Normalize.
+ *
+ * A modern, minimal CSS reset using logical properties for RTL support.
+ *
+ * Scoped to .apex-page where needed to prevent affecting admin UI (Claro).
+ * Global resets (box-sizing, html/body, accessibility) remain unscoped.
+ *
+ * @see https://www.joshwcomeau.com/css/custom-css-reset/
+ * @see https://piccalil.li/blog/a-more-modern-css-reset/
+ *
+ * Wrapped in @layer apex.reset (lowest-priority content layer). All
+ * `!important` here is intentional: `!important` reverses inside layers, so
+ * reset-layer `!important` beats later-layer `!important`, which
+ * `.visually-hidden` and `prefers-reduced-motion` overrides need.
+ *
+ * @license   SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+@layer apex.reset {
+
+/* ==========================================================================
+   GLOBAL RESETS
+   Safe for all contexts, including admin toolbar and overlays.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Box Sizing
+   -------------------------------------------------------------------------- */
+
+/**
+ * Use border-box by default, globally.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Root & Body
+   -------------------------------------------------------------------------- */
+
+/**
+ * Prevent font size inflation on mobile.
+ * Set base line height for readability.
+ */
+html {
+  text-size-adjust: 100%;
+  line-height: 1.5;
+}
+
+/**
+ * Remove default margin.
+ * Set min-height for sticky footers.
+ * Enable smooth animations to auto/fit-content (modern browsers).
+ */
+body {
+  /* svh: smallest viewport height, a sticky-footer floor that ignores the
+     mobile URL-bar state (see apex-layout.css for `.apex-page`). */
+  min-block-size: 100svh;
+  margin: 0;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/**
+ * Enable smooth animations to auto heights (Chrome 129+).
+ */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Universal Utilities (class-based, self-scoped)
+   -------------------------------------------------------------------------- */
+
+/**
+ * Template - hide in all browsers.
+ */
+template {
+  display: none;
+}
+
+/**
+ * Hidden attribute - ensure it works.
+ */
+[hidden] {
+  display: none !important;
+}
+
+/**
+ * Main element - correct display in IE.
+ */
+main {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility (global)
+   -------------------------------------------------------------------------- */
+
+/**
+ * Reduced motion - disable animations and transitions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * Visually hidden - accessible hiding.
+ */
+.visually-hidden,
+.sr-only {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/**
+ * Skip link pattern - visible on focus.
+ */
+.visually-hidden:focus,
+.sr-only:focus {
+  position: static !important;
+  inline-size: auto !important;
+  block-size: auto !important;
+  padding: inherit !important;
+  margin: inherit !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+}
+
+/* ==========================================================================
+   THEME-SCOPED RESETS
+   Only apply inside .apex-page to prevent affecting admin UI.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+/**
+ * Headings fill each line and only avoid a lone last word; `balance` broke
+ * long titles early, leaving the first line half empty.
+ * Prevent text overflow.
+ */
+.apex-page h1,
+.apex-page h2,
+.apex-page h3,
+.apex-page h4,
+.apex-page h5,
+.apex-page h6 {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/**
+ * Headings take `anywhere`, not `break-word`: only `anywhere` shrinks the
+ * element's min-content size. `break-word` still reports the unbroken word
+ * as the minimum width, so a parent sized by its content (a grid track, a
+ * flex item) grows to fit the whole word and the page scrolls sideways.
+ *
+ * The page title is `<h1 class="title-text">`
+ * (templates/content/page-title.html.twig), covered by `h1`. `p` keeps
+ * `break-word`: body copy sits in a width-constrained column, where
+ * `anywhere` would break ordinary long URLs mid-word too eagerly.
+ */
+.apex-page h1,
+.apex-page h2,
+.apex-page h3,
+.apex-page h4,
+.apex-page h5,
+.apex-page h6 {
+  overflow-wrap: anywhere;
+}
+
+/**
+ * Improve text rendering for large text.
+ */
+.apex-page h1 {
+  font-size: 2em;
+  margin-block: 0.67em;
+  margin-inline: 0;
+}
+
+/**
+ * The site name is an <h1> on the front page and a <div> elsewhere (see
+ * block--system-branding-block.html.twig). Both must look identical, so the
+ * element defaults are neutralized for that one element.
+ *
+ * It lives in apex.reset on purpose: apex_typography owns the site name's
+ * size in apex.base, so `font-size: inherit` here loses to it when present
+ * and any higher layer would steal the setting.
+ */
+.apex-page h1.site-name {
+  font-size: inherit;
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+/**
+ * Paragraphs - pretty wrap for better line breaks.
+ */
+.apex-page p {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/**
+ * Monospace sizing, for `pre` only.
+ *
+ * `code`, `kbd` and `samp` are absent: apex-base.css is un-layered and sets
+ * their font-family and font-size (and `pre`'s `overflow-x: auto`), so a
+ * value here could never render.
+ */
+.apex-page pre {
+  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
+  font-size: 1em;
+}
+
+/**
+ * Subscript - keep it off the line box.
+ */
+.apex-page sub {
+  inset-block-end: -0.25em;
+}
+
+/**
+ * Abbreviations with titles.
+ *
+ * `text-decoration` is not here: apex-base.css sets it un-layered.
+ */
+.apex-page abbr[title] {
+  border-block-end: none;
+}
+
+/**
+ * Bold - ensure bolder weight, for `b` only.
+ *
+ * `strong` is set by apex-base.css, which outranks this file; `b` is not.
+ */
+.apex-page b {
+  font-weight: bolder;
+}
+
+/* --------------------------------------------------------------------------
+   Links
+   -------------------------------------------------------------------------- */
+
+/**
+ * Links - remove background color in older browsers.
+ */
+.apex-page a {
+  background-color: transparent;
+  color: inherit;
+  text-decoration-skip-ink: auto;
+}
+
+/**
+ * Links inside headings inherit styles.
+ */
+.apex-page h1 a,
+.apex-page h2 a,
+.apex-page h3 a,
+.apex-page h4 a,
+.apex-page h5 a,
+.apex-page h6 a {
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Media
+   -------------------------------------------------------------------------- */
+
+/**
+ * Make media elements responsive by default.
+ * Block display prevents inline gaps.
+ */
+.apex-page img,
+.apex-page video,
+.apex-page canvas,
+.apex-page picture {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/**
+ * SVG is responsive like the media above but is not set to display: block.
+ *
+ * An `<img>` is almost always a block-level picture; an `<svg>` is almost
+ * always an icon inside a line of text, which display: block would drop onto
+ * its own line. `vertical-align: middle` closes the same descender gap
+ * without leaving the line box.
+ *
+ * Pinned by `SvgDisplayResetDriftTest`, so `svg` cannot rejoin the list
+ * above.
+ */
+.apex-page svg {
+  max-inline-size: 100%;
+  block-size: auto;
+  vertical-align: middle;
+}
+
+/**
+ * Images - remove border in older browsers.
+ */
+.apex-page img,
+.apex-page .apex-image {
+  border-style: none;
+  vertical-align: middle;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/**
+ * SVG - prevent overflow in IE.
+ */
+.apex-page svg:not(:root) {
+  overflow: hidden;
+}
+
+/**
+ * Embedded objects.
+ */
+.apex-page object,
+.apex-page embed,
+.apex-page iframe {
+  max-inline-size: 100%;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+/**
+ * Form elements - inherit font styles.
+ */
+.apex-page button,
+.apex-page input,
+.apex-page optgroup,
+.apex-page select,
+.apex-page textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+  margin: 0;
+}
+
+/**
+ * Remove default appearance for consistent styling.
+ */
+.apex-page button,
+.apex-page input,
+.apex-page select,
+.apex-page textarea {
+  background-color: transparent;
+  border: var(--apex-border-thin) solid;
+  border-radius: 0;
+}
+
+/**
+ * Buttons - show overflow in IE, remove text transform.
+ */
+.apex-page button,
+.apex-page input {
+  overflow: visible;
+}
+
+.apex-page button,
+.apex-page select {
+  text-transform: none;
+}
+
+/**
+ * Clickable elements - correct appearance and pointer.
+ */
+.apex-page button,
+.apex-page [type='button'],
+.apex-page [type='reset'],
+.apex-page [type='submit'] {
+  appearance: auto;
+  cursor: pointer;
+}
+
+/**
+ * Remove inner border and padding in Firefox.
+ */
+.apex-page button::-moz-focus-inner,
+.apex-page [type='button']::-moz-focus-inner,
+.apex-page [type='reset']::-moz-focus-inner,
+.apex-page [type='submit']::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+/**
+ * Restore focus styles unset by previous rule.
+ */
+.apex-page button:-moz-focusring,
+.apex-page [type='button']:-moz-focusring,
+.apex-page [type='reset']:-moz-focusring,
+.apex-page [type='submit']:-moz-focusring {
+  outline: var(--apex-border-thin) dotted ButtonText;
+}
+
+/**
+ * Fieldset - consistent padding.
+ */
+.apex-page fieldset {
+  padding-block-start: 0.35em;
+  padding-inline: 0.75em;
+  padding-block-end: 0.625em;
+}
+
+/**
+ * Legend - correct display and sizing.
+ */
+.apex-page legend {
+  box-sizing: border-box;
+  display: table;
+  max-inline-size: 100%;
+  padding: 0;
+  white-space: normal;
+}
+
+/**
+ * Progress - vertical alignment.
+ */
+.apex-page progress {
+  vertical-align: baseline;
+}
+
+/**
+ * Textarea - only vertical resize, auto overflow.
+ */
+.apex-page textarea {
+  overflow: auto;
+}
+
+/**
+ * Checkbox and radio - consistent box sizing.
+ */
+.apex-page [type='checkbox'],
+.apex-page [type='radio'] {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/**
+ * Number input spinners.
+ */
+.apex-page [type='number']::-webkit-inner-spin-button,
+.apex-page [type='number']::-webkit-outer-spin-button {
+  block-size: auto;
+}
+
+/**
+ * Search input - correct appearance and outline.
+ */
+.apex-page [type='search'] {
+  appearance: textfield;
+  outline-offset: -2px;
+}
+
+.apex-page [type='search']::-webkit-search-decoration {
+  appearance: none;
+}
+
+/**
+ * File upload button.
+ */
+.apex-page ::-webkit-file-upload-button {
+  appearance: auto;
+  font: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Elements
+   -------------------------------------------------------------------------- */
+
+/**
+ * Details and summary - correct display.
+ */
+.apex-page details {
+  display: block;
+}
+
+.apex-page summary {
+  display: list-item;
+}
+
+/**
+ * Dialog - correct display, remove backdrop.
+ */
+.apex-page dialog {
+  background-color: var(--r-background, Canvas);
+  border: var(--apex-border-thin) solid var(--r-border, CanvasText);
+  color: var(--r-text, CanvasText);
+  block-size: fit-content;
+  inline-size: fit-content;
+  margin: auto;
+  padding: var(--apex-space-m);
+  position: absolute;
+}
+
+.apex-page dialog:not([open]) {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Miscellaneous
+   -------------------------------------------------------------------------- */
+
+/**
+ * Horizontal rule - consistent styling.
+ */
+.apex-page hr {
+  box-sizing: content-box;
+  block-size: 0;
+  overflow: visible;
+  margin-inline: 0;
+}
+
+/**
+ * Table - collapse borders, inherit text alignment.
+ */
+.apex-page table {
+  border-spacing: 0;
+  text-indent: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Focus (theme-scoped)
+   -------------------------------------------------------------------------- */
+
+/**
+ * Focus visible - ensure visible focus indicators.
+ */
+.apex-page :focus-visible {
+  /* The color comes from the token, not `currentcolor`: on a focused link
+     that is the link's own accent, which can fall below WCAG 1.4.11's 3:1
+     against its surface. */
+  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+  outline-offset: var(--apex-focus-ring-offset);
+}
+
+/* ==========================================================================
+   APEX NORMALIZE - COMMERCIAL HARDENING (theme-scoped)
+   Safe, zero-breaking enhancements
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   MEDIA EDGE CASES
+   -------------------------------------------------------------------------- */
+
+.apex-page audio,
+.apex-page video {
+  max-inline-size: 100%;
+}
+
+/* Embedded video safety */
+.apex-page iframe[src*="youtube"],
+.apex-page iframe[src*="vimeo"],
+.apex-page iframe[src*="player"] {
+  aspect-ratio: 16 / 9;
+}
+
+/* --------------------------------------------------------------------------
+   FORM EDGE STATES
+   -------------------------------------------------------------------------- */
+
+.apex-page button:disabled,
+.apex-page input:disabled,
+.apex-page select:disabled,
+.apex-page textarea:disabled {
+  cursor: not-allowed;
+  opacity: var(--apex-opacity-secondary);
+}
+
+.apex-page fieldset:disabled {
+  opacity: var(--apex-opacity-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   DETAILS / SUMMARY SAFETY
+   -------------------------------------------------------------------------- */
+
+.apex-page summary::-webkit-details-marker {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   DIALOG BACKDROP
+   -------------------------------------------------------------------------- */
+
+.apex-page dialog::backdrop {
+  background: color-mix(in srgb, var(--r-text, CanvasText), transparent 50%);
+}
+
+/* ==========================================================================
+   Accessibility: High Contrast
+   ========================================================================== */
+
+@media (prefers-contrast: more) {
+  /* fieldset border-width lives in apex-base.css, which outranks this file. */
+  .apex-page :focus-visible {
+    outline-width: var(--apex-border-thick);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  .apex-page button,
+  .apex-page input,
+  .apex-page select,
+  .apex-page textarea {
+    border-color: ButtonText;
+  }
+
+  /* fieldset border-color lives in apex-base.css, which outranks this file. */
+  .apex-page :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .apex-page dialog {
+    border-color: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   Print
+   ========================================================================== */
+
+@media print {
+  .apex-page dialog {
+    border-color: var(--apex-print-border);
+  }
+}
+
+} /* end @layer apex.reset */
