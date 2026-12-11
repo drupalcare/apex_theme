@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -104,7 +105,7 @@ final class TableColorDeclarationDriftTest extends UnitTestCase {
    *   Absolute path, no trailing slash.
    */
   private static function cssRoot(): string {
-    return dirname(__DIR__, 5) . '/themes/apex_theme/css';
+    return ApexThemePaths::theme() . '/css';
   }
 
   /**
@@ -242,7 +243,7 @@ final class TableColorDeclarationDriftTest extends UnitTestCase {
    * An empty result and a wrong pattern look the same, so both searches are
    * proved against a known positive before their silence counts.
    */
-  public function testTheScannerFindsAKnownPositive(): void {
+  public function testTheScannerFindsKnownPositive(): void {
     self::assertNotSame(
       [],
       self::stylesheets(),
@@ -400,9 +401,9 @@ final class TableColorDeclarationDriftTest extends UnitTestCase {
    * property from its own scheme.
    */
   public function testNoVerticalRedeclaresTheOwnedProperties(): void {
-    $themesDir = dirname(__DIR__, 5) . '/themes';
+    $themesDir = ApexThemePaths::requireSubThemes();
     $verticals = array_values(array_filter(
-      (array) glob($themesDir . '/apex_*', GLOB_ONLYDIR),
+      ApexThemePaths::apexThemeDirsIn($themesDir),
       static fn (string $dir): bool => basename($dir) !== 'apex_theme',
     ));
 

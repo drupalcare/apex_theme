@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -179,7 +180,7 @@ final class ShippedSettingDivergenceDriftTest extends TestCase {
    *   Setting name => shipped value.
    */
   private function shippedSettings(): array {
-    $file = dirname(__DIR__, 3) . '/config/install/apex_theme.settings.yml';
+    $file = ApexThemePaths::theme() . '/config/install/apex_theme.settings.yml';
     self::assertFileExists($file);
     $parsed = Yaml::parseFile($file);
 
@@ -193,10 +194,7 @@ final class ShippedSettingDivergenceDriftTest extends TestCase {
    *   Setting name => schema default.
    */
   private function schemaDefaults(): array {
-    $root = dirname(__DIR__, 5) . '/modules/apex';
-    if (!is_dir($root)) {
-      return [];
-    }
+    $root = ApexThemePaths::requireSibling('modules/apex');
 
     $defaults = [];
     $files = new \RecursiveIteratorIterator(

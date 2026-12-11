@@ -6,15 +6,11 @@
 # easy to get wrong: `tests/` is intentionally NOT ignored, because
 # drupal.org ships and runs them.
 #
-# `css/test-file.css` is the reason this file exists. It is a scratch sheet
-# whose own docblock says its rules use `!important` with the capability-class
-# gate removed and that it "must never ship", and apex_theme.libraries.yml
-# asks for exactly this ("Release packaging should also export-ignore
-# css/test-file.css"). Until now nothing granted that request: there was no
-# .gitattributes anywhere in this repository. It is empty of rules today, so
-# this is hygiene rather than a live defect -- but it is a sheet a developer
-# is invited to fill with ungated `!important` mid-testing-round, and a tag
-# cut at that moment would ship them.
+# `css/test-file.css` is a local scratch sheet. Its own docblock says its rules
+# use `!important` with the capability-class gate removed, so it must never
+# ship. No library in apex_theme.libraries.yml attaches it, and .gitignore
+# keeps it out of the repository. The export-ignore line below is a second
+# guard in case it is ever force-added.
 # `tests/live` IS THE ONE PART OF `tests/` THAT MUST NOT SHIP, and it is the
 # exception to the paragraph above rather than a contradiction of it. d.o.'s
 # runner executes PHPUnit; these 14 files are a puppeteer harness. Measured

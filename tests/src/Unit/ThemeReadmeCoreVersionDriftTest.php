@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -27,11 +28,6 @@ use PHPUnit\Framework\TestCase;
 final class ThemeReadmeCoreVersionDriftTest extends TestCase {
 
   /**
-   * The themes directory, which holds all thirteen.
-   */
-  private const THEMES_DIR = __DIR__ . '/../../../..';
-
-  /**
    * Every APEX theme, machine name => directory.
    *
    * @return array<string, string>
@@ -40,7 +36,7 @@ final class ThemeReadmeCoreVersionDriftTest extends TestCase {
   private function themes(): array {
     $found = [];
 
-    foreach ((array) glob(self::THEMES_DIR . '/apex_*', GLOB_ONLYDIR) as $dir) {
+    foreach (ApexThemePaths::apexThemeDirsIn(ApexThemePaths::requireSubThemes()) as $dir) {
       if (!is_string($dir)) {
         continue;
       }
@@ -66,7 +62,7 @@ final class ThemeReadmeCoreVersionDriftTest extends TestCase {
       'Only %d theme(s) found under %s. The glob is wrong, so every other '
       . 'assertion in this class is passing on an empty list.',
       count($themes),
-      realpath(self::THEMES_DIR) ?: self::THEMES_DIR,
+      ApexThemePaths::requireSubThemes(),
     ));
     self::assertArrayHasKey('apex_theme', $themes, 'The base theme was not found.');
   }
@@ -74,7 +70,7 @@ final class ThemeReadmeCoreVersionDriftTest extends TestCase {
   /**
    * Every theme declares a core requirement at all.
    */
-  public function testEveryThemeDeclaresACoreRequirement(): void {
+  public function testEveryThemeDeclaresCoreRequirement(): void {
     $missing = [];
 
     foreach ($this->themes() as $name => $dir) {
@@ -141,7 +137,7 @@ final class ThemeReadmeCoreVersionDriftTest extends TestCase {
    * Most themes make no version claim, so the count control below is low: it
    * asserts the scan read the files.
    */
-  public function testNoDescriptionAdvertisesAFloorItsDeclarationForbids(): void {
+  public function testNoDescriptionAdvertisesFloorItsDeclarationForbids(): void {
     $wrong = [];
     $filesRead = 0;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -42,7 +43,7 @@ final class HeaderLogoAltIsRenderedDriftTest extends UnitTestCase {
    * Repository root.
    */
   private static function root(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**
@@ -58,7 +59,7 @@ final class HeaderLogoAltIsRenderedDriftTest extends UnitTestCase {
    * The base theme's hook-class source.
    *
    * The branding preprocess is a method on `ApexThemeHooks`
-   * (`docs/planning/EMPTY-APEX-THEME-DOT-THEME.md`); the control below catches
+   * (the theme's OOP hook class); the control below catches
    * reading the wrong file, which would pass every substring search.
    */
   private static function themeFile(): string {
@@ -109,7 +110,7 @@ final class HeaderLogoAltIsRenderedDriftTest extends UnitTestCase {
       . 'Every assertion in this class is searching an empty string.',
     );
     self::assertStringContainsString(
-      'public function preprocessBlockSystemBrandingBlock(',
+      'public function preprocessBlock(',
       self::themeCode(),
       'ApexThemeHooks.php was not found or no longer declares the branding '
       . 'preprocess hook. Every assertion in this class is searching an '

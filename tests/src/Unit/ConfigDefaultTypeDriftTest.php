@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Yaml\Yaml;
@@ -22,7 +23,6 @@ use Symfony\Component\Yaml\Yaml;
  * fields accepting fractional rem values. The sweep runs both ways so a file
  * in the opposite mixed style is also caught.
  *
- * @see docs/planning/APEX-MODULE-BUG-PROMPTS.md
  * @see modules/apex_author/scripts/config-default-type-check.py
  */
 #[Group('apex_theme')]
@@ -93,8 +93,7 @@ final class ConfigDefaultTypeDriftTest extends TestCase {
   private function schemaTypes(): array {
     $types = [];
     // Unit -> src -> tests -> apex_theme -> themes -> ROOT: five levels up.
-    $root = dirname(__DIR__, 5);
-    $dir = $root . '/modules/apex/modules';
+    $dir = ApexThemePaths::requireSibling('modules/apex') . '/modules';
     if (!is_dir($dir)) {
       return $types;
     }
@@ -138,8 +137,8 @@ final class ConfigDefaultTypeDriftTest extends TestCase {
    */
   private function shippedSettings(): array {
     $found = [];
-    $root = dirname(__DIR__, 5);
-    foreach (glob($root . '/themes/apex_*/config/install/*.settings.yml') ?: [] as $f) {
+    $themes = ApexThemePaths::requireSubThemes();
+    foreach (glob($themes . '/apex_*/config/install/*.settings.yml') ?: [] as $f) {
       $found[] = $f;
     }
     sort($found);

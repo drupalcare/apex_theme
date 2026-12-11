@@ -20,6 +20,7 @@ cann
 comeau's
 docblocks
 domcontentloaded
+drupalcare
 drupalcode
 empting
 entr

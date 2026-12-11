@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -32,7 +33,7 @@ final class LocalActionsMarkupDriftTest extends UnitTestCase {
    * The base theme directory.
    */
   private static function theme(): string {
-    return dirname(__DIR__, 3);
+    return ApexThemePaths::theme();
   }
 
   /**
@@ -61,7 +62,7 @@ final class LocalActionsMarkupDriftTest extends UnitTestCase {
   /**
    * Each action is a list item, and the block wraps them in a list.
    */
-  public function testTheActionsAreAValidList(): void {
+  public function testTheActionsAreValidList(): void {
     self::assertMatchesRegularExpression('/<li\b/',
       self::markup('navigation/menu-local-action.html.twig'),
       'menu-local-action.html.twig no longer prints <li>; re-check what the '

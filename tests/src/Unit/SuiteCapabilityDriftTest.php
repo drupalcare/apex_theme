@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -129,7 +130,7 @@ final class SuiteCapabilityDriftTest extends UnitTestCase {
    * A new component turns this red until its author records what the suite
    * was checked against.
    */
-  public function testEveryComponentHasAReuseVerdict(): void {
+  public function testEveryComponentHasReuseVerdict(): void {
     $onDisk = $this->componentsOnDisk();
     $recorded = array_keys(self::COMPONENT_VERDICTS);
     sort($recorded);
@@ -315,7 +316,7 @@ final class SuiteCapabilityDriftTest extends UnitTestCase {
    *   Absolute path.
    */
   private function repoRoot(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
 }

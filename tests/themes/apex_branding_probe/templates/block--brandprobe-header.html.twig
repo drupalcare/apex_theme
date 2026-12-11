@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Test-only: a block-id template (hook block__brandprobe_header).
+ *
+ * Core's theme registry does not give this hook the preprocess functions of
+ * block__system_branding_block, so only a plain preprocess_block hook reaches
+ * it. The markup is the base theme's branding template.
+ */
+#}
+{% extends 'block--system-branding-block.html.twig' %}

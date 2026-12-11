@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\apex_back_to_top\BackToTopDefaults;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -147,7 +148,7 @@ final class BackToTopThemeDefaultsDriftTest extends UnitTestCase {
   /**
    * No property the module consumes is missing a default here.
    */
-  public function testEveryConsumedPropertyHasAThemeDefault(): void {
+  public function testEveryConsumedPropertyHasThemeDefault(): void {
     $consumed = [];
     foreach (self::CONSUMERS as $relative) {
       $source = $this->read($this->repoRoot() . $relative);
@@ -418,7 +419,7 @@ final class BackToTopThemeDefaultsDriftTest extends UnitTestCase {
    *   The path.
    */
   private function themeCssPath(): string {
-    return dirname(__DIR__, 3) . self::THEME_CSS;
+    return ApexThemePaths::theme() . self::THEME_CSS;
   }
 
   /**
@@ -428,7 +429,7 @@ final class BackToTopThemeDefaultsDriftTest extends UnitTestCase {
    *   The path.
    */
   private function repoRoot(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
 }

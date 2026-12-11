@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Guards the block-based composition contract.
- *
- * See `docs/planning/APEX-THEME-COMPOSITION-CONTRACT.md`.
  *
  * The parent wraps its partials in four container blocks holding sixteen
  * slot blocks; a vertical `{% extends %}` it and re-emits the slots it wants,
@@ -37,17 +36,11 @@ use PHPUnit\Framework\Attributes\Group;
  * the rendered HTML the refactor must keep.
  *
  * @see \Drupal\Tests\apex_theme\Unit\SubThemeContractDriftTest
- * @see docs/planning/APEX-THEME-COMPOSITION-CONTRACT.md
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[Group('apex_theme')]
 final class CompositionSlotContractTest extends UnitTestCase {
-
-  /**
-   * The base theme whose page template owns the contract.
-   */
-  private const BASE_THEME = 'apex_theme';
 
   /**
    * The parent template, relative to the base theme's root.
@@ -279,9 +272,10 @@ final class CompositionSlotContractTest extends UnitTestCase {
   }
 
   /**
-   * Every vertical is either converted or named as not yet converted.
+   * Every vertical that ships a composition is converted or named here.
    *
-   * Apex_studio is neither: it ships no composition at all.
+   * The verticals are thin: most ship no composition at all, and those are
+   * skipped. One that does ship it must extend the parent.
    */
   public function testEveryForkIsAccountedFor(): void {
     $converted = [];
@@ -290,7 +284,7 @@ final class CompositionSlotContractTest extends UnitTestCase {
     foreach (self::SUB_THEMES as $theme) {
       $path = $this->themesRoot() . '/' . $theme . '/' . self::COMPOSITION;
       if (!file_exists($path)) {
-        // apex_studio: no fork to convert.
+        // A thin vertical: no fork to convert.
         continue;
       }
       $extends = str_contains(
@@ -308,10 +302,6 @@ final class CompositionSlotContractTest extends UnitTestCase {
       $expected,
       $unconverted,
       'The un-converted list matches the forks that still copy the skeleton.',
-    );
-    $this->assertNotEmpty(
-      $converted,
-      'At least one vertical is on the composition contract.',
     );
   }
 
@@ -340,14 +330,16 @@ final class CompositionSlotContractTest extends UnitTestCase {
   public static function convertedVerticals(): array {
     $cases = [];
 
+    $themes = ApexThemePaths::subThemesDir();
     foreach (array_diff(self::SUB_THEMES, self::UNCONVERTED) as $theme) {
-      $root = dirname(__DIR__, 4) . '/' . $theme;
-      if (file_exists($root . '/' . self::COMPOSITION)) {
+      if ($themes !== NULL && file_exists($themes . '/' . $theme . '/' . self::COMPOSITION)) {
         $cases[$theme] = [$theme];
       }
     }
 
-    return $cases;
+    // A provider cannot skip. With the verticals absent, one placeholder case
+    // reaches the test body, whose first read skips with the reason.
+    return $cases !== [] ? $cases : ['(sub-themes absent)' => [self::SUB_THEMES[0]]];
   }
 
   /**
@@ -410,13 +402,12 @@ final class CompositionSlotContractTest extends UnitTestCase {
    */
   private function parentSource(): string {
     return (string) file_get_contents(
-      $this->themesRoot() . '/' . self::BASE_THEME . '/'
-      . self::PARENT_TEMPLATE,
+      ApexThemePaths::theme() . '/' . self::PARENT_TEMPLATE,
     );
   }
 
   /**
-   * Returns a vertical's composition source.
+   * Returns a vertical's composition source; skips when it ships none.
    *
    * @param string $theme
    *   The sub-theme machine name.
@@ -425,19 +416,25 @@ final class CompositionSlotContractTest extends UnitTestCase {
    *   The template source.
    */
   private function compositionSource(string $theme): string {
-    return (string) file_get_contents(
-      $this->themesRoot() . '/' . $theme . '/' . self::COMPOSITION,
-    );
+    $path = $this->themesRoot() . '/' . $theme . '/' . self::COMPOSITION;
+    if (!is_file($path)) {
+      // A thin vertical ships no composition partial: nothing to check.
+      $this->markTestSkipped(sprintf('%s ships no %s (thin sub-theme).', $theme, self::COMPOSITION));
+    }
+
+    return (string) file_get_contents($path);
   }
 
   /**
    * Returns the themes directory that holds all 13 themes.
    *
+   * Skips the calling test when the twelve verticals are not beside the base.
+   *
    * @return string
    *   The absolute path to the themes root.
    */
   private function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
 }

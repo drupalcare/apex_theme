@@ -6,11 +6,17 @@ namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\apex_theme\Hook\ApexThemeHooks;
 use Drupal\Component\Serialization\Yaml;
+use Drupal\block\BlockInterface;
+use Drupal\Core\Cache\Context\CacheContextsManager;
+use Drupal\Core\Config\Entity\ConfigEntityStorageInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ThemeExtensionList;
 use Drupal\Core\Extension\ThemeSettingsProvider;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Theme\ActiveTheme;
 use Drupal\Core\Theme\ThemeManagerInterface;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -42,6 +48,22 @@ final class FrontSiteNameH1SettingTest extends UnitTestCase {
   private const THEME = 'apex_theme';
 
   /**
+   * {@inheritdoc}
+   *
+   * `Cache::mergeContexts()` asserts the contexts through the container when
+   * assertions are on (as in a development PHP), so the service is stubbed.
+   */
+  protected function setUp(): void {
+    parent::setUp();
+
+    $contexts = $this->createMock(CacheContextsManager::class);
+    $contexts->method('assertValidTokens')->willReturn(TRUE);
+    $container = new ContainerBuilder();
+    $container->set('cache_contexts_manager', $contexts);
+    \Drupal::setContainer($container);
+  }
+
+  /**
    * Cases: stored value, is front page, expected heading flag.
    *
    * @return array<string, array{0: mixed, 1: bool, 2: bool}>
@@ -66,6 +88,49 @@ final class FrontSiteNameH1SettingTest extends UnitTestCase {
     $variables = $this->runBrandingHeading($stored, $isFront);
 
     self::assertSame($expected, $variables['site_name_is_page_heading']);
+  }
+
+  /**
+   * Only a block placed in the header region is the page heading.
+   *
+   * The block comes from the `#block` element, or is loaded by `#id`.
+   *
+   * @return array<string, array{0: string, 1: ?string, 2: bool}>
+   *   Cases: element source, region (NULL = no block), expected flag.
+   */
+  public static function regionCases(): array {
+    return [
+      'element, header' => ['element', 'header', TRUE],
+      'element, footer' => ['element', 'footer_first', FALSE],
+      'loaded by id, header' => ['id', 'header', TRUE],
+      'loaded by id, footer' => ['id', 'footer_first', FALSE],
+      'no id, no block: unchanged' => ['none', NULL, TRUE],
+      'id of a missing block: unchanged' => ['missing', NULL, TRUE],
+    ];
+  }
+
+  /**
+   * A footer branding block on the front page is not the h1.
+   */
+  #[DataProvider('regionCases')]
+  public function testOnlyTheHeaderBlockIsTheHeading(string $source, ?string $region, bool $expected): void {
+    $block = $this->createMock(BlockInterface::class);
+    $block->method('getRegion')->willReturn($region ?? 'header');
+    $block->method('getCacheTags')->willReturn(['config:block.block.probe']);
+
+    $variables = match ($source) {
+      'element' => ['elements' => ['#block' => $block, '#id' => 'probe']],
+      'id' => ['elements' => ['#id' => 'probe']],
+      'missing' => ['elements' => ['#id' => 'gone']],
+      default => [],
+    };
+    $loaded = $source === 'id' ? $block : NULL;
+    $result = $this->runBrandingHeading(NULL, TRUE, $variables, $loaded);
+
+    self::assertSame($expected, $result['site_name_is_page_heading']);
+    if ($source === 'element' || $source === 'id') {
+      self::assertContains('config:block.block.probe', $result['#cache']['tags'], 'The block is a cache dependency, so moving it invalidates the render cache.');
+    }
   }
 
   /**
@@ -97,7 +162,7 @@ final class FrontSiteNameH1SettingTest extends UnitTestCase {
    * The base theme ships the key on, so a fresh APEX site has the h1.
    */
   public function testTheThemeShipsTheKeyOn(): void {
-    $raw = @file_get_contents(dirname(__DIR__, 3) . '/config/install/apex_theme.settings.yml');
+    $raw = @file_get_contents(ApexThemePaths::theme() . '/config/install/apex_theme.settings.yml');
     self::assertIsString($raw, 'The shipped settings file could not be read.');
     $settings = Yaml::decode($raw);
 
@@ -114,11 +179,13 @@ final class FrontSiteNameH1SettingTest extends UnitTestCase {
    *   Whether the request is the front page.
    * @param array<string, mixed> $variables
    *   The starting preprocess variables.
+   * @param \Drupal\block\BlockInterface|null $loaded
+   *   What the block storage returns for any id.
    *
    * @return array<string, mixed>
    *   The variables after the helper ran.
    */
-  private function runBrandingHeading(mixed $stored, bool $isFront, array $variables = []): array {
+  private function runBrandingHeading(mixed $stored, bool $isFront, array $variables = [], ?BlockInterface $loaded = NULL): array {
     $pathMatcher = $this->createMock(PathMatcherInterface::class);
     $pathMatcher->method('isFrontPage')->willReturn($isFront);
 
@@ -133,11 +200,17 @@ final class FrontSiteNameH1SettingTest extends UnitTestCase {
       ->with(self::SETTING, self::THEME)
       ->willReturn($stored);
 
+    $storage = $this->createMock(ConfigEntityStorageInterface::class);
+    $storage->method('load')->willReturn($loaded);
+    $entityTypeManager = $this->createMock(EntityTypeManagerInterface::class);
+    $entityTypeManager->method('getStorage')->with('block')->willReturn($storage);
+
     $hooks = new ApexThemeHooks(
       $pathMatcher,
       $themeManager,
       $themeSettings,
       $this->createMock(ThemeExtensionList::class),
+      $entityTypeManager,
     );
 
     $method = new \ReflectionMethod($hooks, 'brandingHeading');

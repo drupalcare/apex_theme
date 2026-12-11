@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Tests\apex\Traits\CssRuleReaderTrait;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -111,7 +112,7 @@ final class TextContrastAfterOpacityDriftTest extends TestCase {
    *   File name, text color, background color.
    */
   private function signaturePairs(): array {
-    $root = dirname($this->themeRoot(), 2) . '/modules/apex/modules/apex_schemes/signature_schemes';
+    $root = ApexThemePaths::requireSibling('modules/apex') . '/modules/apex_schemes/signature_schemes';
     $this->assertDirectoryExists($root);
     $pairs = [];
     $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
@@ -178,7 +179,7 @@ final class TextContrastAfterOpacityDriftTest extends TestCase {
    * Returns apex_theme's directory.
    */
   private function themeRoot(): string {
-    return dirname(__DIR__, 3);
+    return ApexThemePaths::theme();
   }
 
 }

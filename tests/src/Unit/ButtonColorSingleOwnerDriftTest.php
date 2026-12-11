@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Tests\apex\Traits\CssRuleReaderTrait;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -134,7 +135,7 @@ final class ButtonColorSingleOwnerDriftTest extends TestCase {
    * the button pair (the owner's bug was teal text on a teal hover fill).
    */
   public function testMenuButtonIsOwnedByApexMenu(): void {
-    $file = dirname($this->themeRoot(), 2) . '/modules/apex/modules/apex_menu/css/base/apex-menu-button.css';
+    $file = ApexThemePaths::requireSibling('modules/apex') . '/modules/apex_menu/css/base/apex-menu-button.css';
     $this->assertFileExists($file);
     $this->assertSame([], $this->menuButtonGaps((string) file_get_contents($file)), 'apex_menu apex-menu-button.css does not map the menu color tokens to the button tokens.');
 
@@ -253,7 +254,7 @@ final class ButtonColorSingleOwnerDriftTest extends TestCase {
           $paints = TRUE;
         }
       }
-      if ($paints && $this->targetsAButton($rule['selector'])) {
+      if ($paints && $this->targetsButton($rule['selector'])) {
         $found[$file . ' ' . $rule['selector']] = TRUE;
       }
     }
@@ -270,7 +271,7 @@ final class ButtonColorSingleOwnerDriftTest extends TestCase {
    *   TRUE when a subject is `.button`, `button` or a button-type input,
    *   directly or inside a `:where()`/`:is()` list.
    */
-  private function targetsAButton(string $list): bool {
+  private function targetsButton(string $list): bool {
     // Drop :not(...) arguments: an exclusion is not a subject.
     $flat = (string) preg_replace('/:not(\((?:[^()]++|(?1))*\))/', '', $list);
     // Unwrap :where()/:is() into their members.
@@ -292,7 +293,7 @@ final class ButtonColorSingleOwnerDriftTest extends TestCase {
    *   An absolute path.
    */
   private function themeRoot(): string {
-    return dirname(__DIR__, 3);
+    return ApexThemePaths::theme();
   }
 
 }

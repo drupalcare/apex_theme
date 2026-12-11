@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -33,7 +34,7 @@ final class ShippedKeyOwnershipDriftTest extends TestCase {
    * The repository root.
    */
   private static function root(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**
@@ -150,7 +151,7 @@ final class ShippedKeyOwnershipDriftTest extends TestCase {
   /**
    * No shipped key belongs to a module outside the dependency list.
    */
-  public function testEveryShippedKeyBelongsToADeclaredDependency(): void {
+  public function testEveryShippedKeyBelongsToDeclaredDependency(): void {
     $deps = self::declaredDependencies();
     $owners = self::keyOwners();
     $offenders = [];

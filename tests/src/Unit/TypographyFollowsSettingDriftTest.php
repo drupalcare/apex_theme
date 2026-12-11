@@ -6,12 +6,13 @@ namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\apex\Service\FluidScale\FluidScaleCalculatorInterface;
 use Drupal\Tests\UnitTestCase;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Reading text takes its font size and line height from the setting.
  *
- * The owner's rule (docs/planning/briefs/TYPOGRAPHY-FOLLOWS-SETTING-BRIEF.md):
+ * The owner's rule:
  * all reading text in apex_theme, the twelve sub-themes and modules/apex
  * follows the typography setting -- fluid "auto" computes the values, "fixed"
  * uses the owner's. The setting reaches the page only through custom
@@ -410,7 +411,7 @@ final class TypographyFollowsSettingDriftTest extends UnitTestCase {
    *
    * Control for the test above: a stale check that never fires would pass it.
    */
-  public function testStaleCheckCatchesADeadEntry(): void {
+  public function testStaleCheckCatchesDeadEntry(): void {
     $roster = self::ROSTER;
     $roster['themes/apex_theme/css/base/apex-base.css']['.apex-no-such-rule'] = self::ICON;
     $roster['themes/apex_theme/css/no-such-file.css']['p'] = self::ICON;
@@ -1215,7 +1216,7 @@ final class TypographyFollowsSettingDriftTest extends UnitTestCase {
    *   The absolute path.
    */
   private function repoRoot(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**

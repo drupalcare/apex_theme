@@ -1,0 +1,14 @@
+name: 'APEX branding probe'
+type: theme
+description: 'Test-only sub-theme whose block--<id> template stands in for a sub-theme that overrides one placed branding block.'
+package: APEX
+base theme: apex_theme
+core_version_requirement: ^11.3 || ^12
+php: 8.3
+# Drupal does not inherit regions from a base theme: only what this test places.
+regions:
+  header: 'Header'
+  messages: 'Messages'
+  content: 'Content'
+  footer_first: 'Footer First'
+  hidden: 'Hidden'

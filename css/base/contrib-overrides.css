@@ -8,9 +8,8 @@
  * It wins by source order instead, without `!important`: theme CSS loads
  * after module CSS in Drupal, and equal specificity means later wins.
  *
- * This is a host-theme correction, not a fix: the defect is in contrib (see
- * `docs/planning/patches/x137-paragraphs-bundles-focus-and-underline.patch`),
- * and the first rule becomes redundant once that lands upstream.
+ * This is a host-theme correction, not a fix: the defect is in contrib
+ * (Paragraphs Bundles focus and underline), and the first rule becomes redundant once that lands upstream.
  *
  * Nothing goes in here that can be done in a layer: every rule must name the
  * un-layered contrib declaration it answers.

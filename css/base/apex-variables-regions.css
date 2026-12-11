@@ -230,8 +230,8 @@
    signature schemes, the live editor; pinned by RegionTextColorContractTrait),
    and every element inherits it. The former blanket rule on p/span/div/li/
    td/th/small beat any color a component set on its wrapper (VVJB counter,
-   VVJA button text) and grew a denylist; removed 2026-10-07 per
-   docs/planning/briefs/REGION-TEXT-COLOR-INHERIT-BRIEF.md. */
+   VVJA button text) and grew a denylist; removed 2026-10-07 so
+   text colour inherits from the region. */
 
 /* A field's edge identifies it (fieldset frames and rules are dividers,
    colored by apex-base.css). */

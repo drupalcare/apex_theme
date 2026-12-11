@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -26,7 +27,7 @@ final class HeaderDoesNotClipMenuDropdownDriftTest extends UnitTestCase {
    * The stylesheet under test.
    */
   private static function css(): string {
-    return (string) file_get_contents(dirname(__DIR__, 3) . '/css/components/header.css');
+    return (string) file_get_contents(ApexThemePaths::theme() . '/css/components/header.css');
   }
 
   /**

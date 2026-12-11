@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -32,11 +33,6 @@ use PHPUnit\Framework\TestCase;
 final class OptionalConfigDependencyDriftTest extends TestCase {
 
   /**
-   * The themes directory, holding all thirteen.
-   */
-  private const THEMES_DIR = __DIR__ . '/../../../..';
-
-  /**
    * Every APEX theme, machine name => directory.
    *
    * @return array<string, string>
@@ -45,7 +41,7 @@ final class OptionalConfigDependencyDriftTest extends TestCase {
   private function themes(): array {
     $found = [];
 
-    foreach ((array) glob(self::THEMES_DIR . '/apex_*', GLOB_ONLYDIR) as $dir) {
+    foreach (ApexThemePaths::apexThemeDirsIn(ApexThemePaths::requireSubThemes()) as $dir) {
       if (!is_string($dir)) {
         continue;
       }
@@ -66,7 +62,7 @@ final class OptionalConfigDependencyDriftTest extends TestCase {
       'Only %d theme(s) found under %s, so every assertion here is passing '
       . 'on an empty list.',
       count($this->themes()),
-      realpath(self::THEMES_DIR) ?: self::THEMES_DIR,
+      ApexThemePaths::requireSubThemes(),
     ));
   }
 

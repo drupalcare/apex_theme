@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  *
  * That inheritance is an ordering claim about core (the type reference must
  * resolve after the alter runs), measured by
- * ::testAVerticalInheritsKeysContributedByFragments, which asserts a key that
+ * ::testVerticalInheritsKeysContributedByFragments, which asserts a key that
  * exists only because the alter merged it.
  *
  * @see \Drupal\apex\Hook\ApexConfigSchemaInfo
@@ -104,7 +104,7 @@ final class SubThemeSettingsSchemaTest extends SubThemeKernelTestBase {
    *
    * The claim the design rests on, which reading the YAML cannot settle.
    */
-  public function testAVerticalInheritsKeysContributedByFragments(): void {
+  public function testVerticalInheritsKeysContributedByFragments(): void {
     $typed = $this->container->get('config.typed');
 
     // Control: a key in the base file all along would prove nothing.

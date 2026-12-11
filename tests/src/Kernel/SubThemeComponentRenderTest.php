@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Kernel;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -46,7 +47,7 @@ final class SubThemeComponentRenderTest extends SubThemeKernelTestBase {
    * The count is derived from disk rather than declared, since verticals hold
    * a varying number of components.
    */
-  private const COMPONENT_GLOB = '/themes/apex_*/components/*/*.component.yml';
+  private const COMPONENT_GLOB = '/apex_*/components/*/*.component.yml';
 
   /**
    * Fixture for any string prop whose name ends in "_iso".
@@ -82,7 +83,7 @@ final class SubThemeComponentRenderTest extends SubThemeKernelTestBase {
     $components = $this->subThemeComponents();
 
     // Guard the gate: a discovery regression must fail, not render nothing.
-    $onDisk = glob(dirname(__DIR__, 5) . self::COMPONENT_GLOB) ?: [];
+    $onDisk = glob(ApexThemePaths::requireSubThemes() . self::COMPONENT_GLOB) ?: [];
     $onDisk = array_filter(
       $onDisk,
       static fn(string $path): bool

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Tests\apex\Traits\CssRuleReaderTrait;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -102,7 +103,7 @@ final class LayoutGridTokenDriftTest extends TestCase {
   /**
    * No other theme declares a token on `:root`.
    */
-  public function testNoOtherThemeRedeclaresATokenAtRoot(): void {
+  public function testNoOtherThemeRedeclaresTokenAtRoot(): void {
     $declarations = $this->declarations($this->otherThemes());
     $problems = [];
     foreach (array_keys(self::TOKENS) as $token) {
@@ -234,7 +235,7 @@ final class LayoutGridTokenDriftTest extends TestCase {
    *   An absolute path.
    */
   private function repoRoot(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
 }

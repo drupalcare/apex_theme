@@ -99,8 +99,8 @@ line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
    `.apex-table-content`); a declaration on a descendant of those would beat
    them by proximity. Every consumer is inside it.
 
-   The module's six remaining fallbacks in `apex-table-global.css` are tracked
-   in `docs/planning/APEX-MODULE-BUG-PROMPTS.md`.
+   The module's six remaining fallbacks in `apex-table-global.css` are a known
+   gap in the module.
    -------------------------------------------------------------------------- */
 :where(.apex-page) {
 --apex-table-header-bg: color-mix(in srgb, var(--r-background, Canvas), var(--r-border, CanvasText) 12%);
