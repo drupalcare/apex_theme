@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -25,9 +26,10 @@ use PHPUnit\Framework\TestCase;
  *
  * A static test, not a render test: the defect is namespace resolution, and a
  * Kernel render would catch one instance at the cost of a database, not the
- * next bare symbol. This reads every `.theme` file from the filesystem.
+ * next bare symbol. This reads every `.theme` file of the base theme, the starter kit and any
+ * sibling APEX theme from the filesystem.
  *
- * It first asserts it finds the known-present usages, since a regex that
+ * It first asserts the extraction finds planted usages, since a regex that
  * matches nothing gives the same green as a file with no bare class names.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
@@ -45,55 +47,60 @@ final class ThemeFileClassImportsTest extends TestCase {
   ];
 
   /**
-   * Every `.theme` file in the tree, keyed by a readable name.
+   * Every `.theme` file of the base theme, the starter kit and sibling themes.
    *
    * @return array<string, array{0: string}>
-   *   Test cases.
+   *   Test cases keyed by file name.
    */
   public static function themeFileProvider(): array {
-    $root = dirname(__DIR__, 4);
     $cases = [];
-    foreach (glob($root . '/*/*.theme') ?: [] as $path) {
-      $cases[basename($path)] = [$path];
+    foreach (ApexThemePaths::themeDirs() as $dir) {
+      foreach (glob($dir . '/*.theme') ?: [] as $path) {
+        $cases[basename($path)] = [$path];
+      }
     }
     return $cases;
   }
 
   /**
-   * The provider actually found the theme files.
+   * The provider reads the starter kit's `.theme` file.
    *
-   * Otherwise the class passes vacuously the day the glob stops matching.
+   * The base theme ships no `.theme` file (its hooks are a class), so the
+   * starter kit is the one file every checkout has. Otherwise the class
+   * passes vacuously the day the glob stops matching.
    */
   public function testTheProviderFindsThemeFiles(): void {
     $cases = self::themeFileProvider();
-    $this->assertArrayHasKey('apex_theme.theme', $cases, sprintf(
-      'The base theme file was not found. Provider returned: %s',
+    $this->assertArrayHasKey('apex_theme_subtheme.theme', $cases, sprintf(
+      'The starter kit theme file was not found. Provider returned: %s',
       $cases === [] ? '(nothing)' : implode(', ', array_keys($cases)),
     ));
-    $this->assertGreaterThan(5, count($cases), 'The thirteen themes ship a '
-      . '.theme file each; finding five or fewer means the glob is wrong.');
   }
 
   /**
-   * The base theme really does name classes bare — the control.
+   * The control: a planted bare class is found, an imported one is not.
    *
    * If the extraction stops finding usages, every file passes while checking
-   * nothing. `CacheableMetadata` is the only class `apex_theme.theme` names
-   * bare, so it is the only sentinel; if `_apex_theme_helper_apply_cacheability()`
-   * is removed, re-point this control rather than deleting it.
+   * nothing. No shipped `.theme` names a class bare today, so the control
+   * reads a planted source: it names four bare classes in four shapes and
+   * imports one of them.
    */
   public function testTheExtractionFindsKnownUsages(): void {
-    $path = dirname(__DIR__, 4) . '/apex_theme/apex_theme.theme';
-    $used = $this->barelyNamedClasses((string) file_get_contents($path));
+    $planted = "<?php\nuse Drupal\\node\\NodeInterface;\n"
+      . "function x_a(Bar \$b): Baz {\n"
+      . "  if (\$n instanceof NodeInterface) {}\n"
+      . "  return Qux::make();\n}\n"
+      . "// Commented::out and /* Also::out */\n";
 
-    foreach (['CacheableMetadata'] as $known) {
-      $this->assertContains($known, $used, sprintf(
-        'apex_theme.theme names %s bare and the extraction did not find it. '
-        . 'The pattern is wrong, so every "all imported" pass below is '
-        . 'meaningless.',
-        $known,
-      ));
-    }
+    $used = $this->barelyNamedClasses($planted);
+    sort($used);
+    $this->assertSame(['Bar', 'Baz', 'NodeInterface', 'Qux'], $used, 'The extraction missed a planted bare class (or read a comment), so every "all imported" pass below is meaningless.');
+
+    $this->assertSame(
+      ['Bar', 'Baz', 'Qux'],
+      array_values(array_diff($used, $this->importedClasses($planted))),
+      'The planted file imports NodeInterface only; the other three must be reported missing.',
+    );
   }
 
   /**

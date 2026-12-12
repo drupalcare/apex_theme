@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -38,7 +39,7 @@ final class SubThemeKernelModuleListDriftTest extends UnitTestCase {
    * The theme root.
    */
   private static function themeRoot(): string {
-    return dirname(__DIR__, 3);
+    return ApexThemePaths::theme();
   }
 
   /**
@@ -133,7 +134,7 @@ final class SubThemeKernelModuleListDriftTest extends UnitTestCase {
    * `apex_a11y` is declared by the theme and listed by the fixture, so it must
    * appear on both sides.
    */
-  public function testBothParsersHandleAMachineNameContainingDigits(): void {
+  public function testBothParsersHandleMachineNameContainingDigits(): void {
     self::assertContains('apex_a11y', self::declaredDependencies());
     self::assertContains('apex_a11y', self::listedModules());
   }

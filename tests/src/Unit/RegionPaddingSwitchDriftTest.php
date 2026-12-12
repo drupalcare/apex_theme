@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -76,7 +77,7 @@ final class RegionPaddingSwitchDriftTest extends UnitTestCase {
   /**
    * No sub-theme gives a region element its own padding or gap.
    */
-  public function testNoSubThemeSpacesARegion(): void {
+  public function testNoSubThemeSpacesRegion(): void {
     $classes = $this->regionClasses();
     $graded = 0;
     $failures = [];
@@ -143,7 +144,7 @@ final class RegionPaddingSwitchDriftTest extends UnitTestCase {
    *   Class names.
    */
   private function regionClasses(): array {
-    $yml = (string) file_get_contents(dirname($this->themesRoot()) . '/modules/apex/config/install/apex.regions.yml');
+    $yml = (string) file_get_contents(ApexThemePaths::requireSibling('modules/apex') . '/config/install/apex.regions.yml');
     preg_match_all('/^  ([a-z_]+):\s*$/m', $yml, $m);
     $this->assertContains('content_above', $m[1], 'The region list was read.');
     $classes = ['apex-container', 'apex-region-slot', 'apex-region', 'apex-region--single'];
@@ -290,11 +291,15 @@ final class RegionPaddingSwitchDriftTest extends UnitTestCase {
    */
   private function cssFiles(): array {
     $files = [];
-    $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->themesRoot(), \FilesystemIterator::SKIP_DOTS));
-    foreach ($iterator as $file) {
-      $path = $file->getPathname();
-      if ($file->getExtension() === 'css' && !preg_match('#/(tests|node_modules)/#', $path)) {
-        $files[] = $path;
+    // Only the APEX themes: a flat checkout beside this theme also holds
+    // modules and unrelated projects, which are not "sub-themes".
+    foreach (ApexThemePaths::apexThemeDirsIn($this->themesRoot()) as $dir) {
+      $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS));
+      foreach ($iterator as $file) {
+        $path = $file->getPathname();
+        if ($file->getExtension() === 'css' && !preg_match('#/(tests|node_modules)/#', $path)) {
+          $files[] = $path;
+        }
       }
     }
     sort($files);
@@ -305,7 +310,7 @@ final class RegionPaddingSwitchDriftTest extends UnitTestCase {
    * The themes/ directory.
    */
   private function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
   /**

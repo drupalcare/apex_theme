@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\apex_theme\Hook\ApexThemeHooks;
-use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ThemeExtensionList;
 use Drupal\Core\Extension\ThemeSettingsProvider;
+use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Path\PathMatcherInterface;
 use Drupal\Core\Theme\ThemeManagerInterface;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -32,17 +35,10 @@ use PHPUnit\Framework\Attributes\Group;
 final class UserViewModeSuggestionDriftTest extends UnitTestCase {
 
   /**
-   * The repository root.
-   */
-  private static function root(): string {
-    return dirname(__DIR__, 5);
-  }
-
-  /**
-   * The theme's hook class, with its three services stubbed out.
+   * The theme's hook class, with its services stubbed out.
    *
    * The hook is `ApexThemeHooks::themeSuggestionsUserAlter()`
-   * (`docs/planning/EMPTY-APEX-THEME-DOT-THEME.md`). The three constructor
+   * (the theme's OOP hook class). The three constructor
    * services belong to the branding preprocess on the same class and this hook
    * touches none of them, so the stubs are never called.
    */
@@ -51,6 +47,8 @@ final class UserViewModeSuggestionDriftTest extends UnitTestCase {
       $this->createMock(PathMatcherInterface::class),
       $this->createMock(ThemeManagerInterface::class),
       $this->createMock(ThemeSettingsProvider::class),
+      $this->createMock(ThemeExtensionList::class),
+      $this->createMock(EntityTypeManagerInterface::class),
     );
   }
 
@@ -61,7 +59,7 @@ final class UserViewModeSuggestionDriftTest extends UnitTestCase {
    *   Test cases keyed by view mode.
    */
   public static function shippedUserOverrideProvider(): array {
-    $dir = self::root() . '/themes/apex_theme/templates/user';
+    $dir = ApexThemePaths::theme() . '/templates/user';
     $cases = [];
     foreach ((array) glob($dir . '/user--*.html.twig') as $path) {
       $mode = (string) preg_replace(

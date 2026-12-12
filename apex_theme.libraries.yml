@@ -14,15 +14,6 @@ global:
     - apex_theme/typography
     - apex_theme/layout
 
-# Scratch test file: a local dev aid, deliberately not attached to any shipped
-# library (it uses !important and skips the capability-class gate). Add
-# `- apex_theme/test-file` to `global` locally, never commit that, and export-ignore
-# css/test-file.css in release packaging.
-test-file:
-  css:
-    theme:
-      css/test-file.css: { weight: 1000 }
-
 # Normalize - CSS reset/normalize (should load first)
 # Depends on apex/layers so the cascade declaration is parsed first.
 normalize:

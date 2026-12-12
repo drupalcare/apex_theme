@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -36,7 +37,7 @@ final class ShippedLegalLinksDisabledDriftTest extends UnitTestCase {
    * Repository root.
    */
   private static function root(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**
@@ -47,6 +48,11 @@ final class ShippedLegalLinksDisabledDriftTest extends UnitTestCase {
    *   decoded block config.
    */
   public static function blockProvider(): array {
+    // A provider cannot skip: without the monorepo, return one marker row and
+    // let the test body skip.
+    if (ApexThemePaths::monorepoRoot() === NULL) {
+      return ['(monorepo absent)' => ['', []]];
+    }
     $cases = [];
     $glob = self::root()
       . '/themes/apex_*/config/optional/block.block.*_copyright.yml';
@@ -70,6 +76,7 @@ final class ShippedLegalLinksDisabledDriftTest extends UnitTestCase {
    * all declare zero links.
    */
   public function testTheBlocksAreActuallyRead(): void {
+    self::root();
     $cases = self::blockProvider();
     self::assertGreaterThan(10, count($cases), sprintf(
       'APEX ships 13 themes, each with a copyright block; the glob found %d. '
@@ -107,6 +114,7 @@ final class ShippedLegalLinksDisabledDriftTest extends UnitTestCase {
     string $theme,
     array $config,
   ): void {
+    self::root();
     $links = $config['settings']['copyright__legal_links'] ?? [];
     $links = is_array($links) ? $links : [];
 

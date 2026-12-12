@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Kernel;
 
+use Drupal\Component\Serialization\Yaml;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\SchemaCheckTestTrait;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
-use Drupal\Component\Serialization\Yaml;
 
 /**
  * Every shipped `<theme>.settings` object validates against config schema.
@@ -231,7 +232,7 @@ final class ThemeSettingsConfigSchemaTest extends KernelTestBase {
    *   The absolute path.
    */
   private function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
 }

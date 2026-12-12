@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -35,7 +36,7 @@ final class HeadingAndLinkColorOwnershipDriftTest extends TestCase {
    *   Its contents.
    */
   private function css(): string {
-    $file = dirname(__DIR__, 3) . '/css/base/apex-variables-regions.css';
+    $file = ApexThemePaths::theme() . '/css/base/apex-variables-regions.css';
     self::assertFileExists($file, 'The region color stylesheet must exist.');
 
     return (string) file_get_contents($file);

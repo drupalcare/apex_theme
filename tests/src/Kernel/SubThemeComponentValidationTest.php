@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Kernel;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -37,8 +38,8 @@ final class SubThemeComponentValidationTest extends SubThemeKernelTestBase {
     // counted from disk rather than a fixed number, which would go stale.
     foreach (static::SUB_THEMES as $subTheme) {
       $onDisk = glob(sprintf(
-        '%s/themes/%s/components/*/*.component.yml',
-        dirname(__DIR__, 5),
+        '%s/%s/components/*/*.component.yml',
+        ApexThemePaths::requireSubThemes(),
         $subTheme,
       )) ?: [];
 

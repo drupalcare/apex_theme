@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -73,6 +74,7 @@ final class SubThemeContractDriftTest extends UnitTestCase {
     'content',
     'copyright',
     'footer_menu',
+    'help',
     'loginoverlay',
     'mainnavigation',
     'messages',
@@ -127,7 +129,7 @@ final class SubThemeContractDriftTest extends UnitTestCase {
    */
   public function testRegisteredSubThemesMatchDisk(): void {
     $found = [];
-    foreach (glob($this->themesRoot() . '/apex_*', GLOB_ONLYDIR) ?: [] as $dir) {
+    foreach (ApexThemePaths::apexThemeDirsIn($this->themesRoot()) as $dir) {
       $name = basename($dir);
       if ($name !== self::BASE_THEME) {
         $found[] = $name;
@@ -152,7 +154,7 @@ final class SubThemeContractDriftTest extends UnitTestCase {
    *   The sub-theme machine name.
    */
   #[DataProvider('subThemeProvider')]
-  public function testLivesAsASiblingOfTheBaseTheme(string $name): void {
+  public function testLivesAsSiblingOfTheBaseTheme(string $name): void {
     $this->assertFileExists($this->infoPath($name));
     $this->assertDirectoryDoesNotExist(
       $this->themesRoot() . '/' . self::BASE_THEME . '/' . $name,
@@ -215,19 +217,44 @@ final class SubThemeContractDriftTest extends UnitTestCase {
   }
 
   /**
-   * Each sub-theme attaches its own global library and no other theme's.
+   * Each sub-theme attaches its own global and scheme libraries, no other's.
    *
    * A stray cross-theme library reference would break the moment the two are
-   * separate projects and only one of them is installed.
+   * separate projects and only one of them is installed. The scheme library
+   * holds the colour declarations apart from layout (website rule CSS-87).
    *
    * @param string $name
    *   The sub-theme machine name.
    */
   #[DataProvider('subThemeProvider')]
-  public function testAttachesOnlyItsOwnGlobalLibrary(string $name): void {
+  public function testAttachesOnlyItsOwnLibraries(string $name): void {
     $this->assertSame(
-      [$name . '/global'],
+      [$name . '/global', $name . '/scheme'],
       $this->info($name)['libraries'] ?? [],
+    );
+  }
+
+  /**
+   * Each sub-theme is thin: it depends on the APEX helper module for its PHP.
+   *
+   * A vertical ships no .theme file; its preprocess code lives in the
+   * apex_subtheme_helper module of the apex project. Without the dependency
+   * the theme installs and renders without that code.
+   *
+   * @param string $name
+   *   The sub-theme machine name.
+   */
+  #[DataProvider('subThemeProvider')]
+  public function testDependsOnTheSubThemeHelperModule(string $name): void {
+    $this->assertContains(
+      'apex:apex_subtheme_helper',
+      $this->info($name)['dependencies'] ?? [],
+      $name . ' ships no .theme file, so it must depend on '
+      . 'apex:apex_subtheme_helper, where its PHP lives.',
+    );
+    $this->assertFileDoesNotExist(
+      $this->themesRoot() . '/' . $name . '/' . $name . '.theme',
+      $name . ' is a thin sub-theme and ships no .theme file.',
     );
   }
 
@@ -308,12 +335,12 @@ final class SubThemeContractDriftTest extends UnitTestCase {
   }
 
   /**
-   * Every theme ships the declared 16-block roster, by name.
+   * Every theme ships the declared 17-block roster, by name.
    *
    * The test above only proves the thirteen agree; if all drop a placement,
    * its reference moves with them. So the roster is written out here rather
-   * than derived. BLOCK_ROSTER is its canonical owner
-   * (docs/planning/APEX-SITE-STANDARD.md section 3 points here), and a
+   * than derived. BLOCK_ROSTER is its canonical owner,
+   * and a
    * deliberate composition change is an edit to that list beside the YAML.
    *
    * Covers shipped files only; a site installed earlier keeps its old active
@@ -327,7 +354,7 @@ final class SubThemeContractDriftTest extends UnitTestCase {
     $this->assertSame(
       self::BLOCK_ROSTER,
       $this->blockPlacementSuffixes($name),
-      $name . ' does not ship the declared 16-block roster. This is the '
+      $name . ' does not ship the declared 17-block roster. This is the '
       . 'page composition every APEX site places, and a theme is free to '
       . 'style it but not to opt out of it. If the change is deliberate, '
       . 'edit BLOCK_ROSTER in this file in the same commit as the YAML — '
@@ -350,7 +377,7 @@ final class SubThemeContractDriftTest extends UnitTestCase {
    *   The theme machine name.
    */
   #[DataProvider('everyThemeProvider')]
-  public function testPlacesEveryBlockInADeclaredRegion(string $name): void {
+  public function testPlacesEveryBlockInDeclaredRegion(string $name): void {
     $regions = array_keys($this->info($name)['regions'] ?? []);
     $this->assertNotEmpty($regions, $name . ' declares regions.');
 
@@ -425,23 +452,15 @@ final class SubThemeContractDriftTest extends UnitTestCase {
   }
 
   /**
-   * Each vertical feeds its typeface identity into the names the base READS.
+   * The base theme reads the font names a vertical may feed.
    *
-   * The base consumes --apex-font-global and --apex-font-heading; a vertical
-   * declaring other names leaves its typeface identity inert.
-   *
-   * The layer assertion is load-bearing: apex_font writes the owner's font
-   * into @layer apex.base, above apex.tokens (modules/apex/css/base/
-   * apex-layers.css), so a layered default stays overridable while an
-   * un-layered one would beat it at any specificity (CSS Cascade L5).
-   *
-   * Consumed names are read from the base's stylesheets, not hardcoded.
-   *
-   * @param string $name
-   *   The sub-theme machine name.
+   * The base consumes --apex-font-global and --apex-font-heading. A thin
+   * vertical ships no css/base/variables.css of its own (its colour and font
+   * choices arrive through the scheme library), so what is pinned here is the
+   * base's side of the contract: if the base stopped reading these names, a
+   * scheme feeding them would be inert.
    */
-  #[DataProvider('subThemeProvider')]
-  public function testFeedsTheFontNamesTheBaseTheme(string $name): void {
+  public function testBaseThemeStillReadsTheFontNames(): void {
     $consumed = $this->fontNamesConsumedByBaseTheme();
     foreach (['--apex-font-global', '--apex-font-heading'] as $required) {
       $this->assertContains(
@@ -451,28 +470,6 @@ final class SubThemeContractDriftTest extends UnitTestCase {
         . ' — update this contract instead of deleting the assertion.',
       );
     }
-
-    $path = $this->themesRoot() . '/' . $name . '/css/base/variables.css';
-    $this->assertFileExists($path);
-    $css = (string) file_get_contents($path);
-
-    foreach (['--apex-font-global', '--apex-font-heading'] as $required) {
-      $this->assertMatchesRegularExpression(
-        '/^\s*' . preg_quote($required, '/') . '\s*:/m',
-        $css,
-        $name . ' declares a font stack but never feeds ' . $required
-        . ', so its typeface identity never reaches the page.',
-      );
-    }
-
-    $this->assertMatchesRegularExpression(
-      '/@layer\s+apex\.tokens\s*\{[^{]*:root\s*\{[^}]*'
-      . '--apex-font-global\s*:[^}]*--apex-font-heading\s*:[^}]*\}/s',
-      $css,
-      $name . ' must map the font contract inside @layer apex.tokens. '
-      . 'Un-layered, it beats apex_font and takes the site owner\'s font '
-      . 'setting away.',
-    );
   }
 
   /**
@@ -904,7 +901,7 @@ final class SubThemeContractDriftTest extends UnitTestCase {
    *   The absolute path to the themes root.
    */
   private function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
 }

@@ -5,8 +5,7 @@
    cleanly. See docs/architecture/css-cascade-layers.md. */
 
 @layer apex.base {
-
-/**
+  /**
  * @file
  * APEX Theme - Region Color Application.
  *
@@ -39,22 +38,20 @@
  * @license   SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-/* ==========================================================================
+  /* ==========================================================================
    Global Defaults
    ========================================================================== */
 
-:root {
-  /* Shadow color - derives from region text color; the one owner of every
+  :root {
+    /* Shadow color - derives from region text color; the one owner of every
      shadow. Dark text gives dark shadows, light text gives subtle glows, so
      no separate dark/light overrides are needed. */
-  --apex-shadow-color: var(--r-text, #000);
-}
-
+    --apex-shadow-color: var(--r-text, #000);
+  }
 }
 
 @layer apex.tokens {
-
-/* ==========================================================================
+  /* ==========================================================================
    Two-Color Cascade Foundation
    ==========================================================================
    All 15 region color variables derive from two roots:
@@ -76,38 +73,38 @@
    :where() gives 0 specificity so apex_color overrides always win.
    ========================================================================== */
 
-/* `.apex-skip-link` is here because skip links render outside `.apex-page`
+  /* `.apex-skip-link` is here because skip links render outside `.apex-page`
    (direct children of <body>, html.html.twig:100-109) and inherit none of the
    palette below. The live values come from the generated scheme CSS scoped to
    `.apex-page`; this gives the skip link the fallback palette before any
    scheme exists, and `RegionsProvider::CASCADE_ROOT_COMPANIONS` is the scheme
    half. Both are needed. */
-:where(.apex-page),
-:where(.apex-skip-link),
-:where(.apex-page) :where(.apex-container),
-:where(.apex-page) :where(.apex-region-slot) {
-  /* -------------------------------------------------------------------
+  :where(.apex-page),
+  :where(.apex-skip-link),
+  :where(.apex-page) :where(.apex-container),
+  :where(.apex-page) :where(.apex-region-slot) {
+    /* -------------------------------------------------------------------
      Background family - derives from --r-background
      ------------------------------------------------------------------- */
-  --r-form-background: var(--r-background);
-  --r-menu-background: var(--r-background);
-  --r-menu-background-hover: var(--r-menu-background);
-  --r-button-background: var(--r-background);
-  --r-button-background-hover: var(--r-button-background);
+    --r-form-background: var(--r-background);
+    --r-menu-background: var(--r-background);
+    --r-menu-background-hover: var(--r-menu-background);
+    --r-button-background: var(--r-background);
+    --r-button-background-hover: var(--r-button-background);
 
-  /* -------------------------------------------------------------------
+    /* -------------------------------------------------------------------
      Text family - derives from --r-text
      ------------------------------------------------------------------- */
-  --r-heading: var(--r-text);
-  --r-link: var(--r-text);
-  --r-link-hover: var(--r-link);
-  --r-border: var(--r-text);
-  --r-menu-text: var(--r-text);
-  --r-menu-text-hover: var(--r-menu-text);
-  --r-button-text: var(--r-text);
-  --r-button-text-hover: var(--r-button-text);
+    --r-heading: var(--r-text);
+    --r-link: var(--r-text);
+    --r-link-hover: var(--r-link);
+    --r-border: var(--r-text);
+    --r-menu-text: var(--r-text);
+    --r-menu-text-hover: var(--r-menu-text);
+    --r-button-text: var(--r-text);
+    --r-button-text-hover: var(--r-button-text);
 
-  /* -------------------------------------------------------------------
+    /* -------------------------------------------------------------------
      Form control border - the boundary that identifies a field.
      WCAG 2.1 1.4.11 asks 3:1 of it against the field and the region.
      --r-border alone cannot carry that: the scheme engine aims it at
@@ -125,14 +122,12 @@
      Pinned by FormControlBorderTokenDriftTest here and
      FormControlBorderConsumerDriftTest in apex_form.
      ------------------------------------------------------------------- */
-  --apex-form-border-color: color-mix(in srgb, var(--r-text) 78%, var(--r-border));
-}
-
+    --apex-form-border-color: color-mix(in sRGB, var(--r-text) 78%, var(--r-border));
+  }
 } /* end @layer apex.tokens */
 
 @layer apex.base {
-
-/* ==========================================================================
+  /* ==========================================================================
    Region background painting — Mono vs Duo
    ==========================================================================
    Every region has one source color: --r-background. The theme-wide
@@ -155,170 +150,150 @@
    inner; later rules override earlier ones where they overlap.
    ========================================================================== */
 
-/* Cascade root + slot surfaces. Gradient backgrounds emit
+  /* Cascade root + slot surfaces. Gradient backgrounds emit
    `--r-background-image` alongside the flat `--r-background`; both are
    painted so a region without a gradient falls through to `none`. */
-.apex-page,
-.apex-page .apex-region-slot {
-  background-color: var(--r-background);
-  background-image: var(--r-background-image, none);
-  background-size: var(--r-background-image-size, auto);
-  background-position: var(--r-background-image-position, 0% 0%);
-  background-repeat: var(--r-background-image-repeat, no-repeat);
-  background-blend-mode: var(--r-background-image-blend-mode, normal);
-}
+  .apex-page,
+  .apex-page .apex-region-slot {
+    background-color: var(--r-background);
+    background-image: var(--r-background-image, none);
+    background-repeat: var(--r-background-image-repeat, no-repeat);
+    background-position: var(--r-background-image-position, 0% 0%);
+    background-size: var(--r-background-image-size, auto);
+    background-blend-mode: var(--r-background-image-blend-mode, normal);
+  }
 
-/* Duo: derive --r-background-outer from each shell's own background.
+  /* Duo: derive --r-background-outer from each shell's own background.
    oklch(from ...) is perceptually uniform, so a fixed 4% lightness
    reduction reads as "one step darker" on any hue. The shift is always
    darker, not polarity-aware: near-black regions clamp at l=0 and may show
    little outer shift. It runs only on `.apex-container` (the shell
    boundary); slots stay flat in Duo. */
-.apex-page--duo :where(.apex-container) {
-  --r-background-outer: oklch(from var(--r-background) calc(l - 0.04) c h);
-}
+  .apex-page--duo :where(.apex-container) {
+    --r-background-outer: oklch(from var(--r-background) calc(l - 0.04) c h);
+  }
 
-/* Duo: shell paints its outer layer; without a `--r-background-outer-image`
+  /* Duo: shell paints its outer layer; without a `--r-background-outer-image`
    the default `none` lets the OKLCH-derived flat color show. */
-.apex-page--duo .apex-container {
-  background-color: var(--r-background-outer);
-  background-image: var(--r-background-outer-image, none);
-  background-size: var(--r-background-outer-image-size, auto);
-  background-position: var(--r-background-outer-image-position, 0% 0%);
-  background-repeat: var(--r-background-outer-image-repeat, no-repeat);
-  background-blend-mode: var(--r-background-outer-image-blend-mode, normal);
-}
+  .apex-page--duo .apex-container {
+    background-color: var(--r-background-outer);
+    background-image: var(--r-background-outer-image, none);
+    background-repeat: var(--r-background-outer-image-repeat, no-repeat);
+    background-position: var(--r-background-outer-image-position, 0% 0%);
+    background-size: var(--r-background-outer-image-size, auto);
+    background-blend-mode: var(--r-background-outer-image-blend-mode, normal);
+  }
 
-/* Mono: shell paints its inner layer directly (no outer frame), falling back
+  /* Mono: shell paints its inner layer directly (no outer frame), falling back
    from `--r-background-outer-*` to `--r-background-image` to match Duo. */
-.apex-page:not(.apex-page--duo) .apex-container {
-  background-color: var(--r-background);
-  background-image: var(
-    --r-background-outer-image,
-    var(--r-background-image, none)
-  );
-  background-size: var(
-    --r-background-outer-image-size,
-    var(--r-background-image-size, auto)
-  );
-  background-position: var(
-    --r-background-outer-image-position,
-    var(--r-background-image-position, 0% 0%)
-  );
-  background-repeat: var(
-    --r-background-outer-image-repeat,
-    var(--r-background-image-repeat, no-repeat)
-  );
-  background-blend-mode: var(
-    --r-background-outer-image-blend-mode,
-    var(--r-background-image-blend-mode, normal)
-  );
-}
+  .apex-page:not(.apex-page--duo) .apex-container {
+    background-color: var(--r-background);
+    background-image: var(--r-background-outer-image, var(--r-background-image, none));
+    background-repeat: var(--r-background-outer-image-repeat, var(--r-background-image-repeat, no-repeat));
+    background-position: var(--r-background-outer-image-position, var(--r-background-image-position, 0% 0%));
+    background-size: var(--r-background-outer-image-size, var(--r-background-image-size, auto));
+    background-blend-mode: var(--r-background-outer-image-blend-mode, var(--r-background-image-blend-mode, normal));
+  }
 
-/* Duo inner: a child layer beneath the outer frame, same vars as Mono. */
-.apex-page--duo .apex-container > .apex-container__inner {
-  background-color: var(--r-background);
-  background-image: var(--r-background-image, none);
-  background-size: var(--r-background-image-size, auto);
-  background-position: var(--r-background-image-position, 0% 0%);
-  background-repeat: var(--r-background-image-repeat, no-repeat);
-  background-blend-mode: var(--r-background-image-blend-mode, normal);
-}
+  /* Duo inner: a child layer beneath the outer frame, same vars as Mono. */
+  .apex-page--duo .apex-container > .apex-container__inner {
+    background-color: var(--r-background);
+    background-image: var(--r-background-image, none);
+    background-repeat: var(--r-background-image-repeat, no-repeat);
+    background-position: var(--r-background-image-position, 0% 0%);
+    background-size: var(--r-background-image-size, auto);
+    background-blend-mode: var(--r-background-image-blend-mode, normal);
+  }
 
-/* Text color is NOT set on elements here. Each region's rule that writes
+  /* Text color is NOT set on elements here. Each region's rule that writes
    --r-text also sets `color: var(--r-text)` (RegionVariableCssRenderer, the
    signature schemes, the live editor; pinned by RegionTextColorContractTrait),
    and every element inherits it. The former blanket rule on p/span/div/li/
    td/th/small beat any color a component set on its wrapper (VVJB counter,
-   VVJA button text) and grew a denylist; removed 2026-10-07 per
-   docs/planning/briefs/REGION-TEXT-COLOR-INHERIT-BRIEF.md. */
+   VVJA button text) and grew a denylist; removed 2026-10-07 so
+   text colour inherits from the region. */
 
-/* A field's edge identifies it (fieldset frames and rules are dividers,
+  /* A field's edge identifies it (fieldset frames and rules are dividers,
    colored by apex-base.css). */
-.apex-page :where(input, textarea, select) {
-  border-color: var(--apex-form-border-color);
-}
+  .apex-page :where(input, textarea, select) {
+    border-color: var(--apex-form-border-color);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Headings
    ========================================================================== */
 
-/* A heading owns its own color and whatever it wraps (a link, a span, or a
+  /* A heading owns its own color and whatever it wraps (a link, a span, or a
    link in a span), at every level h1-h6. */
-.apex-page :is(h1, h2, h3, h4, h5, h6),
-.apex-page .site-name,
-.apex-page .site-slogan,
-.apex-page .site-name-link,
-.apex-page :is(h1, h2, h3, h4, h5, h6) :where(a, span, small, strong, em, b, i) {
-  color: var(--r-heading);
-}
+  .apex-page :is(h1, h2, h3, h4, h5, h6),
+  .apex-page .site-name,
+  .apex-page .site-slogan,
+  .apex-page .site-name-link,
+  .apex-page :is(h1, h2, h3, h4, h5, h6) :where(a, span, small, strong, em, b, i) {
+    color: var(--r-heading);
+  }
 
-/* A heading's link hovers toward the heading, never toward the link color.
+  /* A heading's link hovers toward the heading, never toward the link color.
    Derived from --r-heading, which owns this fact, rather than a sixteenth
    region key. */
-.apex-page :is(h1, h2, h3, h4, h5, h6) a:hover,
-.apex-page :is(h1, h2, h3, h4, h5, h6) a:focus-visible {
-  color: color-mix(in srgb, var(--r-heading) 80%, var(--r-text));
-}
+  .apex-page :is(h1, h2, h3, h4, h5, h6) a:hover,
+  .apex-page :is(h1, h2, h3, h4, h5, h6) a:focus-visible {
+    color: color-mix(in sRGB, var(--r-heading) 80%, var(--r-text));
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Regular links
    ========================================================================== */
 
-.apex-page :where(a):not(nav a, :is(h1, h2, h3, h4, h5, h6) a) {
-  color: var(--r-link);
-}
+  .apex-page :where(a):not(nav a, :is(h1, h2, h3, h4, h5, h6) a) {
+    color: var(--r-link);
+  }
 
-.apex-page :where(a):not(nav a, :is(h1, h2, h3, h4, h5, h6) a):focus,
-.apex-page :where(a):not(nav a, :is(h1, h2, h3, h4, h5, h6) a):hover {
-  color: var(--r-link-hover);
-}
+  .apex-page :where(a):not(nav a, :is(h1, h2, h3, h4, h5, h6) a):focus,
+  .apex-page :where(a):not(nav a, :is(h1, h2, h3, h4, h5, h6) a):hover {
+    color: var(--r-link-hover);
+  }
 
-/* A link owns the color of its own text, including text in a span. The
+  /* A link owns the color of its own text, including text in a span. The
    `span` rule above gives every span its own `color`, which beats
    inheritance, so a link whose text sits in a span would render as body
    text. */
-.apex-page a :where(span, small, strong, em, b, i, time) {
-  color: inherit;
-}
+  .apex-page a :where(span, small, strong, em, b, i, time) {
+    color: inherit;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Form elements
    ========================================================================== */
 
-.apex-page :where(
-  input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]),
-  textarea,
-  select,
-  .form-element
-) {
-  background-color: var(--r-form-background);
-  border-color: var(--r-border);
-  color: var(--r-text);
-}
+  .apex-page :where(input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]), textarea, select, .form-element) {
+    color: var(--r-text);
+    border-color: var(--r-border);
+    background-color: var(--r-form-background);
+  }
 
-/* Focus state */
-.apex-page :where(input, textarea, select):focus {
-  border-color: var(--r-link);
-  box-shadow: 0 0 0 var(--apex-border-thin) var(--r-link);
-  outline: none; /* remove UA outline in favor of theme focus */
-}
+  /* Focus state */
+  .apex-page :where(input, textarea, select):focus {
+    border-color: var(--r-link);
+    outline: none; /* remove UA outline in favor of theme focus */
+    box-shadow: 0 0 0 var(--apex-border-thin) var(--r-link);
+  }
 
-/* Labels */
-.apex-page :where(label, .form-item__label) {
-  color: var(--r-text);
-}
+  /* Labels */
+  .apex-page :where(label, .form-item__label) {
+    color: var(--r-text);
+  }
 
-/* Fieldset */
-.apex-page fieldset {
-  border-color: var(--r-border);
-}
+  /* Fieldset */
+  .apex-page fieldset {
+    border-color: var(--r-border);
+  }
 
-.apex-page legend {
-  color: var(--r-heading);
-}
+  .apex-page legend {
+    color: var(--r-heading);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Buttons: the ONE home of the button colors (plan G2, 2026-10-16)
 
    apex-base.css (BUTTONS) owns the button's shape, spacing, focus outline,
@@ -330,33 +305,33 @@
    apex_theme stylesheet from painting --r-button-* on a button.
    ========================================================================== */
 
-.apex-page button:not(nav button, :where(.control-btn)),
-.apex-page .button:not(nav .button, :where(.control-btn)),
-.apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)),
-.apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)),
-.apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)),
-.apex-page .form-actions a:not(.button) {
-  /* The ring is drawn outside the fill, on the region, so it takes the region
+  .apex-page button:not(nav button, :where(.control-btn)),
+  .apex-page .button:not(nav .button, :where(.control-btn)),
+  .apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)),
+  .apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)),
+  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)),
+  .apex-page .form-actions a:not(.button) {
+    /* The ring is drawn outside the fill, on the region, so it takes the region
      text rather than the source's `currentcolor` (the button text, chosen for
      the fill). FilledControlFocusRingDriftTest pins every filled control. */
-  --apex-focus-ring-color: var(--r-text);
+    --apex-focus-ring-color: var(--r-text);
 
-  color: var(--r-button-text);
-  background-color: var(--r-button-background);
-  border-color: var(--r-border);
-}
+    color: var(--r-button-text);
+    border-color: var(--r-border);
+    background-color: var(--r-button-background);
+  }
 
-.apex-page button:not(nav button, :where(.control-btn)):hover,
-.apex-page .button:not(nav .button, :where(.control-btn)):hover,
-.apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):hover,
-.apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):hover,
-.apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):hover,
-.apex-page .form-actions a:not(.button):hover {
-  color: var(--r-button-text-hover);
-  background-color: var(--r-button-background-hover);
-}
+  .apex-page button:not(nav button, :where(.control-btn)):hover,
+  .apex-page .button:not(nav .button, :where(.control-btn)):hover,
+  .apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):hover,
+  .apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):hover,
+  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):hover,
+  .apex-page .form-actions a:not(.button):hover {
+    color: var(--r-button-text-hover);
+    background-color: var(--r-button-background-hover);
+  }
 
-/* SVG icons inside anything that reads as a button inherit the button text
+  /* SVG icons inside anything that reads as a button inherit the button text
    color via currentcolor, so icon-only and icon+label buttons stay legible.
    Selector covers:
    - native <button>
@@ -365,25 +340,16 @@
    - [role="button"] (ARIA-promoted anchors and divs)
    - Drupal dropbutton / action links wrappers (.dropbutton a,
      .action-links a) where the anchor is styled as a button. */
-.apex-page :where(
-  button,
-  .button,
-  input[type="submit"],
-  input[type="button"],
-  input[type="reset"],
-  [role="button"],
-  .dropbutton a,
-  .action-links a
-) svg {
-  stroke: currentcolor;
-}
+  .apex-page :where(button, .button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"], .dropbutton a, .action-links a) svg {
+    stroke: currentColor;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Menu always inside nav tag
    Base paint uses :where() (0,0,0); hover keeps normal specificity.
    ========================================================================== */
 
-/* The bar paints no ground, only the text color: a solid menubar slab over a
+  /* The bar paints no ground, only the text color: a solid menubar slab over a
  * gradient region reads as a rectangular patch. The ground is owned elsewhere:
  * - the items paint `--r-menu-background` in the four apex_menu type
  *   stylesheets (on a gradient region the engine hands them one of the
@@ -394,292 +360,284 @@
  *   `nav.apex-menu[style*="--r-menu-background:"]` rule when the block sets
  *   the variable inline.
  */
-:where(
-  .apex-page .apex-menu__menubar
-) {
-  color: var(--r-menu-text);
-}
+  :where(.apex-page .apex-menu__menubar) {
+    color: var(--r-menu-text);
+  }
 
-:where(
-  .apex-page .apex-menu__submenu
-) {
-  color: var(--r-menu-text);
-  background: var(--r-menu-background);
-}
+  :where(.apex-page .apex-menu__submenu) {
+    color: var(--r-menu-text);
+    background: var(--r-menu-background);
+  }
 
-/* `.apex-utility button` is deliberately absent from the four lists below:
+  /* `.apex-utility button` is deliberately absent from the four lists below:
    apex.regions.yml declares `role: utility` on three regions, but nothing
    turns a region's `role` into a class (region.html.twig:20-21 emits
    `apex-region` and `apex-region--<name>` only; the header's real classes are
    `apex-header__utility` / `__utilities`). Do not re-add it. */
-:where(
-  .apex-page nav a,
-  .apex-page nav button,
-  .apex-page .apex-menu__link
-) {
-  color: var(--r-menu-text);
-  background: transparent; /* bar/panel owns the fill */
-}
+  :where(.apex-page nav a, .apex-page nav button, .apex-page .apex-menu__link) {
+    color: var(--r-menu-text);
+    background: transparent; /* bar/panel owns the fill */
+  }
 
-.apex-page nav a:is(:hover, :focus-visible),
-.apex-page nav button:is(:hover, :focus-visible),
-.apex-page nav button[aria-expanded="true"] {
-  color: var(--r-menu-text-hover);
-  background: var(--r-menu-background-hover);
-}
+  .apex-page nav a:is(:hover, :focus-visible),
+  .apex-page nav button:is(:hover, :focus-visible),
+  .apex-page nav button[aria-expanded="true"] {
+    color: var(--r-menu-text-hover);
+    background: var(--r-menu-background-hover);
+  }
 
-/* Spans and stroke icons follow the hovered link's own color rather than
+  /* Spans and stroke icons follow the hovered link's own color rather than
    restating --r-menu-text-hover. That text color is designed for
    --r-menu-background-hover, which the rule above pairs it with; a component
    that styles its own links in a higher layer (apex_share's
    `background: transparent`) drops that background, and a restated hover
    color then left labels and icons pale on a pale ground (23 of 36
    signature schemes). Inheriting keeps text and background a pair. */
-.apex-page nav a:is(:hover, :focus-visible) span,
-.apex-page nav button:is(:hover, :focus-visible) span,
-.apex-page nav button[aria-expanded="true"] span {
-  color: inherit;
-}
+  .apex-page nav a:is(:hover, :focus-visible) span,
+  .apex-page nav button:is(:hover, :focus-visible) span,
+  .apex-page nav button[aria-expanded="true"] span {
+    color: inherit;
+  }
 
-.apex-page nav a:is(:hover, :focus-visible) .svg-stroke,
-.apex-page nav button:is(:hover, :focus-visible) .svg-stroke,
-.apex-page nav button[aria-expanded="true"] .svg-stroke {
-  stroke: currentcolor;
-}
+  .apex-page nav a:is(:hover, :focus-visible) .svg-stroke,
+  .apex-page nav button:is(:hover, :focus-visible) .svg-stroke,
+  .apex-page nav button[aria-expanded="true"] .svg-stroke {
+    stroke: currentColor;
+  }
 
-.apex-page hr {
-  border-color: var(--r-border);
-  background-color: var(--r-border);
-}
+  .apex-page hr {
+    border-color: var(--r-border);
+    background-color: var(--r-border);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    SVG Icons
    ========================================================================== */
 
-.apex-page .svg-icon .path-update {
-  fill: var(--r-text);
-}
+  .apex-page .svg-icon .path-update {
+    fill: var(--r-text);
+  }
 
-/* External link icons */
-.apex-page svg.ext path,
-.apex-page svg.mailto path {
-  stroke: var(--r-link);
-}
+  /* External link icons */
+  .apex-page svg.ext path,
+  .apex-page svg.mailto path {
+    stroke: var(--r-link);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Drupal-Specific Elements
    ========================================================================== */
 
-/* Dropbutton */
-.apex-page .dropbutton-widget {
-  background-color: var(--r-background);
-  border-color: var(--r-border);
-}
+  /* Dropbutton */
+  .apex-page .dropbutton-widget {
+    border-color: var(--r-border);
+    background-color: var(--r-background);
+  }
 
-/* Messages inherit region colors */
-.apex-page .apex-message {
-  border-color: var(--r-border);
-}
+  /* Messages inherit region colors */
+  .apex-page .apex-message {
+    border-color: var(--r-border);
+  }
 
-/* Tabs */
-.apex-page .tabs > li {
-  border-color: var(--r-border);
-}
+  /* Tabs */
+  .apex-page .tabs > li {
+    border-color: var(--r-border);
+  }
 
-.apex-page .tabs > li > a {
-  color: var(--r-link);
-}
+  .apex-page .tabs > li > a {
+    color: var(--r-link);
+  }
 
-.apex-page .tabs > li > a:hover,
-.apex-page .tabs > li.is-active > a {
-  color: var(--r-link-hover);
-}
+  .apex-page .tabs > li > a:hover,
+  .apex-page .tabs > li.is-active > a {
+    color: var(--r-link-hover);
+  }
 
-/* Pager */
-.apex-page .apex-pager__item a {
-  color: var(--r-link);
-  border-color: var(--r-border);
-}
+  /* Pager */
+  .apex-page .apex-pager__item a {
+    color: var(--r-link);
+    border-color: var(--r-border);
+  }
 
-.apex-page .apex-pager__item a:hover {
-  color: var(--r-link-hover);
-}
+  .apex-page .apex-pager__item a:hover {
+    color: var(--r-link-hover);
+  }
 
-/* Breadcrumb */
-.apex-page .apex-breadcrumb a {
-  color: var(--r-link);
-}
+  /* Breadcrumb */
+  .apex-page .apex-breadcrumb a {
+    color: var(--r-link);
+  }
 
-.apex-page .apex-breadcrumb a:hover {
-  color: var(--r-link-hover);
-}
+  .apex-page .apex-breadcrumb a:hover {
+    color: var(--r-link-hover);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Shadows
    ========================================================================== */
 
-.apex-offcanvas {
-  box-shadow: -10px 0 30px color-mix(in srgb, var(--apex-shadow-color) 20%, transparent);
-}
+  .apex-offcanvas {
+    box-shadow: -10px 0 30px color-mix(in sRGB, var(--apex-shadow-color) 20%, transparent);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Transparent Backgrounds (Nested Elements)
    ========================================================================== */
 
-.apex-page .field ul,
-.apex-page .field ol,
-.apex-page .field li,
-.apex-page .views-field ul,
-.apex-page .views-field ol,
-.apex-page .views-field li {
-  background-color: transparent;
-}
+  .apex-page .field ul,
+  .apex-page .field ol,
+  .apex-page .field li,
+  .apex-page .views-field ul,
+  .apex-page .views-field ol,
+  .apex-page .views-field li {
+    background-color: transparent;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Tables
    ========================================================================== */
 
-.apex-page table {
-  color: var(--r-text);
-  background: transparent;
-}
+  .apex-page table {
+    color: var(--r-text);
+    background: transparent;
+  }
 
-/* Table header cells — targets th directly, avoids thead (tables may lack it) */
-.apex-page th {
-  padding: var(--apex-space-xs) var(--apex-space-s);
-  color: var(--r-heading);
-  background: color-mix(in srgb, var(--r-background), var(--r-border) 12%);
-  vertical-align: top;
-}
+  /* Table header cells — targets th directly, avoids thead (tables may lack it) */
+  .apex-page th {
+    padding: var(--apex-space-xs) var(--apex-space-s);
+    vertical-align: top;
+    color: var(--r-heading);
+    background: color-mix(in sRGB, var(--r-background), var(--r-border) 12%);
+  }
 
-/* Table data cells */
-.apex-page td {
-  padding: var(--apex-space-xs) var(--apex-space-s);
-  vertical-align: top;
-}
+  /* Table data cells */
+  .apex-page td {
+    padding: var(--apex-space-xs) var(--apex-space-s);
+    vertical-align: top;
+  }
 
-/* Zebra rows — targets table tr directly, avoids tbody (tables may lack it) */
-.apex-page table tr:nth-child(even) {
-  background: color-mix(in srgb, var(--r-background), var(--r-border) 6%);
-}
+  /* Zebra rows — targets table tr directly, avoids tbody (tables may lack it) */
+  .apex-page table tr:nth-child(even) {
+    background: color-mix(in sRGB, var(--r-background), var(--r-border) 6%);
+  }
 
-/* Hover highlight */
-.apex-page table tr:hover {
-  background: color-mix(in srgb, var(--r-background), var(--r-link) 6%);
-}
+  /* Hover highlight */
+  .apex-page table tr:hover {
+    background: color-mix(in sRGB, var(--r-background), var(--r-link) 6%);
+  }
 
-/* Caption */
-.apex-page table caption,
-.apex-page .ck-content figure.table > figcaption {
-  color: var(--r-heading);
-  padding-block: var(--apex-space-2xs);
-  text-align: start;
-}
+  /* Caption */
+  .apex-page table caption,
+  .apex-page .ck-content figure.table > figcaption {
+    text-align: start;
+    color: var(--r-heading);
+    padding-block: var(--apex-space-2xs);
+  }
 
-/* Responsive overflow */
-.apex-page .table-responsive {
-  overflow-x: auto;
-}
+  /* Responsive overflow */
+  .apex-page .table-responsive {
+    overflow-x: auto;
+  }
 
-/* Drupal Views tables */
-.apex-page .views-table th,
-.apex-page .views-table td {
-  border-color: var(--r-border);
-}
+  /* Drupal Views tables */
+  .apex-page .views-table th,
+  .apex-page .views-table td {
+    border-color: var(--r-border);
+  }
 
-/* Empty states — avoids tbody (tables may lack it) */
-.apex-page table:where(:not(:has(tr td))) {
-  opacity: var(--apex-opacity-secondary);
-}
+  /* Empty states — avoids tbody (tables may lack it) */
+  .apex-page table:where(:not(:has(tr td))) {
+    opacity: var(--apex-opacity-secondary);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Final Edge Elements (menu-safe)
    ========================================================================== */
 
-/* Code / Pre */
-.apex-page :where(code, pre):not(nav :where(code, pre)) {
-  background: color-mix(in srgb, var(--r-background), var(--r-border) 12%);
-  color: var(--r-text);
-  border: var(--apex-border-thin) solid var(--r-border);
-  border-radius: var(--apex-radius-sm);
-}
+  /* Code / Pre */
+  .apex-page :where(code, pre):not(nav :where(code, pre)) {
+    color: var(--r-text);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-radius-sm);
+    background: color-mix(in sRGB, var(--r-background), var(--r-border) 12%);
+  }
 
-.apex-page pre:not(nav pre) {
-  padding: var(--apex-space-xs) var(--apex-space-s);
-  overflow-x: auto;
-}
+  .apex-page pre:not(nav pre) {
+    overflow-x: auto;
+    padding: var(--apex-space-xs) var(--apex-space-s);
+  }
 
-/* Blockquotes */
-.apex-page blockquote:not(nav blockquote) {
-  border-inline-start: var(--apex-border-heavy) solid var(--r-link);
-  padding-inline-start: var(--apex-space-s);
+  /* Blockquotes */
+  .apex-page blockquote:not(nav blockquote) {
+    padding-inline-start: var(--apex-space-s);
 
-  /* No opacity here: it lowers text contrast after the scheme's 4.5:1 check
+    /* No opacity here: it lowers text contrast after the scheme's 4.5:1 check
      (50 of 684 signature pairs fell below at 0.8). Pinned by
      TextContrastAfterOpacityDriftTest. */
-  color: var(--r-text);
-}
+    color: var(--r-text);
+    border-inline-start: var(--apex-border-heavy) solid var(--r-link);
+  }
 
-/* Lists (exclude menus/nav) */
-.apex-page :where(ul, ol):not(nav :where(ul, ol)) {
-  padding-inline-start: var(--apex-space-m);
-}
+  /* Lists (exclude menus/nav) */
+  .apex-page :where(ul, ol):not(nav :where(ul, ol)) {
+    padding-inline-start: var(--apex-space-m);
+  }
 
-/* Lists inside messages content keep default/user spacing. */
-.apex-page .apex-message .messages__content :where(ul, ol) {
-  padding-inline-start: 0;
-}
+  /* Lists inside messages content keep default/user spacing. */
+  .apex-page .apex-message .messages__content :where(ul, ol) {
+    padding-inline-start: 0;
+  }
 
-.apex-page li:not(nav li)::marker {
-  color: var(--r-link);
-}
+  .apex-page li:not(nav li)::marker {
+    color: var(--r-link);
+  }
 
-/* Progress / Meter */
-.apex-page :where(progress, meter):not(nav :where(progress, meter)) {
-  accent-color: var(--r-link);
-}
+  /* Progress / Meter */
+  .apex-page :where(progress, meter):not(nav :where(progress, meter)) {
+    accent-color: var(--r-link);
+  }
 
-/* Details / Summary */
-.apex-page details:not(nav details) {
-  border: var(--apex-border-thin) solid var(--r-border);
-  background: color-mix(in srgb, var(--r-background), var(--r-border) 8%);
-}
+  /* Details / Summary */
+  .apex-page details:not(nav details) {
+    border: var(--apex-border-thin) solid var(--r-border);
+    background: color-mix(in sRGB, var(--r-background), var(--r-border) 8%);
+  }
 
-.apex-page summary:not(nav summary) {
-  cursor: pointer;
-  color: var(--r-heading);
-}
+  .apex-page summary:not(nav summary) {
+    cursor: pointer;
+    color: var(--r-heading);
+  }
 
-/* Media captions */
-.apex-page figcaption:not(nav figcaption) {
-  color: var(--r-text);
-  font-size: var(--apex-text-xs);
-}
+  /* Media captions */
+  .apex-page figcaption:not(nav figcaption) {
+    color: var(--r-text);
+    font-size: var(--apex-text-xs);
+  }
 
-/* Mark / highlight */
-.apex-page mark:not(nav mark) {
-  background: color-mix(in srgb, var(--r-link), transparent 70%);
-  color: var(--r-text);
-}
+  /* Mark / highlight */
+  .apex-page mark:not(nav mark) {
+    color: var(--r-text);
+    background: color-mix(in sRGB, var(--r-link), transparent 70%);
+  }
 
-/* Selection */
-.apex-page ::selection {
-  background-color: color-mix(in srgb, currentcolor 25%, transparent);
-  color: var(--r-text);
-}
+  /* Selection */
+  .apex-page ::selection {
+    color: var(--r-text);
+    background-color: color-mix(in sRGB, currentColor 25%, transparent);
+  }
 
-/* Disabled controls */
-.apex-page :where(button, input, select, textarea):disabled {
-  opacity: var(--apex-opacity-disabled);
-  cursor: not-allowed;
-}
+  /* Disabled controls */
+  .apex-page :where(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+    opacity: var(--apex-opacity-disabled);
+  }
 
-/* Title tooltip underline */
-.apex-page [title]:not(nav [title]) {
-  text-decoration-color: var(--r-link);
-}
+  /* Title tooltip underline */
+  .apex-page [title]:not(nav [title]) {
+    text-decoration-color: var(--r-link);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Native and system-painted chrome follows the scheme's own mode
 
    `color-scheme` is the load-bearing declaration. apex_schemes publishes the
@@ -704,11 +662,11 @@
    rule 8 for admin chrome.
    ========================================================================== */
 
-html[data-apex-scheme-mode="dark"] {
-  color-scheme: dark;
-}
+  html[data-apex-scheme-mode="dark"] {
+    color-scheme: dark;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Pseudo-elements the region palette did not reach
 
    Nothing else owns `::file-selector-button`, `caret-color` or
@@ -719,185 +677,186 @@ html[data-apex-scheme-mode="dark"] {
    page element itself and match nothing.
    ========================================================================== */
 
-/* The file input's button.
+  /* The file input's button.
 
    `input[type="file"]` is excluded from every form-control rule in
    apex-base.css (a file input should not take a text field's border and
    padding), so the button inside it would keep the browser's gray chrome
    under every scheme. */
-.apex-page ::file-selector-button {
-  margin-inline-end: var(--apex-space-s);
-  padding-block: var(--apex-form-padding-y);
-  padding-inline: var(--apex-form-padding-x);
-  font-family: inherit;
-  font-size: inherit;
-  color: var(--r-button-text);
-  background-color: var(--r-button-background);
-  border: var(--apex-form-border-width) var(--apex-form-border-style) var(--r-border);
-  border-radius: var(--apex-form-radius);
-  cursor: pointer;
-  transition: color var(--apex-transition), background-color var(--apex-transition);
-}
+  .apex-page ::file-selector-button {
+    margin-inline-end: var(--apex-space-s);
+    cursor: pointer;
+    transition:
+      color var(--apex-transition),
+      background-color var(--apex-transition);
+    color: var(--r-button-text);
+    border: var(--apex-form-border-width) var(--apex-form-border-style) var(--r-border);
+    border-radius: var(--apex-form-radius);
+    background-color: var(--r-button-background);
+    font-family: inherit;
+    font-size: inherit;
+    padding-block: var(--apex-form-padding-y);
+    padding-inline: var(--apex-form-padding-x);
+  }
 
-.apex-page ::file-selector-button:is(:hover, :focus-visible) {
-  color: var(--r-button-text-hover);
-  background-color: var(--r-button-background-hover);
-}
+  .apex-page ::file-selector-button:is(:hover, :focus-visible) {
+    color: var(--r-button-text-hover);
+    background-color: var(--r-button-background-hover);
+  }
 
-/* The text cursor.
+  /* The text cursor.
 
    The caret defaults to `color`, which can be low-contrast where a region's
    form background differs from its page background; tie it to the variable
    the field's own text uses. */
-.apex-page :where(input, textarea):not(nav :where(input, textarea)) {
-  caret-color: var(--r-text);
-}
+  .apex-page :where(input, textarea):not(nav :where(input, textarea)) {
+    caret-color: var(--r-text);
+  }
 
-/* Scroll-to-text-fragment.
+  /* Scroll-to-text-fragment.
 
    The browser highlights a `#:~:text=` match in a yellow chosen against a
    white page, which is unreadable on a dark scheme. */
-.apex-page ::target-text {
-  background-color: color-mix(in srgb, var(--r-link) 30%, transparent);
-  color: var(--r-text);
-}
+  .apex-page ::target-text {
+    color: var(--r-text);
+    background-color: color-mix(in sRGB, var(--r-link) 30%, transparent);
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    color-mix fallback
    -------------------------------------------------------------------------- */
-@supports not (background: color-mix(in srgb, #000, #fff)) {
-  .apex-page th,
-  .apex-page table tr:nth-child(even),
-  .apex-page table tr:hover,
-  .apex-page code,
-  .apex-page pre,
-  .apex-page details {
-    background: var(--r-background);
+  @supports not (background: color-mix(in srgb, #000, #fff)) {
+    .apex-page th,
+    .apex-page table tr:nth-child(even),
+    .apex-page table tr:hover,
+    .apex-page code,
+    .apex-page pre,
+    .apex-page details {
+      background: var(--r-background);
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-page :where(input, textarea, select):focus {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-page :where(input, textarea, select):focus {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  /* A form control's edge at full text contrast. */
-  :where(.apex-page),
-  :where(.apex-skip-link),
-  :where(.apex-page) :where(.apex-container),
-  :where(.apex-page) :where(.apex-region-slot) {
-    --apex-form-border-color: var(--r-text);
+  @media (prefers-contrast: more) {
+    /* A form control's edge at full text contrast. */
+    :where(.apex-page),
+    :where(.apex-skip-link),
+    :where(.apex-page) :where(.apex-container),
+    :where(.apex-page) :where(.apex-region-slot) {
+      --apex-form-border-color: var(--r-text);
+    }
+
+    .apex-page th {
+      border-block-end-width: var(--apex-border-thick);
+    }
+
+    .apex-page td {
+      border-block-end-width: var(--apex-border-medium);
+    }
+
+    .apex-page :where(code, pre):not(nav :where(code, pre)) {
+      border-width: var(--apex-border-medium);
+    }
+
+    .apex-page blockquote:not(nav blockquote) {
+      border-inline-start-width: var(--apex-border-xheavy);
+    }
+
+    .apex-page details:not(nav details) {
+      border-width: var(--apex-border-medium);
+    }
   }
 
-  .apex-page th {
-    border-block-end-width: var(--apex-border-thick);
-  }
-
-  .apex-page td {
-    border-block-end-width: var(--apex-border-medium);
-  }
-
-  .apex-page :where(code, pre):not(nav :where(code, pre)) {
-    border-width: var(--apex-border-medium);
-  }
-
-  .apex-page blockquote:not(nav blockquote) {
-    border-inline-start-width: var(--apex-border-xheavy);
-  }
-
-  .apex-page details:not(nav details) {
-    border-width: var(--apex-border-medium);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-page th {
-    background: Canvas;
-    color: CanvasText;
-    border-color: CanvasText;
-  }
+  @media (forced-colors: active) {
+    .apex-page th {
+      color: CanvasText;
+      border-color: CanvasText;
+      background: Canvas;
+    }
 
-  .apex-page td {
-    border-color: CanvasText;
-  }
+    .apex-page td {
+      border-color: CanvasText;
+    }
 
-  .apex-page :where(input, textarea, select):focus {
-    outline: var(--apex-border-medium) solid Highlight;
-    box-shadow: none;
-  }
+    .apex-page :where(input, textarea, select):focus {
+      outline: var(--apex-border-medium) solid Highlight;
+      box-shadow: none;
+    }
 
-  .apex-page :where(input[type="submit"], input[type="button"], .button, button):not(nav :where(.button, button), :where(.control-btn)) {
-    border-color: ButtonText;
-  }
+    .apex-page :where(input[type="submit"], input[type="button"], .button, button):not(nav :where(.button, button), :where(.control-btn)) {
+      border-color: ButtonText;
+    }
 
-  .apex-page :where(code, pre):not(nav :where(code, pre)) {
-    background: Canvas;
-    border-color: CanvasText;
-  }
+    .apex-page :where(code, pre):not(nav :where(code, pre)) {
+      border-color: CanvasText;
+      background: Canvas;
+    }
 
-  .apex-page details:not(nav details) {
-    background: Canvas;
-    border-color: CanvasText;
-  }
+    .apex-page details:not(nav details) {
+      border-color: CanvasText;
+      background: Canvas;
+    }
 
-  .apex-page .dropbutton-widget {
-    border-color: CanvasText;
-  }
+    .apex-page .dropbutton-widget {
+      border-color: CanvasText;
+    }
 
-  /* The file input's button is a button, so it takes ButtonText exactly as
+    /* The file input's button is a button, so it takes ButtonText exactly as
      the submit/button rule in apex-base.css:705 does. */
-  .apex-page ::file-selector-button {
-    color: ButtonText;
-    background-color: ButtonFace;
-    border-color: ButtonText;
+    .apex-page ::file-selector-button {
+      color: ButtonText;
+      border-color: ButtonText;
+      background-color: ButtonFace;
+    }
+
+    /* Forced colors override ::target-text's tint; keep the match visible. */
+    .apex-page ::target-text {
+      color: HighlightText;
+      background-color: Highlight;
+    }
+
+    .apex-offcanvas {
+      border-inline-start: var(--apex-border-medium) solid CanvasText;
+      box-shadow: none;
+    }
   }
 
-  /* Forced colors override ::target-text's tint; keep the match visible. */
-  .apex-page ::target-text {
-    background-color: Highlight;
-    color: HighlightText;
-  }
-
-  .apex-offcanvas {
-    box-shadow: none;
-    border-inline-start: var(--apex-border-medium) solid CanvasText;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-page th {
-    background: transparent;
-  }
+  @media print {
+    .apex-page th {
+      background: transparent;
+    }
 
-  .apex-page table tr:nth-child(even) {
-    background: transparent;
-  }
+    .apex-page table tr:nth-child(even) {
+      background: transparent;
+    }
 
-  .apex-page table tr:hover {
-    background: transparent;
-  }
+    .apex-page table tr:hover {
+      background: transparent;
+    }
 
-  .apex-offcanvas {
-    box-shadow: none;
+    .apex-offcanvas {
+      box-shadow: none;
+    }
   }
-}
-
 } /* end @layer apex.base */

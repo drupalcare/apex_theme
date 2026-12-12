@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Tests\apex\Traits\CssRuleReaderTrait;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -44,7 +45,7 @@ final class TypeUtilityClassesDriftTest extends TestCase {
    * Facts (a), (b), (c).
    */
   public function testEachUtilityIsDeclaredOnceInTheComponentsLayerWithoutLiteralColors(): void {
-    $path = dirname(__DIR__, 3) . '/css/typography/apex-typography-base.css';
+    $path = ApexThemePaths::theme() . '/css/typography/apex-typography-base.css';
     $this->assertFileExists($path);
     $rules = $this->cssRules((string) file_get_contents($path));
     foreach (self::SELECTORS as $selector) {

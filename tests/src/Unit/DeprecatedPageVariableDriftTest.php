@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -39,6 +40,11 @@ final class DeprecatedPageVariableDriftTest extends UnitTestCase {
    *   Case name => [our template, core's stable9 template].
    */
   public static function templatePairs(): array {
+    // A provider cannot skip: without the monorepo, return one marker row and
+    // let the test body skip.
+    if (ApexThemePaths::monorepoRoot() === NULL) {
+      return ['(monorepo absent)' => ['', '']];
+    }
     return [
       'node' => [
         'themes/apex_theme/templates/content/node.html.twig',
@@ -87,7 +93,7 @@ final class DeprecatedPageVariableDriftTest extends UnitTestCase {
    * Repository root.
    */
   private static function root(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**
@@ -145,6 +151,7 @@ final class DeprecatedPageVariableDriftTest extends UnitTestCase {
    */
   #[\PHPUnit\Framework\Attributes\DataProvider('templatePairs')]
   public function testTheTemplateUsesCoresOwnCondition(string $ours, string $core): void {
+    self::root();
     self::assertStringContainsString(
       self::coreCondition($core),
       self::twig($ours),

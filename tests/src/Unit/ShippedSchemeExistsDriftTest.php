@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -34,7 +35,7 @@ final class ShippedSchemeExistsDriftTest extends UnitTestCase {
    * Repository root.
    */
   private static function root(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**
@@ -67,6 +68,11 @@ final class ShippedSchemeExistsDriftTest extends UnitTestCase {
    *   decoded `config/install/<theme>.settings.yml`.
    */
   public static function themeProvider(): array {
+    // A provider cannot skip: without the monorepo, return one marker row and
+    // let the test body skip.
+    if (ApexThemePaths::monorepoRoot() === NULL) {
+      return ['(monorepo absent)' => ['', []]];
+    }
     $cases = [];
     $glob = self::root() . '/themes/apex_*/config/install/*.settings.yml';
     foreach (glob($glob) ?: [] as $path) {
@@ -108,10 +114,11 @@ final class ShippedSchemeExistsDriftTest extends UnitTestCase {
    *   Its decoded shipped settings.
    */
   #[DataProvider('themeProvider')]
-  public function testShipsASchemeThatExists(
+  public function testShipsSchemeThatExists(
     string $theme,
     array $settings,
   ): void {
+    self::root();
     $id = (string) ($settings['schemes__active'] ?? '');
 
     // An empty value and the two "no scheme" sentinels mean "no scheme
@@ -147,10 +154,11 @@ final class ShippedSchemeExistsDriftTest extends UnitTestCase {
    *   Its decoded shipped settings.
    */
   #[DataProvider('themeProvider')]
-  public function testShipsACategoryThatExists(
+  public function testShipsCategoryThatExists(
     string $theme,
     array $settings,
   ): void {
+    self::root();
     $category = (string) ($settings['schemes__category'] ?? '');
 
     if ($category === '' || $category === 'none') {
@@ -185,6 +193,7 @@ final class ShippedSchemeExistsDriftTest extends UnitTestCase {
     string $theme,
     array $settings,
   ): void {
+    self::root();
     $id = (string) ($settings['schemes__active'] ?? '');
     $category = (string) ($settings['schemes__category'] ?? '');
     $library = self::library();

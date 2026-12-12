@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -44,9 +45,11 @@ final class InlineSvgIconClassTest extends TestCase {
    * merely that a list disagreed.
    */
   private const NOT_AN_ICON = [
-    // The animated hamburger: its 60x40 geometry is the animation, and the
-    // same needle excludes it in modules/apex's copy of this test.
-    'width="60" height="40"' => 'the animated hamburger; geometry is the effect',
+    // The animated menu toggle (apex_theme/partials/svg/_svg-bars.html.twig):
+    // its viewBox is the drawing's painted edge and apex-svg-toggle.css sets
+    // the size, so the geometry is the effect. It replaced the 60x40 drawing
+    // the older verticals shipped.
+    'viewBox="8 5 44 30"' => 'the animated menu toggle; geometry is the effect',
   ];
 
   /**
@@ -95,23 +98,21 @@ final class InlineSvgIconClassTest extends TestCase {
       . 'not a fleet that shed its themes.',
     );
 
-    // Control two: it found real content. The floor sits below the 26 icons
-    // present, so ordinary authoring does not trip it.
+    // Control two: it found real content. The thin verticals ship few inline
+    // icons, so the floor only proves the scan saw at least one.
     $this->assertGreaterThanOrEqual(
-      20,
+      1,
       $icons,
-      'Expected at least 20 inline icons across the thirteen themes. A '
-      . 'smaller number means this scan stopped seeing them, not that the '
-      . 'themes shed their icons.',
+      'No inline icon was found in any theme. That means this scan stopped '
+      . 'seeing them, not that the themes shed their icons.',
     );
 
-    // Control three: the exclusions are still doing work (the hamburger
-    // needle matches one tag).
+    // Control three: the exclusion is still doing work.
     $this->assertGreaterThanOrEqual(
       1,
       $excluded,
-      'The exclusion list matched almost nothing, which means the tags it '
-      . 'names have been edited and it is now guarding the wrong things.',
+      'The exclusion list matched nothing, which means the tag it names has '
+      . 'been edited and it is now guarding the wrong thing.',
     );
 
     $this->assertSame([], $unclassed, sprintf(
@@ -152,10 +153,10 @@ final class InlineSvgIconClassTest extends TestCase {
       $this->assertArrayHasKey(
         $reason,
         $seen,
-        "Nothing in the thirteen themes matches the exclusion for "
-        . "\"{$reason}\" any more. Either the tag it named was changed — in "
-        . 'which case decide again whether it is an icon — or the needle has '
-        . 'drifted and this list is now guarding nothing.',
+        "Nothing in the themes matches the exclusion for \"{$reason}\" any "
+        . 'more. Either the tag it named was changed, in which case decide '
+        . 'again whether it is an icon, or the needle has drifted and this '
+        . 'list is now guarding nothing.',
       );
     }
   }
@@ -224,19 +225,9 @@ final class InlineSvgIconClassTest extends TestCase {
    *   Absolute directory paths.
    */
   private function themeRoots(): array {
-    $found = [];
-    foreach ((array) glob($this->themesRoot() . '/*/*.info.yml') as $info) {
-      if (!is_string($info)) {
-        continue;
-      }
-      $dir = dirname($info);
-      if (!in_array($dir, $found, TRUE)) {
-        $found[] = $dir;
-      }
-    }
-
-    sort($found);
-    return $found;
+    // Only the APEX themes: a flat checkout beside this theme also holds
+    // modules and unrelated themes, which this scan must not grade.
+    return ApexThemePaths::apexThemeDirsIn($this->themesRoot());
   }
 
   /**
@@ -281,7 +272,7 @@ final class InlineSvgIconClassTest extends TestCase {
    *   The absolute path.
    */
   private function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
   /**

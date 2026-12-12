@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -32,7 +33,7 @@ final class OverlayRegionsHaveContentDriftTest extends TestCase {
    * The themes directory.
    */
   private static function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
   /**
@@ -43,7 +44,7 @@ final class OverlayRegionsHaveContentDriftTest extends TestCase {
    */
   private static function themes(): array {
     $names = [];
-    foreach (glob(self::themesRoot() . '/apex_*', GLOB_ONLYDIR) ?: [] as $dir) {
+    foreach (ApexThemePaths::apexThemeDirsIn(self::themesRoot()) as $dir) {
       if (is_dir($dir . '/config/optional')) {
         $names[] = basename($dir);
       }

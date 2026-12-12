@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\apex_theme\Hook;
 
+use Drupal\block\BlockInterface;
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ThemeExtensionList;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Hook\Attribute\Hook;
@@ -48,12 +50,15 @@ final class ApexThemeHooks {
    *   Reads theme settings owned by `apex_theme_settings`.
    * @param \Drupal\Core\Extension\ThemeExtensionList $themeList
    *   Reads the `apex-page-libraries` map from each theme's info.yml.
+   * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
+   *   Loads the placed block to read its region.
    */
   public function __construct(
     private readonly PathMatcherInterface $pathMatcher,
     private readonly ThemeManagerInterface $themeManager,
     private readonly ThemeSettingsProvider $themeSettings,
     private readonly ThemeExtensionList $themeList,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
   ) {}
 
   /**
@@ -234,17 +239,28 @@ final class ApexThemeHooks {
   }
 
   /**
-   * Implements hook_preprocess_HOOK() for the system branding block.
+   * Implements hook_preprocess_HOOK() for every block.
    *
-   * Delegates to helper methods for modularity and testability.
+   * Runs the branding helpers for the system branding block only. The hook is
+   * `preprocess_block`, not `preprocess_block__system_branding_block`: a
+   * sub-theme template named after a block id (`block--<id>.html.twig`, hook
+   * `block__<id>`) does not inherit the plugin-id hook, because core walks
+   * only the `__` chain of the hook name
+   * (`Registry::completeSuggestion()`), so the inline logo, alt text and
+   * heading would be lost. `preprocess_block` runs for every block hook. The
+   * base plugin id is set by core's block preprocess, which runs before
+   * theme hooks.
    *
    * @param array<string, mixed> $variables
    *   The template variables array.
    *
    * @param-out array<mixed> $variables
    */
-  #[Hook('preprocess_block__system_branding_block')]
-  public function preprocessBlockSystemBrandingBlock(array &$variables): void {
+  #[Hook('preprocess_block')]
+  public function preprocessBlock(array &$variables): void {
+    if (($variables['base_plugin_id'] ?? NULL) !== 'system_branding_block') {
+      return;
+    }
     $this->brandingHeading($variables);
     $this->brandingLogoAlt($variables);
     $this->brandingLogoSvg($variables);
@@ -351,6 +367,14 @@ final class ApexThemeHooks {
    * means on, so the default output is unchanged. The
    * setting adds the same tag and context as the logo alt helper.
    *
+   * Only a block placed in the `header` region gets the h1: a footer branding
+   * block on the front page would otherwise print a second h1. The region is
+   * read from the placed block's config entity (the `#block` element, else
+   * loaded by `#id`), and the block's cache tags are added so moving it
+   * invalidates the render cache. A block with no id (rendered outside block
+   * placement, so there is no region to judge) keeps the previous behaviour:
+   * the flag follows the setting and the front page alone.
+   *
    * @param array<string, mixed> $variables
    *   The preprocess variables array.
    *
@@ -363,13 +387,43 @@ final class ApexThemeHooks {
       $themeName,
     );
 
+    $block = $this->placedBlock($variables);
+    $inHeader = $block === NULL || $block->getRegion() === 'header';
+
     $variables['site_name_is_page_heading'] = ($on === NULL || (bool) $on)
+      && $inHeader
       && $this->pathMatcher->isFrontPage();
 
     $metadata = CacheableMetadata::createFromRenderArray($variables);
+    if ($block !== NULL) {
+      $metadata->addCacheTags($block->getCacheTags());
+    }
     $metadata->addCacheTags(['config:' . $themeName . '.settings']);
     $metadata->addCacheContexts(['url.path.is_front', 'theme']);
     self::applyCacheability($variables, $metadata);
+  }
+
+  /**
+   * Returns the block config entity behind the rendered block, if any.
+   *
+   * @param array<string, mixed> $variables
+   *   The preprocess variables array.
+   *
+   * @return \Drupal\block\BlockInterface|null
+   *   The placed block, or NULL when the block has no id or no entity.
+   */
+  private function placedBlock(array $variables): ?BlockInterface {
+    $block = $variables['elements']['#block'] ?? NULL;
+    if ($block instanceof BlockInterface) {
+      return $block;
+    }
+    $id = $variables['elements']['#id'] ?? NULL;
+    if (!is_string($id) || $id === '') {
+      return NULL;
+    }
+    $loaded = $this->entityTypeManager->getStorage('block')->load($id);
+
+    return $loaded instanceof BlockInterface ? $loaded : NULL;
   }
 
   /**

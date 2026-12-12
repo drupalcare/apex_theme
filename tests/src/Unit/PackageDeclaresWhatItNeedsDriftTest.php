@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -29,7 +30,7 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    * The repository root.
    */
   private static function root(): string {
-    return dirname(__DIR__, 5);
+    return ApexThemePaths::requireMonorepo();
   }
 
   /**
@@ -39,6 +40,11 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    *   Test cases keyed by theme name.
    */
   public static function themeProvider(): array {
+    // A provider cannot skip: without the monorepo, return one marker row and
+    // let the test body skip.
+    if (ApexThemePaths::monorepoRoot() === NULL) {
+      return ['(monorepo absent)' => ['']];
+    }
     $cases = [];
     $dir = self::root() . '/themes';
     foreach ((array) scandir($dir) as $name) {
@@ -92,6 +98,7 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    * wrong (0), so use a YAML parser.
    */
   public function testTheScanFindsThemesAndTheirDependencies(): void {
+    self::root();
     $themes = self::themeProvider();
     self::assertNotEmpty($themes, 'No themes found; the scan is aimed wrong.');
     self::assertArrayHasKey('apex_theme', $themes);
@@ -113,6 +120,7 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    */
   #[DataProvider('themeProvider')]
   public function testNoHardDependencyIsOnlySuggested(string $theme): void {
+    self::root();
     $package = self::package($theme);
     $suggest = array_keys((array) ($package['suggest'] ?? []));
     $require = (array) ($package['require'] ?? []);
@@ -145,6 +153,7 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    */
   #[DataProvider('themeProvider')]
   public function testApexModuleDependenciesAreRequired(string $theme): void {
+    self::root();
     $deps = (array) (self::info($theme)['dependencies'] ?? []);
     $apex = array_filter(
       $deps,
@@ -179,6 +188,7 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    */
   #[DataProvider('themeProvider')]
   public function testBaseThemePackageIsRequired(string $theme): void {
+    self::root();
     $base = self::info($theme)['base theme'] ?? FALSE;
     if (!is_string($base) || $base === '') {
       $this->expectNotToPerformAssertions();
@@ -202,6 +212,7 @@ final class PackageDeclaresWhatItNeedsDriftTest extends UnitTestCase {
    */
   #[DataProvider('themeProvider')]
   public function testCoreIsRequiredAtTheAdvertisedRange(string $theme): void {
+    self::root();
     $declared = (string) (self::info($theme)['core_version_requirement'] ?? '');
     $require = (array) (self::package($theme)['require'] ?? []);
 

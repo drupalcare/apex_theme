@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -31,11 +32,6 @@ use PHPUnit\Framework\TestCase;
  */
 #[Group('apex_theme')]
 final class FrontEndScopeDriftTest extends TestCase {
-
-  /**
-   * The directory holding all thirteen themes.
-   */
-  private const THEMES_DIR = __DIR__ . '/../../../..';
 
   /**
    * Templates whose theme hook only ever renders on an administrative route.
@@ -79,7 +75,7 @@ final class FrontEndScopeDriftTest extends TestCase {
   private function themes(): array {
     $found = [];
 
-    foreach ((array) glob(self::THEMES_DIR . '/apex_*', GLOB_ONLYDIR) as $dir) {
+    foreach (ApexThemePaths::apexThemeDirsIn(ApexThemePaths::requireSubThemes()) as $dir) {
       if (!is_string($dir)) {
         continue;
       }
@@ -104,7 +100,7 @@ final class FrontEndScopeDriftTest extends TestCase {
       'Only %d theme(s) found under %s. The glob is wrong, so every other '
       . 'assertion in this class is passing on an empty list.',
       count($themes),
-      realpath(self::THEMES_DIR) ?: self::THEMES_DIR,
+      ApexThemePaths::requireSubThemes(),
     ));
   }
 

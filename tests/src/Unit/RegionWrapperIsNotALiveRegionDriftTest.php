@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
 
@@ -37,7 +38,7 @@ final class RegionWrapperIsNotALiveRegionDriftTest extends UnitTestCase {
    * The theme root, derived rather than hardcoded.
    */
   private static function themeRoot(): string {
-    return dirname(__DIR__, 3);
+    return ApexThemePaths::theme();
   }
 
   /**
@@ -60,7 +61,7 @@ final class RegionWrapperIsNotALiveRegionDriftTest extends UnitTestCase {
   /**
    * No region partial declares a live region in its markup.
    */
-  public function testNoRegionPartialIsALiveRegion(): void {
+  public function testNoRegionPartialIsLiveRegion(): void {
     $partials = glob(self::themeRoot() . '/partials/*.html.twig') ?: [];
     self::assertNotEmpty(
       $partials,

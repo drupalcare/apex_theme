@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -38,7 +39,7 @@ final class UiDialogCssDriftTest extends TestCase {
    * Fact (a).
    */
   public function testInfoFileExtendsTheCoreDialogLibrary(): void {
-    $info = Yaml::decode((string) file_get_contents(dirname(__DIR__, 3) . '/apex_theme.info.yml'));
+    $info = Yaml::decode((string) file_get_contents(ApexThemePaths::theme() . '/apex_theme.info.yml'));
     $this->assertIsArray($info['libraries-extend']['core/drupal.dialog'] ?? NULL, 'libraries-extend for core/drupal.dialog is gone.');
     $this->assertContains('apex_theme/core-dialog', $info['libraries-extend']['core/drupal.dialog']);
   }
@@ -47,16 +48,16 @@ final class UiDialogCssDriftTest extends TestCase {
    * Fact (b).
    */
   public function testLibraryPointsAtAnExistingStylesheet(): void {
-    $libraries = Yaml::decode((string) file_get_contents(dirname(__DIR__, 3) . '/apex_theme.libraries.yml'));
+    $libraries = Yaml::decode((string) file_get_contents(ApexThemePaths::theme() . '/apex_theme.libraries.yml'));
     $this->assertArrayHasKey(self::CSS, $libraries['core-dialog']['css']['component'] ?? [], 'The core-dialog library no longer declares its stylesheet.');
-    $this->assertFileExists(dirname(__DIR__, 3) . '/' . self::CSS);
+    $this->assertFileExists(ApexThemePaths::theme() . '/' . self::CSS);
   }
 
   /**
    * Fact (c), with a control that the scan sees selectors at all.
    */
   public function testEverySelectorStartsWithTheDialogRoot(): void {
-    $css = (string) file_get_contents(dirname(__DIR__, 3) . '/' . self::CSS);
+    $css = (string) file_get_contents(ApexThemePaths::theme() . '/' . self::CSS);
     $this->assertNotSame('', $css);
     $css = (string) preg_replace('~/\*.*?\*/~s', '', $css);
     $selectors = [];
@@ -77,7 +78,7 @@ final class UiDialogCssDriftTest extends TestCase {
    * Fact (d): an @layer wrap would let core's unlayered theme.css win.
    */
   public function testStylesheetStaysUnlayered(): void {
-    $css = (string) preg_replace('~/\*.*?\*/~s', '', (string) file_get_contents(dirname(__DIR__, 3) . '/' . self::CSS));
+    $css = (string) preg_replace('~/\*.*?\*/~s', '', (string) file_get_contents(ApexThemePaths::theme() . '/' . self::CSS));
     $this->assertNotSame('', $css);
     $this->assertStringNotContainsString('@layer', $css, 'core-dialog.css must stay unlayered.');
   }
@@ -86,7 +87,7 @@ final class UiDialogCssDriftTest extends TestCase {
    * Fact (e), with a control that the scan sees the allowed uses.
    */
   public function testImportantOnlyInsidePhoneAndReducedMotionBlocks(): void {
-    $css = (string) preg_replace('~/\*.*?\*/~s', '', (string) file_get_contents(dirname(__DIR__, 3) . '/' . self::CSS));
+    $css = (string) preg_replace('~/\*.*?\*/~s', '', (string) file_get_contents(ApexThemePaths::theme() . '/' . self::CSS));
     $allowed = 0;
     $outside = $css;
     foreach (['max-width: 40rem', 'prefers-reduced-motion: reduce'] as $query) {

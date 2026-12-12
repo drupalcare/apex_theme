@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Unit;
 
 use Drupal\Core\Hook\Attribute\Hook;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -12,8 +13,8 @@ use PHPUnit\Framework\TestCase;
  * A theme's OOP hook class is discoverable, and never runs a hook twice.
  *
  * Drupal 11.3 lets a theme implement hooks as a class in
- * `Drupal\<theme>\Hook` with `#[Hook()]` attributes (step 3 of
- * `docs/planning/EMPTY-APEX-THEME-DOT-THEME.md`). It brings two silent failure
+ * `Drupal\<theme>\Hook` with `#[Hook()]` attributes (the
+ * theme's move off the procedural `.theme` file). It brings two silent failure
  * modes the procedural form lacked.
  *
  * Failure 1: the class is never found.
@@ -34,20 +35,14 @@ use PHPUnit\Framework\TestCase;
  *
  * Every assertion is over a filesystem scan, so the scan is proved against
  * known positives first: `apex_theme` ships a hook class registering at least
- * three hooks, and the procedural scan still finds functions in the verticals'
- * `.theme` files (eleven are unconverted).
+ * three hooks, the procedural pattern is proved on a planted source, and the
+ * scan is shown to reach the starter kit's `.theme` file, which ships one
+ * procedural hook.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
  */
 #[Group('apex_theme')]
 final class ThemeOopHookRegistrationDriftTest extends TestCase {
-
-  /**
-   * The themes directory.
-   */
-  private static function themesDir(): string {
-    return dirname(__DIR__, 4);
-  }
 
   /**
    * Every theme hook class in the tree, as [theme, path, class].
@@ -57,15 +52,17 @@ final class ThemeOopHookRegistrationDriftTest extends TestCase {
    */
   private static function hookClasses(): array {
     $found = [];
-    foreach ((array) glob(self::themesDir() . '/*/src/Hook/*.php') as $path) {
-      $path = (string) $path;
-      $theme = basename(dirname($path, 3));
-      $found[] = [
-        'theme' => $theme,
-        'path' => $path,
-        // The name core derives from the path, not the one the file declares.
-        'class' => 'Drupal\\' . $theme . '\\Hook\\' . basename($path, '.php'),
-      ];
+    foreach (ApexThemePaths::themeDirs() as $dir) {
+      foreach ((array) glob($dir . '/src/Hook/*.php') as $path) {
+        $path = (string) $path;
+        $theme = basename(dirname($path, 3));
+        $found[] = [
+          'theme' => $theme,
+          'path' => $path,
+          // The name core derives from the path, not the one the file declares.
+          'class' => 'Drupal\\' . $theme . '\\Hook\\' . basename($path, '.php'),
+        ];
+      }
     }
     return $found;
   }
@@ -117,7 +114,7 @@ final class ThemeOopHookRegistrationDriftTest extends TestCase {
 
     foreach ([
       'theme_suggestions_user_alter',
-      'preprocess_block__system_branding_block',
+      'preprocess_block',
       'preprocess_node',
       'preprocess_html',
     ] as $expected) {
@@ -158,7 +155,7 @@ final class ThemeOopHookRegistrationDriftTest extends TestCase {
    * `module` or `order`, and the collector throws on `#[RemoveHook]` and
    * `#[ReorderHook]`: a container-build failure that white-screens the site.
    */
-  public function testNoHookClassUsesAParameterThemesMayNotUse(): void {
+  public function testNoHookClassUsesParameterThemesMayNotUse(): void {
     foreach (self::hookClasses() as $entry) {
       foreach (
         (new \ReflectionClass($entry['class']))->getMethods() as $method
@@ -186,21 +183,40 @@ final class ThemeOopHookRegistrationDriftTest extends TestCase {
   }
 
   /**
-   * The control: the procedural scan still finds functions to check.
+   * The control: the procedural scan can find a function, and can find none.
    *
-   * Eleven verticals are unconverted, so finding no procedural functions
-   * means the regex is broken and the duplication assertion below is vacuous.
+   * An empty result is also what a broken pattern returns, and the shipped
+   * base theme has no `.theme` file at all, so the duplication assertion below
+   * would pass on a pattern that matches nothing. This plants a source with
+   * known functions and checks the pattern separately.
    */
-  public function testTheProceduralScanFindsFunctions(): void {
-    $total = 0;
-    foreach (self::proceduralHooksByTheme() as $hooks) {
-      $total += count($hooks);
-    }
+  public function testTheProceduralScanFindsPlantedFunctions(): void {
+    $planted = "<?php\n"
+      . "function mytheme_preprocess_node(array &\$v): void {}\n"
+      . "function mytheme_theme_suggestions_block_alter(array &\$s, array \$v): void {}\n"
+      . "function mytheme_update_10001(): void {}\n"
+      . "function _mytheme_helper_thing(): void {}\n"
+      . "function other_preprocess_node(): void {}\n";
 
-    self::assertGreaterThan(10, $total, 'The procedural hook scan found '
-      . 'almost nothing. Eleven verticals still implement hooks in their '
-      . '.theme files, so the pattern is wrong and the duplication '
-      . 'assertion below is passing on an empty set.');
+    self::assertSame(
+      ['preprocess_node', 'theme_suggestions_block_alter'],
+      self::proceduralHooksIn($planted, 'mytheme'),
+      'The procedural pattern must find a hook function and skip update hooks, underscore helpers and other themes.',
+    );
+    self::assertSame([], self::proceduralHooksIn("<?php\n// nothing here\n", 'mytheme'));
+  }
+
+  /**
+   * The scan reads the starter kit's `.theme` file, which ships a hook.
+   *
+   * The glob once reached the themes directory's `*.theme` only, one level above the
+   * starter kit, so the one procedural hook the project ships was never read.
+   */
+  public function testTheScanReadsTheStarterKit(): void {
+    $byTheme = self::proceduralHooksByTheme();
+
+    self::assertArrayHasKey('apex_theme_subtheme', $byTheme, 'The starter kit .theme file is not in the scan.');
+    self::assertContains('theme_suggestions_block_alter', $byTheme['apex_theme_subtheme'], 'The starter kit ships a procedural block-suggestion hook; the scan did not find it.');
   }
 
   /**
@@ -243,20 +259,35 @@ final class ThemeOopHookRegistrationDriftTest extends TestCase {
    */
   private static function proceduralHooksByTheme(): array {
     $byTheme = [];
-    foreach ((array) glob(self::themesDir() . '/*/*.theme') as $path) {
-      $path = (string) $path;
-      $theme = basename($path, '.theme');
-      $source = (string) file_get_contents($path);
-
-      preg_match_all(
-        '/^function\s+' . preg_quote($theme, '/')
-        . '_(?!update_\d)([a-zA-Z0-9_\x80-\xff]+)\s*\(/m',
-        $source,
-        $matches,
-      );
-      $byTheme[$theme] = $matches[1];
+    foreach (ApexThemePaths::themeDirs() as $dir) {
+      foreach ((array) glob($dir . '/*.theme') as $path) {
+        $path = (string) $path;
+        $theme = basename($path, '.theme');
+        $byTheme[$theme] = self::proceduralHooksIn((string) file_get_contents($path), $theme);
+      }
     }
     return $byTheme;
+  }
+
+  /**
+   * Procedural hook names declared in one `.theme` source.
+   *
+   * @param string $source
+   *   The file's contents.
+   * @param string $theme
+   *   The theme's machine name.
+   *
+   * @return list<string>
+   *   Hook names without the theme prefix.
+   */
+  private static function proceduralHooksIn(string $source, string $theme): array {
+    preg_match_all(
+      '/^function\s+' . preg_quote($theme, '/')
+      . '_(?!update_\d)([a-zA-Z0-9_\x80-\xff]+)\s*\(/m',
+      $source,
+      $matches,
+    );
+    return $matches[1];
   }
 
 }

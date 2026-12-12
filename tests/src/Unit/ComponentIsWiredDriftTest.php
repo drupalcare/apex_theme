@@ -4,26 +4,23 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Every SDC a vertical ships is rendered, or is recorded as not being.
+ * Every SDC a vertical ships is rendered; none ships unwired.
  *
- * A component that ships is rendered, or it is a deliberate decision
- * (`apex_studio/templates/layout/page.html.twig` records the reasoning for its
- * unwired header). Unwired components are how duplicates of
- * `paragraphs_bundles`, the VVJ formats and core accumulate: nothing renders
- * them, so nothing contradicts them.
- *
- * A ratchet, not an exemption: the twelve below are today's measured state. A
- * new unwired component fails immediately; wiring or deleting one of the
- * twelve also fails until its line is deleted here, so the roster only shrinks
- * by a deliberate edit.
+ * The verticals are thin sub-themes and ship no components today (the twelve
+ * components once recorded here as unwired were removed with the templates
+ * they were meant for). The guard stays so that a component added later fails
+ * immediately unless something renders it: unwired components are how
+ * duplicates of `paragraphs_bundles`, the VVJ formats and core accumulate,
+ * because nothing renders them, so nothing contradicts them.
  *
  * Wired means rendered, and a comment is not wiring: Twig comments are
  * stripped and a real `include()` / `embed()` / `theme:component` reference is
- * required.
+ * required. There is no exemption roster: wire it or delete it.
  *
  * @see \Drupal\Tests\apex_theme\Unit\SuiteCapabilityDriftTest
  */
@@ -31,33 +28,10 @@ use PHPUnit\Framework\TestCase;
 final class ComponentIsWiredDriftTest extends TestCase {
 
   /**
-   * Components that ship without the theme rendering them.
-   *
-   * Each is a pending decision (wire it, remove it, or declare it
-   * builder-placeable), not a permission to add another.
-   *
-   * @var array<string, string>
-   */
-  private const UNWIRED = [
-    'apex_associations/apex-associations-credential-badge' => 'pending decision',
-    'apex_creative/apex-creative-credits-block' => 'pending decision',
-    'apex_events/apex-events-agenda-day' => 'pending decision',
-    'apex_events/apex-events-countdown' => 'pending decision',
-    'apex_healthcare/apex-healthcare-appointment-widget' => 'pending decision',
-    'apex_nonprofit/apex-nonprofit-impact-meter' => 'pending decision',
-    'apex_nonprofit/apex-nonprofit-recurring-giving' => 'pending decision',
-    'apex_publication/apex-publication-byline' => 'pending decision',
-    'apex_saas/apex-saas-code-block' => 'pending decision',
-    'apex_saas/apex-saas-pricing-table' => 'pending decision',
-    'apex_studio/apex-studio-site-header' => 'duplicates parent chrome; page.html.twig explains',
-    'apex_university/apex-university-credit-badge' => 'pending decision',
-  ];
-
-  /**
    * The themes directory.
    */
   private static function themesRoot(): string {
-    return dirname(__DIR__, 4);
+    return ApexThemePaths::requireSubThemes();
   }
 
   /**
@@ -69,19 +43,22 @@ final class ComponentIsWiredDriftTest extends TestCase {
   private static function components(): array {
     $found = [];
     $root = self::themesRoot();
-    $files = new \RecursiveIteratorIterator(
-      new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS)
-    );
+    // Only the APEX themes: a flat checkout beside this theme also holds
+    // modules (apex) that ship components of their own.
+    foreach (ApexThemePaths::apexThemeDirsIn($root) as $dir) {
+      $files = new \RecursiveIteratorIterator(
+        new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
+      );
 
-    foreach ($files as $file) {
-      if (!$file instanceof \SplFileInfo
-        || !str_ends_with($file->getFilename(), '.component.yml')) {
-        continue;
+      foreach ($files as $file) {
+        if (!$file instanceof \SplFileInfo
+          || !str_ends_with($file->getFilename(), '.component.yml')) {
+          continue;
+        }
+        $theme = basename($dir);
+        $name = substr($file->getFilename(), 0, -strlen('.component.yml'));
+        $found[] = $theme . '/' . $name;
       }
-      $rel = substr($file->getPathname(), strlen($root) + 1);
-      $theme = explode('/', $rel)[0];
-      $name = substr($file->getFilename(), 0, -strlen('.component.yml'));
-      $found[] = $theme . '/' . $name;
     }
 
     sort($found);
@@ -137,28 +114,13 @@ final class ComponentIsWiredDriftTest extends TestCase {
   }
 
   /**
-   * The scan finds components at all, and finds a known-wired one.
+   * The wiring check can answer "not wired".
    *
-   * An empty scan also reports "no new unwired component".
+   * The thin verticals ship no component, so there is no known-wired case to
+   * pin; the negative control still proves the check does not say yes to
+   * everything.
    */
-  public function testTheScannerWorksInBothDirections(): void {
-    $components = self::components();
-
-    $this->assertGreaterThanOrEqual(12, count($components), sprintf(
-      'Only %d SDC component(s) were found across the themes and there are '
-      . 'fifteen. The scan is aimed wrong, so a clean result describes this '
-      . 'test rather than the tree.',
-      count($components),
-    ));
-
-    // A known positive: this one is rendered from `_masthead.html.twig`.
-    $this->assertTrue(
-      self::isWired('apex_publication', 'apex-publication-masthead'),
-      'apex-publication-masthead is rendered by _masthead.html.twig, so a '
-      . 'wiring check that cannot see it cannot see any wiring.',
-    );
-
-    // A known negative: nothing renders a component that does not exist.
+  public function testWiringCheckRejectsMissingComponent(): void {
     $this->assertFalse(self::isWired('apex_publication', 'apex-not-a-component'));
   }
 
@@ -170,7 +132,7 @@ final class ComponentIsWiredDriftTest extends TestCase {
 
     foreach (self::components() as $id) {
       [$theme, $name] = explode('/', $id, 2);
-      if (!self::isWired($theme, $name) && !isset(self::UNWIRED[$id])) {
+      if (!self::isWired($theme, $name)) {
         $unexpected[] = $id;
       }
     }
@@ -180,38 +142,9 @@ final class ComponentIsWiredDriftTest extends TestCase {
       . 'A sub-theme provides styling, not UI patterns (rule 30). Twelve '
       . 'verticals once shipped 60 components of which 45 duplicated the '
       . 'suite, and unwired components are how that accumulated: nothing '
-      . 'renders them, so nothing contradicts them. Wire it, delete it, or '
-      . 'add it to self::UNWIRED with the reason it is a deliberate decision.',
+      . 'renders them, so nothing contradicts them. Wire it or delete it.',
       count($unexpected),
       implode("\n  ", $unexpected),
-    ));
-  }
-
-  /**
-   * The roster does not outlive what it describes.
-   *
-   * A component since wired or deleted must leave the list.
-   */
-  public function testTheRosterHasNoStaleEntries(): void {
-    $shipped = self::components();
-    $stale = [];
-
-    foreach (array_keys(self::UNWIRED) as $id) {
-      [$theme, $name] = explode('/', $id, 2);
-      if (!in_array($id, $shipped, TRUE)) {
-        $stale[] = $id . ' (no longer ships)';
-      }
-      elseif (self::isWired($theme, $name)) {
-        $stale[] = $id . ' (now wired)';
-      }
-    }
-
-    $this->assertSame([], $stale, sprintf(
-      "%d roster entr(y/ies) no longer describe the tree:\n  %s\n\n"
-      . 'Remove them. A roster that is not maintained stops being a ratchet '
-      . 'and becomes a list nobody reads.',
-      count($stale),
-      implode("\n  ", $stale),
     ));
   }
 

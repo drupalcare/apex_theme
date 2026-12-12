@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
@@ -132,7 +133,7 @@ final class PartialWidthVariableDocDriftTest extends TestCase {
    */
   private function partialsRoot(): string {
     // tests/src/Unit -> tests/src -> tests -> apex_theme.
-    return dirname(__DIR__, 3) . '/partials';
+    return ApexThemePaths::theme() . '/partials';
   }
 
 }

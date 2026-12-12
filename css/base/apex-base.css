@@ -66,14 +66,14 @@
    `css/typography/apex-typography-base.css` for the heading half.
    ========================================================================== */
 @layer apex.tokens {
-:where(body) {
-font-family: var(--apex-font-global, var(--apex-font-system));
-font-weight: var(--apex-font-normal);
-font-size: var(--apex-text-base);
-line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
-}
+  :where(body) {
+    font-family: var(--apex-font-global, var(--apex-font-system));
+    font-size: var(--apex-text-base);
+    font-weight: var(--apex-font-normal);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    TABLE COLORS - the theme owns these defaults.
 
    `--apex-table-header-bg`, `--apex-table-bg-odd`, `--apex-table-bg-even` and
@@ -99,25 +99,24 @@ line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
    `.apex-table-content`); a declaration on a descendant of those would beat
    them by proximity. Every consumer is inside it.
 
-   The module's six remaining fallbacks in `apex-table-global.css` are tracked
-   in `docs/planning/APEX-MODULE-BUG-PROMPTS.md`.
+   The module's six remaining fallbacks in `apex-table-global.css` are a known
+   gap in the module.
    -------------------------------------------------------------------------- */
-:where(.apex-page) {
---apex-table-header-bg: color-mix(in srgb, var(--r-background, Canvas), var(--r-border, CanvasText) 12%);
---apex-table-bg-odd: var(--r-background, Canvas);
---apex-table-bg-even: color-mix(in srgb, var(--r-background, Canvas) 95%, var(--r-text, CanvasText) 5%);
---apex-table-bg-hover: color-mix(in srgb, var(--r-background, Canvas), var(--r-link, Highlight) 8%);
-}
+  :where(.apex-page) {
+    --apex-table-header-bg: color-mix(in sRGB, var(--r-background, Canvas), var(--r-border, CanvasText) 12%);
+    --apex-table-bg-odd: var(--r-background, Canvas);
+    --apex-table-bg-even: color-mix(in sRGB, var(--r-background, Canvas) 95%, var(--r-text, CanvasText) 5%);
+    --apex-table-bg-hover: color-mix(in sRGB, var(--r-background, Canvas), var(--r-link, Highlight) 8%);
+  }
 }
 
 @layer apex.base {
-
-/* ==========================================================================
+  /* ==========================================================================
    THEME-SCOPED BASE STYLES
    Only apply inside .apex-page to prevent affecting admin UI.
    ========================================================================== */
 
-/* ==========================================================================
+  /* ==========================================================================
    SCROLL TARGETS
    Keeps an element that was jumped to clear of anything pinned to the top
    of the viewport. Inert by default: --apex-scroll-offset is 0px in
@@ -135,159 +134,159 @@ line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
    scrolled to, and there is no scroll-snap in themes/ or modules/apex.
    ========================================================================== */
 
-.apex-page :where([id]) {
-scroll-margin-block-start: var(--apex-scroll-offset);
-}
+  .apex-page :where([id]) {
+    scroll-margin-block-start: var(--apex-scroll-offset);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    HEADINGS
    Structural rules, sizing, and line-height are in the typography
    library (css/typography/apex-typography-base.css). PHP sets the
    heading variable values depending on auto/manual mode.
    ========================================================================== */
 
-/* ==========================================================================
+  /* ==========================================================================
    BODY TEXT
    ========================================================================== */
 
-.apex-page:where(p) {
-margin-block-start: 0;
-margin-block-end: var(--apex-space-s);
-line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
-}
+  .apex-page:where(p) {
+    margin-block-start: 0;
+    margin-block-end: var(--apex-space-s);
+    line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
+  }
 
-.apex-page .apex-text-lead {
-font-size: var(--apex-text-lg);
-line-height: var(--apex-leading-relaxed);
-}
+  .apex-page .apex-text-lead {
+    font-size: var(--apex-text-lg);
+    line-height: var(--apex-leading-relaxed);
+  }
 
-.apex-page small,
-.apex-page .apex-text-small {
-font-size: var(--apex-text-xs);
-line-height: var(--apex-leading-relaxed);
-}
+  .apex-page small,
+  .apex-page .apex-text-small {
+    font-size: var(--apex-text-xs);
+    line-height: var(--apex-leading-relaxed);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    LINKS
    ========================================================================== */
-.apex-page:where(a) {
-text-decoration: underline;
-text-underline-offset: 0.15em;
-transition: color var(--apex-transition);
-}
+  .apex-page:where(a) {
+    transition: color var(--apex-transition);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
 
-.apex-page a:hover {
-text-decoration-thickness: var(--apex-border-medium);
-}
+  .apex-page a:hover {
+    text-decoration-thickness: var(--apex-border-medium);
+  }
 
-.apex-page a.apex-link--no-underline,
-.apex-page nav a {
-text-decoration: none;
-}
+  .apex-page a.apex-link--no-underline,
+  .apex-page nav a {
+    text-decoration: none;
+  }
 
-.apex-page a+svg {
-   display: inline-flex;
-}
+  .apex-page a + svg {
+    display: inline-flex;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    LISTS
    ========================================================================== */
-.apex-page :where(ul, ol):not(nav ul, nav ol) {
-margin-block-start: 0;
-margin-block-end: var(--apex-space-s);
-padding-inline-start: var(--apex-space-m);
-}
+  .apex-page :where(ul, ol):not(nav ul, nav ol) {
+    margin-block-start: 0;
+    margin-block-end: var(--apex-space-s);
+    padding-inline-start: var(--apex-space-m);
+  }
 
-.apex-page li:not(nav li) {
-margin-block-end: var(--apex-space-3xs);
-}
+  .apex-page li:not(nav li) {
+    margin-block-end: var(--apex-space-3xs);
+  }
 
-.apex-page ul ul:not(nav ul, nav ol),
-.apex-page ul ol:not(nav ul, nav ol),
-.apex-page ol ul:not(nav ul, nav ol),
-.apex-page ol ol:not(nav ul, nav ol) {
-margin-block-start: var(--apex-space-2xs);
-margin-block-end: var(--apex-space-2xs);
-}
+  .apex-page ul ul:not(nav ul, nav ol),
+  .apex-page ul ol:not(nav ul, nav ol),
+  .apex-page ol ul:not(nav ul, nav ol),
+  .apex-page ol ol:not(nav ul, nav ol) {
+    margin-block-start: var(--apex-space-2xs);
+    margin-block-end: var(--apex-space-2xs);
+  }
 
-/* Definition lists */
-.apex-page dl {
-margin-block-start: 0;
-margin-block-end: var(--apex-space-s);
-}
+  /* Definition lists */
+  .apex-page dl {
+    margin-block-start: 0;
+    margin-block-end: var(--apex-space-s);
+  }
 
-.apex-page dt {
-font-weight: var(--apex-font-semibold);
-margin-block-end: var(--apex-space-3xs);
-}
+  .apex-page dt {
+    margin-block-end: var(--apex-space-3xs);
+    font-weight: var(--apex-font-semibold);
+  }
 
-.apex-page dd {
-margin-inline-start: var(--apex-space-m);
-margin-block-end: var(--apex-space-xs);
-}
+  .apex-page dd {
+    margin-block-end: var(--apex-space-xs);
+    margin-inline-start: var(--apex-space-m);
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    TEXT SEMANTICS (WYSIWYG + Markdown)
    -------------------------------------------------------------------------- */
-.apex-page strong {
-font-weight: var(--apex-font-bold);
-}
+  .apex-page strong {
+    font-weight: var(--apex-font-bold);
+  }
 
-.apex-page em {
-font-style: italic;
-}
+  .apex-page em {
+    font-style: italic;
+  }
 
-.apex-page mark {
-background-color: var(--r-form-background);
-color: var(--r-text);
-padding-inline: 0.2em;
-border-radius: var(--apex-radius-sm);
-}
+  .apex-page mark {
+    color: var(--r-text);
+    border-radius: var(--apex-radius-sm);
+    background-color: var(--r-form-background);
+    padding-inline: 0.2em;
+  }
 
-.apex-page abbr[title] {
-text-decoration: underline dotted;
-text-underline-offset: 0.15em;
-cursor: help;
-}
+  .apex-page abbr[title] {
+    cursor: help;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.15em;
+  }
 
-.apex-page sub,
-.apex-page sup {
-font-size: 0.75em;
-line-height: 0;
-position: relative;
-vertical-align: baseline;
-}
+  .apex-page sub,
+  .apex-page sup {
+    position: relative;
+    vertical-align: baseline;
+    font-size: 0.75em;
+    line-height: 0;
+  }
 
-.apex-page sup {
-inset-block-start: -0.5em;
-}
+  .apex-page sup {
+    inset-block-start: -0.5em;
+  }
 
-.apex-page sub {
-inset-block-start: 0.25em;
-}
+  .apex-page sub {
+    inset-block-start: 0.25em;
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    MEDIA SAFETY (EDITOR EMBEDS)
    -------------------------------------------------------------------------- */
-.apex-page:where(video, iframe, svg) {
-max-inline-size: 100%;
-block-size: auto;
-}
+  .apex-page:where(video, iframe, svg) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
 
-/* Prevent overflowing embeds */
-.apex-page iframe {
-aspect-ratio: 16 / 9;
-}
+  /* Prevent overflowing embeds */
+  .apex-page iframe {
+    aspect-ratio: 16 / 9;
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    FORM STATES (ACCESSIBILITY + UX)
    -------------------------------------------------------------------------- */
-.apex-page:where(input, textarea, select):disabled {
-opacity: var(--apex-opacity-disabled);
-cursor: not-allowed;
-}
+  .apex-page:where(input, textarea, select):disabled {
+    cursor: not-allowed;
+    opacity: var(--apex-opacity-disabled);
+  }
 
-/* Placeholder styling.
+  /* Placeholder styling.
 
    The descendant space is load-bearing: `.apex-page::placeholder` targets the
    page element itself and matches nothing, like the file's other descendant
@@ -300,37 +299,37 @@ cursor: not-allowed;
    only `::placeholder` rule. The dimming token belongs to apex_form:
    `--apex-opacity-secondary` (0.7) would be the semantically correct one, as
    0.5 composites to 3.88:1 on `.apex-input`, under WCAG AA's 4.5:1. */
-.apex-page ::placeholder {
-color: color-mix(in srgb, var(--r-text) 55%, transparent);
-opacity: 1;
-}
+  .apex-page ::placeholder {
+    opacity: 1;
+    color: color-mix(in sRGB, var(--r-text) 55%, transparent);
+  }
 
-/* Search inputs normalize */
-.apex-page input[type="search"] {
-appearance: none;
-}
+  /* Search inputs normalize */
+  .apex-page input[type="search"] {
+    appearance: none;
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    TABLE SAFETY
    -------------------------------------------------------------------------- */
-.apex-page th {
-border-block-end-width: var(--apex-border-medium);
-}
+  .apex-page th {
+    border-block-end-width: var(--apex-border-medium);
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    DRUPAL MESSAGE SAFETY
    (does not override colors, only spacing + structure)
    -------------------------------------------------------------------------- */
-.apex-page:where(.messages, .status, .warning, .error) {
-margin-block: var(--apex-space-s);
-padding: var(--apex-space-xs) var(--apex-space-s);
-border-radius: var(--apex-border-radius);
-}
+  .apex-page:where(.messages, .status, .warning, .error) {
+    margin-block: var(--apex-space-s);
+    padding: var(--apex-space-xs) var(--apex-space-s);
+    border-radius: var(--apex-border-radius);
+  }
 
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    REDUCED MOTION SAFETY
    -------------------------------------------------------------------------- */
-/* --------------------------------------------------------------------------
+  /* --------------------------------------------------------------------------
    ICONS
    --------------------------------------------------------------------------
    The global class every inline <svg> must carry.
@@ -344,350 +343,354 @@ border-radius: var(--apex-border-radius);
    fixed size sets width/height in its own rule, never as an attribute on the
    file. */
 
-.apex-icon {
-  display: inline-flex;
-  flex: none;
-  align-self: center;
-  inline-size: 1em;
-  block-size: 1em;
-  line-height: 0;
-  vertical-align: middle;
-}
+  .apex-icon {
+    display: inline-flex;
+    flex: none;
+    align-self: center;
+    vertical-align: middle;
+    line-height: 0;
+    inline-size: 1em;
+    block-size: 1em;
+  }
 
-/* Deliberately no `fill` here.
+  /* Deliberately no `fill` here.
 
    A CSS rule beats a presentation attribute, so `fill: currentcolor` in this
    class would override every icon that declares its own
    `fill="var(--r-text)"`. This class fixes alignment only; color stays where
    each icon declares it, preferably `fill="currentcolor"` on the element. */
 
-/* Never let a stray width/height attribute on the file win over the class. */
-.apex-icon[width],
-.apex-icon[height] {
-  inline-size: 1em;
-  block-size: 1em;
-}
+  /* Never let a stray width/height attribute on the file win over the class. */
+  .apex-icon[width],
+  .apex-icon[height] {
+    inline-size: 1em;
+    block-size: 1em;
+  }
 
-/* An icon's hover is COLOUR ONLY, never a ground (owner 2026-11-05: "Colour only, everywhere"). A ground painted
+  /* An icon's hover is COLOUR ONLY, never a ground (owner 2026-11-05: "Colour only, everywhere"). A ground painted
    behind an icon on hover filled a bare glyph's own box and showed a solid square (home matrix card, a link >
    .icon-wrapper > .apex-icon). The ground of every icon wrapper comes from one variable, set at rest by whoever draws
    a chip or a disc (`--apex-icon-ground`), and nothing else can paint it. `!important` is the enforcement: pattern
    and module CSS is unlayered, and only an important declaration in a layer outranks it. Never change
    `--apex-icon-ground` in a :hover or :focus rule. */
-.icon-wrapper {
-  background-color: var(--apex-icon-ground, transparent) !important;
-  background-image: none !important;
-}
+  .icon-wrapper {
+    background-color: var(--apex-icon-ground, transparent) !important;
+    background-image: none !important;
+  }
 
-
-@media (prefers-reduced-motion:reduce) {
-* {
-  animation: none !important;
-  transition: none !important;
-}
-
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    BLOCKQUOTES
    ========================================================================== */
-.apex-page blockquote {
-margin-block: var(--apex-space-s);
-margin-inline: 0;
-padding-block: var(--apex-space-2xs);
-padding-inline-start: var(--apex-space-s);
-padding-inline-end: var(--apex-space-s);
-border-inline-start: var(--apex-border-heavy) solid var(--r-border);
-font-style: italic;
-}
+  .apex-page blockquote {
+    margin-block: var(--apex-space-s);
+    margin-inline: 0;
+    padding-block: var(--apex-space-2xs);
+    padding-inline-start: var(--apex-space-s);
+    padding-inline-end: var(--apex-space-s);
+    border-inline-start: var(--apex-border-heavy) solid var(--r-border);
+    font-style: italic;
+  }
 
-.apex-page blockquote p:last-child {
-margin-block-end: 0;
-}
+  .apex-page blockquote p:last-child {
+    margin-block-end: 0;
+  }
 
-.apex-page blockquote cite {
-display: block;
-margin-block-start: var(--apex-space-2xs);
-font-size: var(--apex-text-xs);
-font-style: normal;
-}
+  .apex-page blockquote cite {
+    display: block;
+    margin-block-start: var(--apex-space-2xs);
+    font-size: var(--apex-text-xs);
+    font-style: normal;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    CODE & PREFORMATTED TEXT
    ========================================================================== */
-.apex-page code,
-.apex-page kbd,
-.apex-page samp {
-font-family: var(--apex-font-mono);
-font-size: 0.9em;
-padding-block: 0.125em;
-padding-inline: 0.375em;
-background-color: var(--r-form-background);
-border-radius: var(--apex-radius-sm);
-}
+  .apex-page code,
+  .apex-page kbd,
+  .apex-page samp {
+    border-radius: var(--apex-radius-sm);
+    background-color: var(--r-form-background);
+    font-family: var(--apex-font-mono);
+    font-size: 0.9em;
+    padding-block: 0.125em;
+    padding-inline: 0.375em;
+  }
 
-.apex-page kbd {
-border: var(--apex-border-thin) solid var(--r-border);
-box-shadow: 0 var(--apex-border-thin) 0 var(--r-border);
-}
+  .apex-page kbd {
+    border: var(--apex-border-thin) solid var(--r-border);
+    box-shadow: 0 var(--apex-border-thin) 0 var(--r-border);
+  }
 
-.apex-page pre {
-margin-block: var(--apex-space-s);
-padding: var(--apex-space-s);
-background-color: var(--r-form-background);
-border: var(--apex-border-thin) solid var(--r-border);
-border-radius: var(--apex-border-radius);
-overflow-x: auto;
-white-space: pre-wrap;
-overflow-wrap: anywhere;
-max-width: 100%;
-}
+  .apex-page pre {
+    overflow-x: auto;
+    max-width: 100%;
+    padding: var(--apex-space-s);
+    white-space: pre-wrap;
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-border-radius);
+    background-color: var(--r-form-background);
+    margin-block: var(--apex-space-s);
+    overflow-wrap: anywhere;
+  }
 
-.apex-page pre code {
-padding: 0;
-background-color: transparent;
-border-radius: 0;
-}
+  .apex-page pre code {
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    TABLES
    ========================================================================== */
-.apex-page table {
-inline-size: 100%;
-margin-block-end: var(--apex-space-s);
-border-collapse: collapse;
-}
+  .apex-page table {
+    inline-size: 100%;
+    margin-block-end: var(--apex-space-s);
+    border-collapse: collapse;
+  }
 
-.apex-page th,
-.apex-page td {
-padding-block: var(--apex-space-2xs);
-padding-inline: var(--apex-space-xs);
-text-align: var(--apex-text-align-start);
-border-block-end: var(--apex-border-thin) solid var(--r-border);
-}
+  .apex-page th,
+  .apex-page td {
+    padding-block: var(--apex-space-2xs);
+    padding-inline: var(--apex-space-xs);
+    text-align: var(--apex-text-align-start);
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
 
-.apex-page th {
-font-weight: var(--apex-font-semibold);
-background-color: var(--apex-table-header-bg);
-}
+  .apex-page th {
+    background-color: var(--apex-table-header-bg);
+    font-weight: var(--apex-font-semibold);
+  }
 
-.apex-page caption,
-.apex-page .ck-content figure.table > figcaption {
-padding-block: var(--apex-space-2xs);
-text-align: var(--apex-text-align-start);
-font-weight: var(--apex-font-medium);
-}
+  .apex-page caption,
+  .apex-page .ck-content figure.table > figcaption {
+    padding-block: var(--apex-space-2xs);
+    text-align: var(--apex-text-align-start);
+    font-weight: var(--apex-font-medium);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    HORIZONTAL RULES
    ========================================================================== */
-.apex-page hr {
-border: 0;
-border-block-start: var(--apex-border-thin) solid var(--r-border);
-margin-block: var(--apex-space-l);
-}
+  .apex-page hr {
+    border: 0;
+    border-block-start: var(--apex-border-thin) solid var(--r-border);
+    margin-block: var(--apex-space-l);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    FORMS - INPUT ELEMENTS
    ========================================================================== */
-.apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]),.apex-page textarea,.apex-page select {
-display: block;
-inline-size: 100%;
-padding-block: var(--apex-form-padding-y);
-padding-inline: var(--apex-form-padding-x);
-font-family: inherit;
-font-size: inherit;
-line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
-color: var(--r-text);
-background-color: var(--r-form-background);
-border: var(--apex-form-border-width) var(--apex-form-border-style) var(--apex-form-border-color);
-border-radius: var(--apex-form-radius);
-transition: border-color var(--apex-transition), box-shadow var(--apex-transition);
-}
+  .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]),
+  .apex-page textarea,
+  .apex-page select {
+    display: block;
+    transition:
+      border-color var(--apex-transition),
+      box-shadow var(--apex-transition);
+    color: var(--r-text);
+    border: var(--apex-form-border-width) var(--apex-form-border-style) var(--apex-form-border-color);
+    border-radius: var(--apex-form-radius);
+    background-color: var(--r-form-background);
+    font-family: inherit;
+    font-size: inherit;
+    line-height: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
+    inline-size: 100%;
+    padding-block: var(--apex-form-padding-y);
+    padding-inline: var(--apex-form-padding-x);
+  }
 
-.apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]):focus,.apex-page textarea:focus,.apex-page select:focus {
-outline: none;
-border-color: var(--r-link);
-box-shadow: 0 0 0 var(--apex-focus-ring-width) color-mix(in srgb, var(--apex-shadow-color) 10%, transparent);
-}
+  .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]):focus,
+  .apex-page textarea:focus,
+  .apex-page select:focus {
+    border-color: var(--r-link);
+    outline: none;
+    box-shadow: 0 0 0 var(--apex-focus-ring-width) color-mix(in sRGB, var(--apex-shadow-color) 10%, transparent);
+  }
 
-/* A field's focus is a ring, not only a border color: the resting border
+  /* A field's focus is a ring, not only a border color: the resting border
    is already near the text color (--apex-form-border-color), so the swap
    to --r-link alone can be barely visible (WCAG 2.4.7). Same ring as the
    buttons and .apex-check. */
-.apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]):focus-visible,.apex-page textarea:focus-visible,.apex-page select:focus-visible {
-outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]):focus-visible,
+  .apex-page textarea:focus-visible,
+  .apex-page select:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-/* Textarea
+  /* Textarea
    field-sizing: content makes the textarea grow with its content natively,
    no JS auto-sizer required. min-block-size keeps a sensible floor;
    resize: vertical still lets the user drag to a fixed height if preferred.
    Browsers without field-sizing support (Firefox as of early 2026) fall back
    to today's behavior (fixed height + manual resize). */
-.apex-page textarea {
-min-block-size: 8rem;
-resize: vertical;
-field-sizing: content;
-}
+  .apex-page textarea {
+    min-block-size: 8rem;
+    resize: vertical;
+    field-sizing: content;
+  }
 
-/* Select - custom arrow via wrapper.
+  /* Select - custom arrow via wrapper.
    <select> is a replaced element that cannot host ::after, so the Twig
    template wraps it in .apex-select-wrapper. The arrow is drawn on the
    wrapper's ::after with mask-image; currentcolor inherits --r-text so the
    arrow adapts to every region's text color automatically.
    inset-inline-end flips in RTL - no separate [dir="rtl"] rule needed. */
-.apex-page select {
-appearance: none;
-padding-inline-end: calc(var(--apex-form-padding-x) + 2rem);
-}
+  .apex-page select {
+    appearance: none;
+    padding-inline-end: calc(var(--apex-form-padding-x) + 2rem);
+  }
 
-.apex-page .apex-select-wrapper {
---apex-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 7.5l4.5 4.5 4.5-4.5z' fill='%23666'/%3E%3C/svg%3E");
+  .apex-page .apex-select-wrapper {
+    --apex-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 7.5l4.5 4.5 4.5-4.5z' fill='%23666'/%3E%3C/svg%3E");
 
-position: relative;
-display: grid;
-}
+    position: relative;
+    display: grid;
+  }
 
-.apex-page .apex-select-wrapper::after {
-content: '';
-position: absolute;
-inset-inline-end: var(--apex-form-padding-x);
-inset-block-start: 50%;
-translate: 0 -50%;
-inline-size: 1.25em;
-block-size: 1.25em;
-background-color: currentcolor;
-mask-image: var(--apex-select-arrow);
-mask-repeat: no-repeat;
-mask-position: center;
-mask-size: contain;
-pointer-events: none;
-}
+  .apex-page .apex-select-wrapper::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+    background-color: currentColor;
+    inset-inline-end: var(--apex-form-padding-x);
+    inset-block-start: 50%;
+    translate: 0 -50%;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    mask-image: var(--apex-select-arrow);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
 
-/* Hide arrow for multiple-select */
-.apex-page .apex-select-wrapper:has(select[multiple])::after {
-display: none;
-}
+  /* Hide arrow for multiple-select */
+  .apex-page .apex-select-wrapper:has(select[multiple])::after {
+    display: none;
+  }
 
-/* Labels */
-.apex-page label {
-display: block;
-margin-block-end: var(--apex-space-3xs);
-font-weight: var(--apex-font-medium);
-}
+  /* Labels */
+  .apex-page label {
+    display: block;
+    margin-block-end: var(--apex-space-3xs);
+    font-weight: var(--apex-font-medium);
+  }
 
-.apex-page label.option {
-display: inline-flex;
-align-items: center;
-gap: var(--apex-space-2xs);
-font-weight: var(--apex-font-normal);
-cursor: pointer;
-}
+  .apex-page label.option {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: var(--apex-font-normal);
+    gap: var(--apex-space-2xs);
+  }
 
-/* Checkbox / radio */
-.apex-page input[type='checkbox'],
-.apex-page input[type='radio'] {
-inline-size: 1.125em;
-block-size: 1.125em;
-margin: 0;
-accent-color: var(--r-link);
-border-radius: var(--apex-radius-sm);
-cursor: pointer;
-}
+  /* Checkbox / radio */
+  .apex-page input[type="checkbox"],
+  .apex-page input[type="radio"] {
+    margin: 0;
+    cursor: pointer;
+    border-radius: var(--apex-radius-sm);
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    accent-color: var(--r-link);
+  }
 
-/* Fieldset */
-.apex-page fieldset {
-margin-block-end: var(--apex-space-s);
-padding: var(--apex-space-s);
-border: var(--apex-border-thin) solid var(--r-border);
-border-radius: var(--apex-border-radius);
-}
+  /* Fieldset */
+  .apex-page fieldset {
+    margin-block-end: var(--apex-space-s);
+    padding: var(--apex-space-s);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-border-radius);
+  }
 
-.apex-page legend {
-padding-inline: var(--apex-space-2xs);
-font-weight: var(--apex-font-semibold);
-}
+  .apex-page legend {
+    padding-inline: var(--apex-space-2xs);
+    font-weight: var(--apex-font-semibold);
+  }
 
-/* Description */
-.apex-page .description,
-.apex-page .form-item .description {
-margin-block-start: var(--apex-space-3xs);
-font-size: var(--apex-text-xs);
-line-height: var(--apex-leading-relaxed);
-opacity: var(--apex-opacity-tertiary);
-}
+  /* Description */
+  .apex-page .description,
+  .apex-page .form-item .description {
+    margin-block-start: var(--apex-space-3xs);
+    opacity: var(--apex-opacity-tertiary);
+    font-size: var(--apex-text-xs);
+    line-height: var(--apex-leading-relaxed);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    BUTTONS
    ========================================================================== */
-.apex-page button:not(nav button, :where(.control-btn)),
-.apex-page .button:not(nav .button, :where(.control-btn)),
-.apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)),
-.apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)),
-.apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)),
-.apex-page .form-actions a:not(.button) {
-/* Shape only. The colors (text, fill, border color, hover) and the focus
+  .apex-page button:not(nav button, :where(.control-btn)),
+  .apex-page .button:not(nav .button, :where(.control-btn)),
+  .apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)),
+  .apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)),
+  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)),
+  .apex-page .form-actions a:not(.button) {
+    /* Shape only. The colors (text, fill, border color, hover) and the focus
    ring color live in ONE place, apex-variables-regions.css "Buttons", on
    these same selectors (plan G2, ButtonColorSingleOwnerDriftTest). */
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: var(--apex-space-2xs);
-/* The menus' padding (one shared, viewport-fluid fact), not the form
-   fields': a button reads as an action, like a menu link. */
-padding-block: var(--apex-interactive-padding-block);
-padding-inline: var(--apex-interactive-padding-inline);
-font-family: inherit;
-font-size: inherit;
-font-weight: var(--apex-font-medium);
-line-height: var(--apex-leading-none);
-text-decoration: none;
-/* Longhands: a `border` shorthand here would reset border-color to
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      color var(--apex-transition),
+      background-color var(--apex-transition),
+      border-color var(--apex-transition),
+      box-shadow var(--apex-transition),
+      transform var(--apex-transition);
+    text-decoration: none;
+    /* Longhands: a `border` shorthand here would reset border-color to
    currentcolor and, loading after apex-variables-regions.css at the same
    weight, override the button's border color. */
-border-width: var(--apex-form-border-width);
-border-style: var(--apex-form-border-style);
-border-radius: var(--apex-form-radius);
-cursor: pointer;
-transition: color var(--apex-transition), background-color var(--apex-transition), border-color var(--apex-transition), box-shadow var(--apex-transition), transform var(--apex-transition);
-}
+    border-width: var(--apex-form-border-width);
+    border-style: var(--apex-form-border-style);
+    border-radius: var(--apex-form-radius);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--apex-font-medium);
+    line-height: var(--apex-leading-none);
+    gap: var(--apex-space-2xs);
+    /* The menus' padding (one shared, viewport-fluid fact), not the form
+   fields': a button reads as an action, like a menu link. */
+    padding-block: var(--apex-interactive-padding-block);
+    padding-inline: var(--apex-interactive-padding-inline);
+  }
 
-.apex-page .apex-header button:not(nav button, :where(.control-btn)){
-  padding-block:var(--apex-space-2xs);
-}
+  .apex-page .apex-header button:not(nav button, :where(.control-btn)) {
+    padding-block: var(--apex-space-2xs);
+  }
 
-.apex-page button:not(nav button, :where(.control-btn)):focus-visible,
-.apex-page .button:not(nav .button, :where(.control-btn)):focus-visible,
-.apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):focus-visible,
-.apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):focus-visible,
-.apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):focus-visible,
-.apex-page .form-actions a:not(.button):focus-visible {
-outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-page button:not(nav button, :where(.control-btn)):focus-visible,
+  .apex-page .button:not(nav .button, :where(.control-btn)):focus-visible,
+  .apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):focus-visible,
+  .apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):focus-visible,
+  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):focus-visible,
+  .apex-page .form-actions a:not(.button):focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-.apex-page button:not(nav button, :where(.control-btn)):active,
-.apex-page .button:not(nav .button, :where(.control-btn)):active,
-.apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):active,
-.apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):active,
-.apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):active,
-.apex-page .form-actions a:not(.button):active {
-transform: translateY(1px);
-}
+  .apex-page button:not(nav button, :where(.control-btn)):active,
+  .apex-page .button:not(nav .button, :where(.control-btn)):active,
+  .apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):active,
+  .apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):active,
+  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):active,
+  .apex-page .form-actions a:not(.button):active {
+    transform: translateY(1px);
+  }
 
-.apex-page button:not(nav button, :where(.control-btn)):disabled,
-.apex-page .button:not(nav .button, :where(.control-btn)):disabled,
-.apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):disabled,
-.apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):disabled,
-.apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):disabled,
-.apex-page .form-actions a:not(.button):disabled {
-opacity: var(--apex-opacity-disabled);
-cursor: not-allowed;
-}
+  .apex-page button:not(nav button, :where(.control-btn)):disabled,
+  .apex-page .button:not(nav .button, :where(.control-btn)):disabled,
+  .apex-page input[type="button"]:not(nav input[type="button"], :where(.control-btn)):disabled,
+  .apex-page input[type="reset"]:not(nav input[type="reset"], :where(.control-btn)):disabled,
+  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):disabled,
+  .apex-page .form-actions a:not(.button):disabled {
+    cursor: not-allowed;
+    opacity: var(--apex-opacity-disabled);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    BUTTON VARIANTS (THEME-PLAN 2.3 A3, catalogue B01)
    ==========================================================================
    The one button vocabulary. A world theme restyles these; it never invents
@@ -706,142 +709,142 @@ cursor: not-allowed;
    and the `:where(.control-btn)` exclusion is kept. The focus ring is the
    base rule's (`--r-text`, on the region), which suits a transparent fill.
    ========================================================================== */
-.apex-page button.button--secondary:not(nav button, :where(.control-btn)),
-.apex-page .button.button--secondary:not(nav .button, :where(.control-btn)),
-.apex-page input[type="button"].button--secondary:not(nav input[type="button"], :where(.control-btn)),
-.apex-page input[type="reset"].button--secondary:not(nav input[type="reset"], :where(.control-btn)),
-.apex-page input[type="submit"].button--secondary:not(nav input[type="submit"], :where(.control-btn)),
-.apex-page .form-actions a.button--secondary:not(.button) {
-color: var(--r-text);
-background-color: transparent;
-border-color: var(--r-button-background);
-}
+  .apex-page button.button--secondary:not(nav button, :where(.control-btn)),
+  .apex-page .button.button--secondary:not(nav .button, :where(.control-btn)),
+  .apex-page input[type="button"].button--secondary:not(nav input[type="button"], :where(.control-btn)),
+  .apex-page input[type="reset"].button--secondary:not(nav input[type="reset"], :where(.control-btn)),
+  .apex-page input[type="submit"].button--secondary:not(nav input[type="submit"], :where(.control-btn)),
+  .apex-page .form-actions a.button--secondary:not(.button) {
+    color: var(--r-text);
+    border-color: var(--r-button-background);
+    background-color: transparent;
+  }
 
-.apex-page button.button--secondary:not(nav button, :where(.control-btn)):hover,
-.apex-page .button.button--secondary:not(nav .button, :where(.control-btn)):hover,
-.apex-page input[type="button"].button--secondary:not(nav input[type="button"], :where(.control-btn)):hover,
-.apex-page input[type="reset"].button--secondary:not(nav input[type="reset"], :where(.control-btn)):hover,
-.apex-page input[type="submit"].button--secondary:not(nav input[type="submit"], :where(.control-btn)):hover,
-.apex-page .form-actions a.button--secondary:not(.button):hover {
-color: var(--r-button-text-hover);
-background-color: var(--r-button-background-hover);
-border-color: var(--r-button-background-hover);
-}
+  .apex-page button.button--secondary:not(nav button, :where(.control-btn)):hover,
+  .apex-page .button.button--secondary:not(nav .button, :where(.control-btn)):hover,
+  .apex-page input[type="button"].button--secondary:not(nav input[type="button"], :where(.control-btn)):hover,
+  .apex-page input[type="reset"].button--secondary:not(nav input[type="reset"], :where(.control-btn)):hover,
+  .apex-page input[type="submit"].button--secondary:not(nav input[type="submit"], :where(.control-btn)):hover,
+  .apex-page .form-actions a.button--secondary:not(.button):hover {
+    color: var(--r-button-text-hover);
+    border-color: var(--r-button-background-hover);
+    background-color: var(--r-button-background-hover);
+  }
 
-.apex-page button.button--ghost:not(nav button, :where(.control-btn)),
-.apex-page .button.button--ghost:not(nav .button, :where(.control-btn)),
-.apex-page input[type="button"].button--ghost:not(nav input[type="button"], :where(.control-btn)),
-.apex-page input[type="reset"].button--ghost:not(nav input[type="reset"], :where(.control-btn)),
-.apex-page input[type="submit"].button--ghost:not(nav input[type="submit"], :where(.control-btn)),
-.apex-page .form-actions a.button--ghost:not(.button) {
-color: var(--r-heading);
-background-color: transparent;
-border-color: var(--r-heading);
-}
+  .apex-page button.button--ghost:not(nav button, :where(.control-btn)),
+  .apex-page .button.button--ghost:not(nav .button, :where(.control-btn)),
+  .apex-page input[type="button"].button--ghost:not(nav input[type="button"], :where(.control-btn)),
+  .apex-page input[type="reset"].button--ghost:not(nav input[type="reset"], :where(.control-btn)),
+  .apex-page input[type="submit"].button--ghost:not(nav input[type="submit"], :where(.control-btn)),
+  .apex-page .form-actions a.button--ghost:not(.button) {
+    color: var(--r-heading);
+    border-color: var(--r-heading);
+    background-color: transparent;
+  }
 
-.apex-page button.button--ghost:not(nav button, :where(.control-btn)):hover,
-.apex-page .button.button--ghost:not(nav .button, :where(.control-btn)):hover,
-.apex-page input[type="button"].button--ghost:not(nav input[type="button"], :where(.control-btn)):hover,
-.apex-page input[type="reset"].button--ghost:not(nav input[type="reset"], :where(.control-btn)):hover,
-.apex-page input[type="submit"].button--ghost:not(nav input[type="submit"], :where(.control-btn)):hover,
-.apex-page .form-actions a.button--ghost:not(.button):hover {
-color: var(--r-background);
-background-color: var(--r-heading);
-border-color: var(--r-heading);
-}
+  .apex-page button.button--ghost:not(nav button, :where(.control-btn)):hover,
+  .apex-page .button.button--ghost:not(nav .button, :where(.control-btn)):hover,
+  .apex-page input[type="button"].button--ghost:not(nav input[type="button"], :where(.control-btn)):hover,
+  .apex-page input[type="reset"].button--ghost:not(nav input[type="reset"], :where(.control-btn)):hover,
+  .apex-page input[type="submit"].button--ghost:not(nav input[type="submit"], :where(.control-btn)):hover,
+  .apex-page .form-actions a.button--ghost:not(.button):hover {
+    color: var(--r-background);
+    border-color: var(--r-heading);
+    background-color: var(--r-heading);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    IMAGES & MEDIA
    ========================================================================== */
-.apex-page figure {
-margin-block: var(--apex-space-s);
-margin-inline: 0;
-}
+  .apex-page figure {
+    margin-block: var(--apex-space-s);
+    margin-inline: 0;
+  }
 
-.apex-page figcaption {
-margin-block-start: var(--apex-space-2xs);
-font-size: var(--apex-text-xs);
-text-align: center;
-}
+  .apex-page figcaption {
+    margin-block-start: var(--apex-space-2xs);
+    text-align: center;
+    font-size: var(--apex-text-xs);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    DETAILS & SUMMARY
    ========================================================================== */
-.apex-page details {
-margin-block-end: var(--apex-space-s);
-padding: var(--apex-space-xs);
-border: var(--apex-border-thin) solid var(--r-border);
-border-radius: var(--apex-border-radius);
-}
+  .apex-page details {
+    margin-block-end: var(--apex-space-s);
+    padding: var(--apex-space-xs);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-border-radius);
+  }
 
-.apex-page summary {
-padding: var(--apex-space-2xs);
-margin: calc(-1 * var(--apex-space-xs));
-font-weight: var(--apex-font-medium);
-cursor: pointer;
-border-radius: var(--apex-border-radius);
-transition: background-color var(--apex-transition);
-}
+  .apex-page summary {
+    margin: calc(-1 * var(--apex-space-xs));
+    padding: var(--apex-space-2xs);
+    cursor: pointer;
+    transition: background-color var(--apex-transition);
+    border-radius: var(--apex-border-radius);
+    font-weight: var(--apex-font-medium);
+  }
 
-.apex-page summary:hover {
-background-color: var(--r-form-background);
-}
+  .apex-page summary:hover {
+    background-color: var(--r-form-background);
+  }
 
-.apex-page details[open] summary {
-margin-block-end: var(--apex-space-xs);
-border-block-end: var(--apex-border-thin) solid var(--r-border);
-border-end-start-radius: 0;
-border-end-end-radius: 0;
-}
+  .apex-page details[open] summary {
+    margin-block-end: var(--apex-space-xs);
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    FOCUS STATES
    ========================================================================== */
-.apex-page:focus-visible {
-outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-page:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-.apex-page:focus:not(:focus-visible) {
-outline: none;
-}
+  .apex-page:focus:not(:focus-visible) {
+    outline: none;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    UTILITY CLASSES
    ========================================================================== */
-.apex-page .sr-only,
-.apex-page .visually-hidden {
-position: absolute !important;
-inline-size: 1px !important;
-block-size: 1px !important;
-padding: 0 !important;
-margin: -1px !important;
-overflow: hidden !important;
-clip: rect(0, 0, 0, 0) !important;
-white-space: nowrap !important;
-border: 0 !important;
-}
+  .apex-page .sr-only,
+  .apex-page .visually-hidden {
+    position: absolute !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+  }
 
-.apex-page .sr-only:focus,
-.apex-page .visually-hidden:focus {
-position: fixed !important;
-inset-block-start: var(--apex-space-s) !important;
-inset-inline-start: var(--apex-space-s) !important;
-inline-size: auto !important;
-block-size: auto !important;
-padding: var(--apex-space-xs) var(--apex-space-s) !important;
-margin: 0 !important;
-overflow: visible !important;
-clip: auto !important;
-white-space: normal !important;
-background-color: var(--r-background);
-color: var(--r-text);
-border: var(--apex-border-medium) solid var(--r-link) !important;
-border-radius: var(--apex-border-radius);
-z-index: var(--apex-z-tooltip);
-}
+  .apex-page .sr-only:focus,
+  .apex-page .visually-hidden:focus {
+    position: fixed !important;
+    z-index: var(--apex-z-tooltip);
+    overflow: visible !important;
+    clip: auto !important;
+    margin: 0 !important;
+    padding: var(--apex-space-xs) var(--apex-space-s) !important;
+    white-space: normal !important;
+    color: var(--r-text);
+    border: var(--apex-border-medium) solid var(--r-link) !important;
+    border-radius: var(--apex-border-radius);
+    background-color: var(--r-background);
+    inset-block-start: var(--apex-space-s) !important;
+    inset-inline-start: var(--apex-space-s) !important;
+    inline-size: auto !important;
+    block-size: auto !important;
+  }
 
-/* The theme labels these menus, so it owes them a layout.
+  /* The theme labels these menus, so it owes them a layout.
    `templates/navigation/menu.html.twig` puts `.apex-menu` and
    `.apex-menu__item` on every menu it renders, including core's system menu
    blocks. `apex_menu` matches them with its touch-target rule
@@ -850,180 +853,183 @@ z-index: var(--apex-z-tooltip);
    core menu link stays `display: inline`, where `min-block-size` has no
    effect. A flex box makes the module's declaration apply; the size itself
    is not restated here. */
-.apex-has-touch .apex-menu li > a,
-.apex-has-touch .apex-menu li > button {
-  display: flex;
-  align-items: center;
-}
-
-@container apex-region (min-width:36rem) {
-  .apex-menu ul li > span,
-  .apex-menu ul li > a > span:not(.apex-menu__arrow),
-  .apex-menu ul li > button > span:not(.apex-menu__arrow) {
-    white-space: nowrap;
+  .apex-has-touch .apex-menu li > a,
+  .apex-has-touch .apex-menu li > button {
+    display: flex;
+    align-items: center;
   }
 
-}
-
-@container apex-region (max-width:35.99875rem) {
-  .apex-menu ul li > span,
-  .apex-menu ul li > a > span:not(.apex-menu__arrow),
-  .apex-menu ul li > button > span:not(.apex-menu__arrow) {
-    white-space: normal;
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 
-}
+  @container apex-region (min-width:36rem) {
+    .apex-menu ul li > span,
+    .apex-menu ul li > a > span:not(.apex-menu__arrow),
+    .apex-menu ul li > button > span:not(.apex-menu__arrow) {
+      white-space: nowrap;
+    }
+  }
 
-/* ==========================================================================
+  @container apex-region (max-width:35.99875rem) {
+    .apex-menu ul li > span,
+    .apex-menu ul li > a > span:not(.apex-menu__arrow),
+    .apex-menu ul li > button > span:not(.apex-menu__arrow) {
+      white-space: normal;
+    }
+  }
+
+  /* ==========================================================================
    PRINT STYLES
    ========================================================================== */
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-page details {
-    border-width: var(--apex-border-medium);
+  @media (prefers-contrast: more) {
+    .apex-page details {
+      border-width: var(--apex-border-medium);
+    }
+
+    .apex-page summary {
+      font-weight: var(--apex-font-bold);
+    }
+
+    .apex-page fieldset {
+      border-width: var(--apex-border-medium);
+    }
+
+    .apex-page kbd {
+      border-width: var(--apex-border-medium);
+    }
+
+    .apex-page:focus-visible {
+      outline-width: var(--apex-border-thick);
+    }
   }
 
-  .apex-page summary {
-    font-weight: var(--apex-font-bold);
-  }
-
-  .apex-page fieldset {
-    border-width: var(--apex-border-medium);
-  }
-
-  .apex-page kbd {
-    border-width: var(--apex-border-medium);
-  }
-
-  .apex-page:focus-visible {
-    outline-width: var(--apex-border-thick);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-page details {
-    border-color: CanvasText;
-  }
+  @media (forced-colors: active) {
+    .apex-page details {
+      border-color: CanvasText;
+    }
 
-  .apex-page summary:hover {
-    background-color: Highlight;
-    color: HighlightText;
-  }
+    .apex-page summary:hover {
+      color: HighlightText;
+      background-color: Highlight;
+    }
 
-  .apex-page fieldset {
-    border-color: CanvasText;
-  }
+    .apex-page fieldset {
+      border-color: CanvasText;
+    }
 
-  .apex-page kbd {
-    border-color: CanvasText;
-    box-shadow: none;
-  }
+    .apex-page kbd {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
 
-  .apex-page button:not(nav button, :where(.control-btn)),
-  .apex-page .button:not(nav .button, :where(.control-btn)),
-  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)) {
-    border-color: ButtonText;
-  }
+    .apex-page button:not(nav button, :where(.control-btn)),
+    .apex-page .button:not(nav .button, :where(.control-btn)),
+    .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)) {
+      border-color: ButtonText;
+    }
 
-  .apex-page button:not(nav button, :where(.control-btn)):focus-visible,
-  .apex-page .button:not(nav .button, :where(.control-btn)):focus-visible,
-  .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):focus-visible {
-    outline-color: Highlight;
-  }
+    .apex-page button:not(nav button, :where(.control-btn)):focus-visible,
+    .apex-page .button:not(nav .button, :where(.control-btn)):focus-visible,
+    .apex-page input[type="submit"]:not(nav input[type="submit"], :where(.control-btn)):focus-visible {
+      outline-color: Highlight;
+    }
 
-  /* The variants set their own border color one class above the base rule,
+    /* The variants set their own border color one class above the base rule,
      so they restate the system color at that weight. */
-  .apex-page button:is(.button--secondary, .button--ghost):not(nav button, :where(.control-btn)),
-  .apex-page .button:is(.button--secondary, .button--ghost):not(nav .button, :where(.control-btn)),
-  .apex-page input[type="button"]:is(.button--secondary, .button--ghost):not(nav input[type="button"], :where(.control-btn)),
-  .apex-page input[type="reset"]:is(.button--secondary, .button--ghost):not(nav input[type="reset"], :where(.control-btn)),
-  .apex-page input[type="submit"]:is(.button--secondary, .button--ghost):not(nav input[type="submit"], :where(.control-btn)),
-  .apex-page .form-actions a:is(.button--secondary, .button--ghost):not(.button) {
-    border-color: ButtonText;
+    .apex-page button:is(.button--secondary, .button--ghost):not(nav button, :where(.control-btn)),
+    .apex-page .button:is(.button--secondary, .button--ghost):not(nav .button, :where(.control-btn)),
+    .apex-page input[type="button"]:is(.button--secondary, .button--ghost):not(nav input[type="button"], :where(.control-btn)),
+    .apex-page input[type="reset"]:is(.button--secondary, .button--ghost):not(nav input[type="reset"], :where(.control-btn)),
+    .apex-page input[type="submit"]:is(.button--secondary, .button--ghost):not(nav input[type="submit"], :where(.control-btn)),
+    .apex-page .form-actions a:is(.button--secondary, .button--ghost):not(.button) {
+      border-color: ButtonText;
+    }
+
+    .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]),
+    .apex-page textarea,
+    .apex-page select {
+      border-color: CanvasText;
+    }
+
+    .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]):focus,
+    .apex-page textarea:focus,
+    .apex-page select:focus {
+      outline: var(--apex-border-medium) solid Highlight;
+      box-shadow: none;
+    }
+
+    .apex-page hr {
+      border-color: CanvasText;
+    }
+
+    .apex-page pre {
+      border-color: CanvasText;
+    }
+
+    .apex-page .sr-only:focus,
+    .apex-page .visually-hidden:focus {
+      color: CanvasText !important;
+      border-color: Highlight !important;
+      background-color: Canvas !important;
+    }
   }
 
-  .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]),
-  .apex-page textarea,
-  .apex-page select {
-    border-color: CanvasText;
-  }
-
-  .apex-page input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"]):focus,
-  .apex-page textarea:focus,
-  .apex-page select:focus {
-    outline: var(--apex-border-medium) solid Highlight;
-    box-shadow: none;
-  }
-
-  .apex-page hr {
-    border-color: CanvasText;
-  }
-
-  .apex-page pre {
-    border-color: CanvasText;
-  }
-
-  .apex-page .sr-only:focus,
-  .apex-page .visually-hidden:focus {
-    border-color: Highlight !important;
-    background-color: Canvas !important;
-    color: CanvasText !important;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    PRINT STYLES
    ========================================================================== */
-@media print {
-*,
-*::before,
-*::after {
-  background: transparent !important;
-  color: var(--apex-print-text) !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-}
+  @media print {
+    *,
+    *::before,
+    *::after {
+      color: var(--apex-print-text) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
 
-a,
-a:visited {
-  text-decoration: underline;
-}
+    a,
+    a:visited {
+      text-decoration: underline;
+    }
 
-a[href]::after {
-  content: "button"attr(href) ")";
-  font-size: var(--apex-text-xs);
-}
+    a[href]::after {
+      content: "button" attr(href) ")";
+      font-size: var(--apex-text-xs);
+    }
 
-abbr[title]::after {
-  content: "reset"attr(title) ")";
-}
+    abbr[title]::after {
+      content: "reset" attr(title) ")";
+    }
 
-pre {
-  white-space: pre-wrap !important;
-}
+    pre {
+      white-space: pre-wrap !important;
+    }
 
-pre,
-blockquote {
-  border: var(--apex-border-thin) solid var(--apex-print-border);
-  page-break-inside: avoid;
-}
+    pre,
+    blockquote {
+      border: var(--apex-border-thin) solid var(--apex-print-border);
+      page-break-inside: avoid;
+    }
 
-img {
-  page-break-inside: avoid;
-}
+    img {
+      page-break-inside: avoid;
+    }
 
-p {
-  orphans: 3;
-  widows: 3;
-}
-
-}
-
+    p {
+      orphans: 3;
+      widows: 3;
+    }
+  }
 } /* end @layer apex.base */
