@@ -84,6 +84,7 @@ final class ThemeSettingsConfigSchemaTest extends KernelTestBase {
     'apex_copyright',
     'apex_social',
     'apex_back_to_top',
+    'apex_subtheme_helper',
     'apex_animation',
     'apex_block',
     'apex_comment',
@@ -184,6 +185,14 @@ final class ThemeSettingsConfigSchemaTest extends KernelTestBase {
         continue;
       }
       $theme = basename($info, '.info.yml');
+      // Other projects can sit beside the APEX themes (a module that ships
+      // <name>.settings, another theme family); only the APEX themes count.
+      if ($theme !== 'apex_theme' && !str_starts_with($theme, 'apex_')) {
+        continue;
+      }
+      if (preg_match('/^type:\s*theme\s*$/m', (string) file_get_contents($info)) !== 1) {
+        continue;
+      }
       $settings = dirname($info) . '/config/install/' . $theme . '.settings.yml';
       if (is_file($settings)) {
         $found[$theme] = $this->decode($settings);

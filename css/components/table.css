@@ -147,7 +147,6 @@
 .apex-table-all th,
 .apex-table-all td {
   overflow-wrap: break-word;
-  word-wrap: break-word;
 }
 
 .apex-table-all th {

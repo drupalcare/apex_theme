@@ -122,7 +122,7 @@
      Pinned by FormControlBorderTokenDriftTest here and
      FormControlBorderConsumerDriftTest in apex_form.
      ------------------------------------------------------------------- */
-    --apex-form-border-color: color-mix(in sRGB, var(--r-text) 78%, var(--r-border));
+    --apex-form-border-color: color-mix(in srgb, var(--r-text) 78%, var(--r-border));
   }
 } /* end @layer apex.tokens */
 
@@ -238,7 +238,7 @@
    region key. */
   .apex-page :is(h1, h2, h3, h4, h5, h6) a:hover,
   .apex-page :is(h1, h2, h3, h4, h5, h6) a:focus-visible {
-    color: color-mix(in sRGB, var(--r-heading) 80%, var(--r-text));
+    color: color-mix(in srgb, var(--r-heading) 80%, var(--r-text));
   }
 
   /* ==========================================================================
@@ -341,7 +341,7 @@
    - Drupal dropbutton / action links wrappers (.dropbutton a,
      .action-links a) where the anchor is styled as a button. */
   .apex-page :where(button, .button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"], .dropbutton a, .action-links a) svg {
-    stroke: currentColor;
+    stroke: currentcolor;
   }
 
   /* ==========================================================================
@@ -402,7 +402,7 @@
   .apex-page nav a:is(:hover, :focus-visible) .svg-stroke,
   .apex-page nav button:is(:hover, :focus-visible) .svg-stroke,
   .apex-page nav button[aria-expanded="true"] .svg-stroke {
-    stroke: currentColor;
+    stroke: currentcolor;
   }
 
   .apex-page hr {
@@ -477,7 +477,7 @@
    ========================================================================== */
 
   .apex-offcanvas {
-    box-shadow: -10px 0 30px color-mix(in sRGB, var(--apex-shadow-color) 20%, transparent);
+    box-shadow: -10px 0 30px color-mix(in srgb, var(--apex-shadow-color) 20%, transparent);
   }
 
   /* ==========================================================================
@@ -507,7 +507,7 @@
     padding: var(--apex-space-xs) var(--apex-space-s);
     vertical-align: top;
     color: var(--r-heading);
-    background: color-mix(in sRGB, var(--r-background), var(--r-border) 12%);
+    background: color-mix(in srgb, var(--r-background), var(--r-border) 12%);
   }
 
   /* Table data cells */
@@ -518,12 +518,12 @@
 
   /* Zebra rows — targets table tr directly, avoids tbody (tables may lack it) */
   .apex-page table tr:nth-child(even) {
-    background: color-mix(in sRGB, var(--r-background), var(--r-border) 6%);
+    background: color-mix(in srgb, var(--r-background), var(--r-border) 6%);
   }
 
   /* Hover highlight */
   .apex-page table tr:hover {
-    background: color-mix(in sRGB, var(--r-background), var(--r-link) 6%);
+    background: color-mix(in srgb, var(--r-background), var(--r-link) 6%);
   }
 
   /* Caption */
@@ -559,7 +559,7 @@
     color: var(--r-text);
     border: var(--apex-border-thin) solid var(--r-border);
     border-radius: var(--apex-radius-sm);
-    background: color-mix(in sRGB, var(--r-background), var(--r-border) 12%);
+    background: color-mix(in srgb, var(--r-background), var(--r-border) 12%);
   }
 
   .apex-page pre:not(nav pre) {
@@ -600,7 +600,7 @@
   /* Details / Summary */
   .apex-page details:not(nav details) {
     border: var(--apex-border-thin) solid var(--r-border);
-    background: color-mix(in sRGB, var(--r-background), var(--r-border) 8%);
+    background: color-mix(in srgb, var(--r-background), var(--r-border) 8%);
   }
 
   .apex-page summary:not(nav summary) {
@@ -617,13 +617,13 @@
   /* Mark / highlight */
   .apex-page mark:not(nav mark) {
     color: var(--r-text);
-    background: color-mix(in sRGB, var(--r-link), transparent 70%);
+    background: color-mix(in srgb, var(--r-link), transparent 70%);
   }
 
   /* Selection */
   .apex-page ::selection {
     color: var(--r-text);
-    background-color: color-mix(in sRGB, currentColor 25%, transparent);
+    background-color: color-mix(in srgb, currentcolor 25%, transparent);
   }
 
   /* Disabled controls */
@@ -719,7 +719,7 @@
    white page, which is unreadable on a dark scheme. */
   .apex-page ::target-text {
     color: var(--r-text);
-    background-color: color-mix(in sRGB, var(--r-link) 30%, transparent);
+    background-color: color-mix(in srgb, var(--r-link) 30%, transparent);
   }
 
   /* --------------------------------------------------------------------------

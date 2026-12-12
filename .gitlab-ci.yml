@@ -36,6 +36,9 @@ include:
       - '/includes/include.drupalci.workflows.yml'
 
 variables:
+  # Deprecations raised by contributed modules the tests install are listed
+  # in .deprecation-ignore.txt; our own still fail the job.
+  SYMFONY_DEPRECATIONS_HELPER: 'ignoreFile=$CI_PROJECT_DIR/.deprecation-ignore.txt'
   # Both ends of `core_version_requirement: ^11.3 || ^12` get exercised.
   #
   # Two switches per variant: `OPT_IN_TEST_*` decides whether the job is

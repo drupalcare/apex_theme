@@ -47,7 +47,6 @@
 .apex-region-slot,
 .apex-region-slot__inner {
   overflow-wrap: break-word;
-  word-wrap: break-word;
 }
 
 /* Prevent images from overflowing containers */

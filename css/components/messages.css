@@ -147,7 +147,7 @@
 /* ==========================================================================
    Icons - Google Material SVG files, drawn by CSS (no inline SVG markup).
    images/icons/material/SOURCE.md names each file. The glyph is a mask
-   painted with currentColor, so each design colours it through `color` on
+   painted with currentColor, so each design colors it through `color` on
    `.messages__icon` / `.messages__close` and sizes it through their box.
    The toast (apex_toast) carries the same classes, so it gets these too.
    ========================================================================== */

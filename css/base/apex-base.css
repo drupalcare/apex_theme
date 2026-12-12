@@ -103,10 +103,10 @@
    gap in the module.
    -------------------------------------------------------------------------- */
   :where(.apex-page) {
-    --apex-table-header-bg: color-mix(in sRGB, var(--r-background, Canvas), var(--r-border, CanvasText) 12%);
+    --apex-table-header-bg: color-mix(in srgb, var(--r-background, Canvas), var(--r-border, CanvasText) 12%);
     --apex-table-bg-odd: var(--r-background, Canvas);
-    --apex-table-bg-even: color-mix(in sRGB, var(--r-background, Canvas) 95%, var(--r-text, CanvasText) 5%);
-    --apex-table-bg-hover: color-mix(in sRGB, var(--r-background, Canvas), var(--r-link, Highlight) 8%);
+    --apex-table-bg-even: color-mix(in srgb, var(--r-background, Canvas) 95%, var(--r-text, CanvasText) 5%);
+    --apex-table-bg-hover: color-mix(in srgb, var(--r-background, Canvas), var(--r-link, Highlight) 8%);
   }
 }
 
@@ -301,7 +301,7 @@
    0.5 composites to 3.88:1 on `.apex-input`, under WCAG AA's 4.5:1. */
   .apex-page ::placeholder {
     opacity: 1;
-    color: color-mix(in sRGB, var(--r-text) 55%, transparent);
+    color: color-mix(in srgb, var(--r-text) 55%, transparent);
   }
 
   /* Search inputs normalize */
@@ -504,7 +504,7 @@
   .apex-page select:focus {
     border-color: var(--r-link);
     outline: none;
-    box-shadow: 0 0 0 var(--apex-focus-ring-width) color-mix(in sRGB, var(--apex-shadow-color) 10%, transparent);
+    box-shadow: 0 0 0 var(--apex-focus-ring-width) color-mix(in srgb, var(--apex-shadow-color) 10%, transparent);
   }
 
   /* A field's focus is a ring, not only a border color: the resting border
@@ -552,7 +552,7 @@
     position: absolute;
     content: "";
     pointer-events: none;
-    background-color: currentColor;
+    background-color: currentcolor;
     inset-inline-end: var(--apex-form-padding-x);
     inset-block-start: 50%;
     translate: 0 -50%;
@@ -816,7 +816,7 @@
   .apex-page .visually-hidden {
     position: absolute !important;
     overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
     margin: -1px !important;
     padding: 0 !important;
     white-space: nowrap !important;
@@ -830,7 +830,7 @@
     position: fixed !important;
     z-index: var(--apex-z-tooltip);
     overflow: visible !important;
-    clip: auto !important;
+    clip-path: none !important;
     margin: 0 !important;
     padding: var(--apex-space-xs) var(--apex-space-s) !important;
     white-space: normal !important;
@@ -1020,11 +1020,11 @@
     pre,
     blockquote {
       border: var(--apex-border-thin) solid var(--apex-print-border);
-      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     img {
-      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     p {
