@@ -5,6 +5,9 @@ front-end presentation. It provides region structure and settings powered by
 APEX modules. Admin UI theming is not the focus; enable apex and its sub-modules
 for full functionality.
 
+- Documentation: [docs.flashwebcenter.com/apex-theme](https://docs.flashwebcenter.com/apex-theme)
+- Live demo: [apex.flashwebcenter.com/the-theme](https://apex.flashwebcenter.com/the-theme)
+
 
 ## Overview
 

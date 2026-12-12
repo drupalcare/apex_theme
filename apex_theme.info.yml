@@ -1,5 +1,5 @@
 name: APEX Theme
-description: 'Provides a minimal base theme for Drupal 11.3+ focused on front-end presentation. It adds region structure and settings powered by APEX modules. Admin UI theming is not the focus; enable apex and its sub-modules for full functionality.'
+description: 'Provides a minimal base theme for Drupal 11.3+ focused on front-end presentation. It adds region structure and settings powered by APEX modules. Admin UI theming is not the focus; enable apex and its sub-modules for full functionality. <a href="https://docs.flashwebcenter.com/apex-theme">Documentation</a>, <a href="https://apex.flashwebcenter.com/the-theme">Live demo</a>'
 package: APEX
 type: theme
 base theme: false
