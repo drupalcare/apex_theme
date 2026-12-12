@@ -14,6 +14,8 @@
  * - site_logo: Logo for site as defined in Appearance or theme settings.
  * - logo_svg: The theme's default logo as inline SVG markup, set only when
  *   the site uses the default logo (ApexThemeHooks::brandingLogoSvg()).
+ * - logo_width, logo_height: The logo file's real pixel size, set only when it
+ *   could be read (ApexThemeHooks::brandingLogoSize()); no attributes when not.
  * - site_name: Name for site as defined in Site information settings.
  * - site_slogan: Slogan for site as defined in Site information settings.
  * - logo_alt: Alt text for the logo. The site owner's "Site Logo Alt Text"
@@ -46,7 +48,7 @@
     </a>
   {% else %}
     <a class="site-logo" href="{{ path('<front>') }}" title="{{ logo_alt }}" rel="home">
-      <img src="{{ site_logo }}" class="apex-branding__logo-img" alt="{{ logo_alt }}" />
+      <img src="{{ site_logo }}" class="apex-branding__logo-img" alt="{{ logo_alt }}"{% if logo_width and logo_height %} width="{{ logo_width }}" height="{{ logo_height }}"{% endif %} />
     </a>
   {% endif %}
   </div>

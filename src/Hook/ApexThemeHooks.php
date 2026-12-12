@@ -264,6 +264,7 @@ final class ApexThemeHooks {
     $this->brandingHeading($variables);
     $this->brandingLogoAlt($variables);
     $this->brandingLogoSvg($variables);
+    $this->brandingLogoSize($variables);
   }
 
   /**
@@ -303,6 +304,82 @@ final class ApexThemeHooks {
     }
 
     $variables['logo_svg'] = Markup::create($svg);
+  }
+
+  /**
+   * Sets the logo image's real pixel size, so the <img> reserves its space.
+   *
+   * Reads the file behind `site_logo` (the URL core builds from the theme's
+   * logo setting): a raster file with getimagesize(), an SVG from the
+   * width/height or viewBox of its root element. Only a file inside the Drupal
+   * root is read. When no size can be read (a remote URL, a missing file, an
+   * SVG without either), no variable is set and the template prints no size
+   * attributes, as before. CSS still sets the drawn size
+   * (`.apex-branding__logo-img`); the attributes only give the aspect ratio.
+   *
+   * Cacheability: `site_logo` comes from the theme's settings, whose config
+   * tag and the `theme` context are already on the block
+   * (brandingLogoAlt()). A logo uploaded later gets a new URL, so a stale size
+   * cannot outlive the setting that names the file; replacing a file in place
+   * under the same URL needs a cache clear (needs checking).
+   *
+   * @param array<string, mixed> $variables
+   *   The preprocess variables array.
+   *
+   * @param-out array<mixed> $variables
+   */
+  private function brandingLogoSize(array &$variables): void {
+    $url = $variables['site_logo'] ?? NULL;
+    if (!is_string($url) || $url === '' || !empty($variables['logo_svg'])) {
+      return;
+    }
+    $size = self::imageFileSize($url);
+    if ($size !== NULL) {
+      $variables['logo_width'] = $size['width'];
+      $variables['logo_height'] = $size['height'];
+    }
+  }
+
+  /**
+   * Reads the intrinsic size of a local image file from its URL.
+   *
+   * @param string $url
+   *   A root-relative URL such as `/sites/default/files/logo.png`.
+   *
+   * @return array{width: int, height: int}|null
+   *   The size in pixels, or NULL when it cannot be read.
+   */
+  private static function imageFileSize(string $url): ?array {
+    if (!defined('DRUPAL_ROOT') || parse_url($url, PHP_URL_HOST) !== NULL) {
+      return NULL;
+    }
+    $path = parse_url($url, PHP_URL_PATH);
+    $root = realpath(DRUPAL_ROOT);
+    if (!is_string($path) || !str_starts_with($path, '/') || $root === FALSE) {
+      return NULL;
+    }
+    $file = realpath($root . rawurldecode($path));
+    if ($file === FALSE || !str_starts_with($file, $root . '/') || !is_file($file)) {
+      return NULL;
+    }
+    if (strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'svg') {
+      $head = (string) file_get_contents($file, FALSE, NULL, 0, 8192);
+      if (!preg_match('/<svg\b[^>]*>/is', $head, $tag)) {
+        return NULL;
+      }
+      $width = preg_match('/\swidth\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']/i', $tag[0], $w) ? (float) $w[1] : 0.0;
+      $height = preg_match('/\sheight\s*=\s*["\']\s*([0-9.]+)(?:px)?\s*["\']/i', $tag[0], $h) ? (float) $h[1] : 0.0;
+      if (($width <= 0 || $height <= 0) && preg_match('/\sviewBox\s*=\s*["\']\s*-?[0-9.]+[\s,]+-?[0-9.]+[\s,]+([0-9.]+)[\s,]+([0-9.]+)\s*["\']/i', $tag[0], $v)) {
+        [$width, $height] = [(float) $v[1], (float) $v[2]];
+      }
+    }
+    else {
+      $info = @getimagesize($file);
+      [$width, $height] = $info === FALSE ? [0.0, 0.0] : [(float) $info[0], (float) $info[1]];
+    }
+    $width = (int) round($width);
+    $height = (int) round($height);
+    return $width > 0 && $height > 0 ? ['width' => $width, 'height' => $height] : NULL;
   }
 
   /**
