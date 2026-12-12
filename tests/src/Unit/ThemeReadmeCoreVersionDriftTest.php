@@ -37,9 +37,6 @@ final class ThemeReadmeCoreVersionDriftTest extends TestCase {
     $found = [];
 
     foreach (ApexThemePaths::apexThemeDirsIn(ApexThemePaths::requireSubThemes()) as $dir) {
-      if (!is_string($dir)) {
-        continue;
-      }
       $name = basename($dir);
       // A theme is a directory carrying <name>.info.yml.
       if (is_file($dir . '/' . $name . '.info.yml')) {

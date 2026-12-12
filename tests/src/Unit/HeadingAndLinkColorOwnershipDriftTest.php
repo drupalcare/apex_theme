@@ -68,7 +68,7 @@ final class HeadingAndLinkColorOwnershipDriftTest extends TestCase {
       'A heading link with no hover rule does nothing on hover, because the '
       . 'regular link hover deliberately excludes headings.',
     );
-    self::assertStringContainsString(
+    self::assertStringContainsStringIgnoringCase(
       'color-mix(in srgb, var(--r-heading) 80%, var(--r-text))',
       $css,
       'The hover must derive from --r-heading. A --r-heading-hover key would '

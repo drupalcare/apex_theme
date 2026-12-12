@@ -204,7 +204,6 @@ final class SubThemeFontTokenDriftTest extends TestCase {
     }
 
     // A thin vertical may feed nothing; the rule governs every feed it has.
-
     $this->assertSame([], $unlayered, sprintf(
       "%d feed(s) of a base-theme font variable are declared OUTSIDE "
       . "`@layer apex.tokens`:\n  %s\n\n"

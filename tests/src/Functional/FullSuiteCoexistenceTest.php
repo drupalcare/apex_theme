@@ -77,8 +77,33 @@ final class FullSuiteCoexistenceTest extends BrowserTestBase {
    */
   private function apexSubModules(): array {
     return $this->extensionsIn(
-      $this->root . '/modules/apex/modules/*/[a-z_]*.info.yml'
+      $this->projectDir('modules', 'apex') . '/modules/*/[a-z_]*.info.yml'
     );
+  }
+
+  /**
+   * The directory a project is installed in, under any of the usual groups.
+   *
+   * A drupal.org checkout puts projects in `contrib`, a monorepo or a local
+   * site in `custom` or directly under the kind directory.
+   *
+   * @param string $kind
+   *   Either `modules` or `themes`.
+   * @param string $name
+   *   The project machine name.
+   *
+   * @return string
+   *   Absolute path with no trailing slash. The test is skipped when the
+   *   project is not installed; a skip is not a pass.
+   */
+  private function projectDir(string $kind, string $name): string {
+    foreach (['/contrib', '/custom', ''] as $group) {
+      $dir = $this->root . '/' . $kind . $group . '/' . $name;
+      if (is_file($dir . '/' . $name . '.info.yml')) {
+        return $dir;
+      }
+    }
+    $this->markTestSkipped("Needs the $name project installed beside the theme; a skip is not a pass.");
   }
 
   /**
@@ -91,7 +116,7 @@ final class FullSuiteCoexistenceTest extends BrowserTestBase {
     return array_merge(
       ['apex_builder'],
       $this->extensionsIn(
-        $this->root . '/modules/apex_builder/modules/*/[a-z_]*.info.yml'
+        $this->projectDir('modules', 'apex_builder') . '/modules/*/[a-z_]*.info.yml'
       )
     );
   }
@@ -150,6 +175,9 @@ final class FullSuiteCoexistenceTest extends BrowserTestBase {
    * The whole suite installs on a vertical, and the site still renders.
    */
   public function testTheWholeSuiteInstallsAndRenders(): void {
+    // The vertical is a separate project; skip when it is not installed.
+    $this->projectDir('themes', self::VERTICAL);
+
     // 1. The theme's own dependency set, read from its info.yml.
     $this->installGroup('apex_theme dependency', $this->apexThemeModuleDependencies());
 

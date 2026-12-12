@@ -77,6 +77,9 @@ final class HeaderDoesNotClipMenuDropdownDriftTest extends UnitTestCase {
 
   /**
    * Samples.
+   *
+   * @return array<string, array{string, int}>
+   *   Case name mapped to the CSS and the expected clipping-selector count.
    */
   public static function samples(): array {
     return [

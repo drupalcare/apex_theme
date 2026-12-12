@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The thirteen APEX themes are FRONT-END themes and ship no admin-only template.
+ * The thirteen APEX themes are front-end themes with no admin-only template.
  *
  * Every theme declares it (`apex_theme.info.yml`: "APEX Theme (front-end)...
  * Admin UI theming is not the focus"), but a claim nothing checks lets an
@@ -76,9 +76,6 @@ final class FrontEndScopeDriftTest extends TestCase {
     $found = [];
 
     foreach (ApexThemePaths::apexThemeDirsIn(ApexThemePaths::requireSubThemes()) as $dir) {
-      if (!is_string($dir)) {
-        continue;
-      }
       $name = basename($dir);
       if (is_file($dir . '/' . $name . '.info.yml')) {
         $found[$name] = $dir;

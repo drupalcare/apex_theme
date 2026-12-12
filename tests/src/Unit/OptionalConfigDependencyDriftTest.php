@@ -42,9 +42,6 @@ final class OptionalConfigDependencyDriftTest extends TestCase {
     $found = [];
 
     foreach (ApexThemePaths::apexThemeDirsIn(ApexThemePaths::requireSubThemes()) as $dir) {
-      if (!is_string($dir)) {
-        continue;
-      }
       $name = basename($dir);
       if (is_file($dir . '/' . $name . '.info.yml')) {
         $found[$name] = $dir;

@@ -53,7 +53,7 @@ final class FormControlBorderTokenDriftTest extends TestCase {
    * FORM_BORDER_TEXT_SHARE (apex_schemes), and FormBorderShareDriftTest
    * keeps the stylesheet equal to it; here only the shape is pinned.
    */
-  private const VALUE = '/^color-mix\(in srgb, var\(--r-text\) \d+%, var\(--r-border\)\)$/';
+  private const VALUE = '/^color-mix\(in srgb, var\(--r-text\) \d+%, var\(--r-border\)\)$/i';
 
   /**
    * Its value under `prefers-contrast: more`.

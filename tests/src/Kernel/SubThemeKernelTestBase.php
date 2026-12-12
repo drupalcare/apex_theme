@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\Tests\apex_theme\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 
 /**
  * Shared Kernel harness for the APEX sub-themes.
@@ -21,23 +22,13 @@ abstract class SubThemeKernelTestBase extends KernelTestBase {
   /**
    * {@inheritdoc}
    *
-   * These tests validate SDC components, not config schema (the latter is
-   * covered by the per-module *ConfigSchemaTest tests). Strict schema is
-   * disabled because the local dual-core test harness does not resolve core's
-   * block.settings.* / block.block.* fallback for the block placements
-   * apex_theme creates on install — a harness artifact, not an APEX defect.
-   */
-  protected $strictConfigSchema = FALSE;
-
-  /**
-   * {@inheritdoc}
-   *
    * The apex_theme module dependency set — the sub-themes' base theme requires
    * these before it (and therefore the sub-themes) can be installed.
    *
    * @var list<string>
    */
   protected static $modules = [
+    'system',
     'apex',
     'apex_theme_settings',
     'apex_layout',
@@ -59,6 +50,7 @@ abstract class SubThemeKernelTestBase extends KernelTestBase {
     'apex_copyright',
     'apex_social',
     'apex_back_to_top',
+    'apex_subtheme_helper',
     // Not apex_theme dependencies, but apex_theme.settings ships their default
     // keys, so their schema fragments must be present when the base installs.
     'apex_animation',
@@ -88,5 +80,16 @@ abstract class SubThemeKernelTestBase extends KernelTestBase {
     'apex_events',
     'apex_associations',
   ];
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    // The twelve verticals are separate projects. A checkout that has only
+    // apex_theme skips here, before the container is built; a skip is not a
+    // pass.
+    ApexThemePaths::requireSubThemes();
+    parent::setUp();
+  }
 
 }

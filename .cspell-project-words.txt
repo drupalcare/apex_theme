@@ -86,3 +86,6 @@ mytheme
 offcanvas
 VVJA
 whib
+AUTORUN
+srgb
+misdescribe

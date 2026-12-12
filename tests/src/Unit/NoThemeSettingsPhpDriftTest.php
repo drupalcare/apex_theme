@@ -48,6 +48,9 @@ final class NoThemeSettingsPhpDriftTest extends UnitTestCase {
         ),
       );
       foreach ($iterator as $file) {
+        if (!ApexThemePaths::isThemeFile($file->getPathname(), $themeDir)) {
+          continue;
+        }
         $name = $file->getFilename();
         if ($name === 'apex_theme.info.yml') {
           $control = TRUE;

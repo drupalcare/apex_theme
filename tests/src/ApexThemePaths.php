@@ -46,6 +46,29 @@ final class ApexThemePaths {
   }
 
   /**
+   * Tells whether a path under the theme belongs to the theme itself.
+   *
+   * On a drupal.org pipeline the theme's real path is the project root, and
+   * that root also holds the whole Drupal checkout (`web/`, `vendor/`). A scan
+   * that walks the theme directory must not read core's or a library's files
+   * as if the theme shipped them.
+   *
+   * @param string $path
+   *   A path inside $themeDir.
+   * @param string $themeDir
+   *   The theme directory being walked.
+   *
+   * @return bool
+   *   FALSE for anything under the checkout's `web/`, `vendor/` or
+   *   `node_modules/` at the top of the theme directory.
+   */
+  public static function isThemeFile(string $path, string $themeDir): bool {
+    $relative = ltrim(substr($path, strlen(rtrim($themeDir, '/'))), '/');
+    $top = explode('/', $relative, 2)[0];
+    return !in_array($top, ['web', 'vendor', 'node_modules'], TRUE);
+  }
+
+  /**
    * The starter sub-theme the theme ships inside itself.
    *
    * @return string
@@ -117,7 +140,7 @@ final class ApexThemePaths {
     }
     $candidates[] = dirname(self::theme(), 2);
     $dir = getcwd();
-    while (is_string($dir) && $dir !== '' && $dir !== dirname($dir)) {
+    while (is_string($dir) && $dir !== dirname($dir)) {
       $candidates[] = $dir;
       $dir = dirname($dir);
     }

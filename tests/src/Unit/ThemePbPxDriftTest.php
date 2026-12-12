@@ -45,7 +45,7 @@ final class ThemePbPxDriftTest extends TestCase {
       $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($themeDir, \FilesystemIterator::SKIP_DOTS));
       foreach ($files as $file) {
         // This file names the needle to forbid it; it is the one exclusion.
-        if (!$file->isFile() || str_contains($file->getPathname(), '/node_modules/') || $file->getRealPath() === __FILE__) {
+        if (!$file->isFile() || !ApexThemePaths::isThemeFile($file->getPathname(), $themeDir) || str_contains($file->getPathname(), '/node_modules/') || $file->getRealPath() === __FILE__) {
           continue;
         }
         $text = (string) file_get_contents($file->getPathname());

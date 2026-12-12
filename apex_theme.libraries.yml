@@ -1,6 +1,9 @@
 # APEX Theme Libraries
 #
 # Base styles and JavaScript for the APEX theme.
+#
+# No stylesheet carries a weight (deprecated in Drupal 11.5): order comes from the CSS category,
+# the library dependencies and the file order inside a library.
 
 # Global library - aggregates all base libraries for theme attachment
 global:
@@ -19,7 +22,7 @@ global:
 normalize:
   css:
     base:
-      css/base/apex-normalize.css: { weight: -300 }
+      css/base/apex-normalize.css: { }
   dependencies:
     - apex/layers
 
@@ -29,7 +32,7 @@ normalize:
 tokens:
   css:
     base:
-      css/base/apex-tokens.css: { weight: -250 }
+      css/base/apex-tokens.css: { }
   dependencies:
     - apex_theme/normalize
 
@@ -37,7 +40,7 @@ tokens:
 variables:
   css:
     base:
-      css/base/apex-variables.css: { weight: -200 }
+      css/base/apex-variables.css: { }
   dependencies:
     - apex_theme/tokens
 
@@ -47,7 +50,7 @@ variables:
 variables-regions:
   css:
     base:
-      css/base/apex-variables-regions.css: { weight: -150 }
+      css/base/apex-variables-regions.css: { }
   dependencies:
     - apex_theme/variables
     - apex/region-properties
@@ -56,28 +59,28 @@ variables-regions:
 base:
   css:
     base:
-      css/base/apex-base.css: { weight: -100 }
-      css/base/apex-svg-toggle.css: { weight: -100 }
+      css/base/apex-base.css: { }
+      css/base/apex-svg-toggle.css: { }
       # contrib-overrides.css must load last: it is un-layered (an un-layered
       # contrib reset beats every @layer) and wins by source order.
-      # landing-sections.css is layered, so it loads before it at weight 0.
-      css/components/landing-sections.css: { weight: 0 }
-      css/base/contrib-overrides.css: { weight: 100 }
+      # landing-sections.css is layered, so it is listed before it.
+      css/components/landing-sections.css: { }
+      css/base/contrib-overrides.css: { }
   dependencies:
     - apex_theme/variables-regions
 
 layout:
   css:
     layout:
-      css/layout/apex-layout.css: { weight: -50 }
-      css/layout/apex-container-queries.css: { weight: -49 }
+      css/layout/apex-layout.css: { }
+      css/layout/apex-container-queries.css: { }
   dependencies:
     - apex_theme/variables-regions
 
 header:
   css:
     component:
-      css/components/header.css: { weight: 0 }
+      css/components/header.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -85,7 +88,7 @@ header:
 system-tabs:
   css:
     component:
-      css/components/system-tabs.css: { weight: 0 }
+      css/components/system-tabs.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -94,7 +97,7 @@ system-tabs:
 pager:
   css:
     component:
-      css/components/pager.css: { weight: 0 }
+      css/components/pager.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -103,7 +106,7 @@ pager:
 breadcrumb:
   css:
     component:
-      css/components/breadcrumb.css: { weight: 0 }
+      css/components/breadcrumb.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -112,7 +115,7 @@ breadcrumb:
 table:
   css:
     component:
-      css/components/table.css: { weight: 0 }
+      css/components/table.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -121,7 +124,7 @@ table:
 details:
   css:
     component:
-      css/components/details.css: { weight: 0 }
+      css/components/details.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -131,7 +134,7 @@ details:
 progress-bar:
   css:
     component:
-      css/components/progress-bar.css: { weight: 0 }
+      css/components/progress-bar.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -140,7 +143,7 @@ progress-bar:
 book-navigation:
   css:
     component:
-      css/components/book-navigation.css: { weight: 0 }
+      css/components/book-navigation.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -149,7 +152,7 @@ book-navigation:
 forum:
   css:
     component:
-      css/components/forum.css: { weight: 0 }
+      css/components/forum.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -158,7 +161,7 @@ forum:
 item-list:
   css:
     component:
-      css/components/item-list.css: { weight: 0 }
+      css/components/item-list.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -168,7 +171,7 @@ item-list:
 typography:
   css:
     component:
-      css/typography/apex-typography-base.css: { weight: -90 }
+      css/typography/apex-typography-base.css: { }
   dependencies:
     - apex_theme/variables
 
@@ -177,7 +180,7 @@ typography:
 action-links:
   css:
     component:
-      css/components/action-links.css: { weight: 0 }
+      css/components/action-links.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -186,7 +189,7 @@ action-links:
 maintenance-page:
   css:
     component:
-      css/pages/maintenance-page.css: { weight: 0 }
+      css/pages/maintenance-page.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -196,7 +199,7 @@ maintenance-page:
 messages:
   css:
     component:
-      css/components/messages.css: { weight: 0 }
+      css/components/messages.css: { }
   js:
     js/components/messages.js: {}
   dependencies:
@@ -213,12 +216,14 @@ messages:
 back-to-top-defaults:
   css:
     component:
-      css/components/back-to-top.css: { weight: 0 }
+      css/components/back-to-top.css: { }
+  dependencies:
+    - apex/layers
 
 search-result:
   css:
     component:
-      css/components/search-result.css: { weight: 0 }
+      css/components/search-result.css: { }
   dependencies:
     - apex_theme/variables-regions
 
@@ -229,3 +234,5 @@ core-dialog:
   css:
     component:
       css/components/core-dialog.css: {}
+  dependencies:
+    - apex/layers

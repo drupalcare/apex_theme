@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Kernel;
 
+use Drupal\Component\Serialization\Yaml;
+use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Every vertical's `<theme>.settings` object has a real config schema.
  *
- * Each vertical ships `config/install/apex_<vertical>.settings.yml` (six
+ * Each vertical ships `config/install/apex_<vertical>.settings.yml` (its
  * top-level keys) and needs a `config/schema/` declaring it: core has no
  * `*.settings` wildcard (getFallbackName() replaces only the last segment, so
  * determineType() returns `undefined`,
@@ -164,12 +166,24 @@ final class SubThemeSettingsSchemaTest extends SubThemeKernelTestBase {
     }
 
     // Control: "no offenders" reads identically on a run that inspected
-    // nothing. Twelve verticals ship six keys each (72); 60 leaves room.
-    $this->assertGreaterThanOrEqual(60, $checked, sprintf(
-      'Only %d shipped key(s) were checked and roughly 72 exist. The config '
-      . 'did not load, so a pass here describes this test rather than the '
-      . 'themes.',
+    // nothing. The expected count comes from the shipped files on disk, so it
+    // follows the verticals instead of a number that goes stale.
+    $expected = 0;
+    foreach (self::SUB_THEMES as $theme) {
+      $file = ApexThemePaths::requireSubThemes() . '/' . $theme . '/config/install/' . $theme . '.settings.yml';
+      $this->assertFileExists($file);
+      $shipped = Yaml::decode((string) file_get_contents($file)) ?? [];
+      $expected += count(array_filter(
+        array_keys($shipped),
+        static fn(mixed $key): bool => is_string($key) && !str_starts_with($key, '_'),
+      ));
+    }
+    $this->assertGreaterThan(0, $expected, 'No vertical ships any setting key.');
+    $this->assertSame($expected, $checked, sprintf(
+      '%d shipped key(s) were checked and %d exist on disk. The config did '
+      . 'not load, so a pass here describes this test rather than the themes.',
       $checked,
+      $expected,
     ));
 
     $this->assertSame([], $offenders, sprintf(

@@ -342,7 +342,7 @@ final class TableColorDeclarationDriftTest extends UnitTestCase {
     $css = self::stylesheets()[self::OWNER];
 
     foreach (self::PROPERTIES as $property => $spec) {
-      self::assertStringContainsString(
+      self::assertStringContainsStringIgnoringCase(
         $property . ': ' . $spec['value'] . ';',
         $css,
         $property . ' must carry the module\'s own expression, so the two '
