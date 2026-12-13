@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Drupal\Tests\apex_theme\ApexThemePaths;
 use Drupal\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\Group;
@@ -149,7 +150,7 @@ final class DeprecatedPageVariableDriftTest extends UnitTestCase {
   /**
    * Our template asks the same question core's does.
    */
-  #[\PHPUnit\Framework\Attributes\DataProvider('templatePairs')]
+  #[DataProvider('templatePairs')]
   public function testTheTemplateUsesCoresOwnCondition(string $ours, string $core): void {
     self::root();
     self::assertStringContainsString(

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\apex_theme\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Drupal\Tests\apex_theme\ApexThemePaths;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -109,7 +110,7 @@ final class ThemeFileClassImportsTest extends TestCase {
    * @param string $path
    *   Absolute path to a `.theme` file.
    */
-  #[\PHPUnit\Framework\Attributes\DataProvider('themeFileProvider')]
+  #[DataProvider('themeFileProvider')]
   public function testEveryBareClassIsImported(string $path): void {
     $source = (string) file_get_contents($path);
     $imported = $this->importedClasses($source);

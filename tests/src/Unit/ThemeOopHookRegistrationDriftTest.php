@@ -207,16 +207,27 @@ final class ThemeOopHookRegistrationDriftTest extends TestCase {
   }
 
   /**
-   * The scan reads the starter kit's `.theme` file, which ships a hook.
+   * The scan reads the starter kit, whose one hook lives on its hook class.
    *
-   * The glob once reached the themes directory's `*.theme` only, one level above the
-   * starter kit, so the one procedural hook the project ships was never read.
+   * The glob once reached the themes directory's `*.theme` only, one level
+   * above the starter kit, so the starter kit's hook was never read. Since the
+   * Drupal 12 update the starter kit ships that hook as
+   * `ApexThemeSubthemeHooks::themeSuggestionsBlockAlter()`, so its `.theme`
+   * file must be in the scan and carry no procedural hook, and the class must
+   * declare the hook (read from source: a generated sub-theme's namespace is
+   * not autoloaded here).
    */
   public function testTheScanReadsTheStarterKit(): void {
     $byTheme = self::proceduralHooksByTheme();
 
     self::assertArrayHasKey('apex_theme_subtheme', $byTheme, 'The starter kit .theme file is not in the scan.');
-    self::assertContains('theme_suggestions_block_alter', $byTheme['apex_theme_subtheme'], 'The starter kit ships a procedural block-suggestion hook; the scan did not find it.');
+    self::assertSame([], $byTheme['apex_theme_subtheme'], 'The starter kit .theme file implements a hook procedurally; it belongs on ApexThemeSubthemeHooks.');
+
+    $class = ApexThemePaths::starterKit() . '/src/Hook/ApexThemeSubthemeHooks.php';
+    self::assertFileExists($class, 'The starter kit hook class is missing.');
+    $source = (string) file_get_contents($class);
+    self::assertStringContainsString('namespace Drupal\\apex_theme_subtheme\\Hook;', $source, 'The starter kit hook class namespace does not match its path, so core never finds it.');
+    self::assertStringContainsString("#[Hook('theme_suggestions_block_alter')]", $source, 'The starter kit hook class does not declare its block-suggestion hook.');
   }
 
   /**
