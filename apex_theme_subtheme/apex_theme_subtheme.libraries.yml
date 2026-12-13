@@ -4,3 +4,7 @@ apex-subtheme-global:
       css/apex-subtheme-style.css: {}
   js:
     js/apex-subtheme-script.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
