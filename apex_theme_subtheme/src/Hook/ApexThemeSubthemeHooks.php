@@ -26,6 +26,7 @@ class ApexThemeSubthemeHooks {
     foreach ($suggestions as &$suggestion) {
       $suggestion = str_replace('apex_theme_', 'apex_theme_subtheme_', (string) $suggestion);
     }
+    unset($suggestion);
   }
 
 }
