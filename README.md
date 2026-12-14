@@ -95,7 +95,6 @@ after changing the map.
 - `apex:apex_social`
 - `apex:apex_back_to_top`
 - `apex:apex_block`
-- `drupal:search`
 <!-- /APEX-DERIVED -->
 
 
