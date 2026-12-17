@@ -51,7 +51,7 @@ final class TableColorDeclarationDriftTest extends UnitTestCase {
   private const PROPERTIES = [
     '--apex-table-header-bg' => [
       'value' => 'color-mix(in srgb, var(--r-background, Canvas), '
-        . 'var(--r-border, CanvasText) 12%)',
+      . 'var(--r-border, CanvasText) 12%)',
       'consumers' => ['base/apex-base.css', 'components/table.css'],
     ],
     '--apex-table-bg-odd' => [
@@ -60,12 +60,12 @@ final class TableColorDeclarationDriftTest extends UnitTestCase {
     ],
     '--apex-table-bg-even' => [
       'value' => 'color-mix(in srgb, var(--r-background, Canvas) 95%, '
-        . 'var(--r-text, CanvasText) 5%)',
+      . 'var(--r-text, CanvasText) 5%)',
       'consumers' => ['components/table.css'],
     ],
     '--apex-table-bg-hover' => [
       'value' => 'color-mix(in srgb, var(--r-background, Canvas), '
-        . 'var(--r-link, Highlight) 8%)',
+      . 'var(--r-link, Highlight) 8%)',
       'consumers' => ['components/table.css'],
     ],
   ];
