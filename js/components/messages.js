@@ -12,7 +12,7 @@
  * @requires core/once
  */
 
-(function (Drupal, drupalSettings, once) {
+(function apexMessagesScript(Drupal, drupalSettings, once) {
   // Ensure namespace exists
   Drupal.apex = Drupal.apex || {};
 
@@ -300,7 +300,7 @@
       const messages = once('apex-messages', CONFIG.selectors.message, context);
 
       // Process each message
-      messages.forEach(function (message) {
+      messages.forEach(function closeEachMessage(message) {
         closeMessage(message);
       });
 
@@ -309,32 +309,34 @@
       // users would have to Tab back to the failed field. Only errors move
       // focus; a status message must not. `tabindex="-1"` makes the region
       // focusable without adding it to the tab order.
-      once('apex-message-focus', 'body', context).forEach(function () {
-        const firstError = document.querySelector(
-          '[data-drupal-messages] .messages--error, .messages--error',
-        );
+      once('apex-message-focus', 'body', context).forEach(
+        function focusFirstError() {
+          const firstError = document.querySelector(
+            '[data-drupal-messages] .messages--error, .messages--error',
+          );
 
-        if (!firstError) {
-          return;
-        }
+          if (!firstError) {
+            return;
+          }
 
-        // Only when a form actually failed: an error message can also be a
-        // PHP notice on a page nothing was submitted on. A failed validation
-        // always marks its fields, so an invalid control is the signal.
-        const invalid = document.querySelector(
-          '[aria-invalid="true"], .form-item--error, .error[data-drupal-selector]',
-        );
+          // Only when a form actually failed: an error message can also be a
+          // PHP notice on a page nothing was submitted on. A failed validation
+          // always marks its fields, so an invalid control is the signal.
+          const invalid = document.querySelector(
+            '[aria-invalid="true"], .form-item--error, .error[data-drupal-selector]',
+          );
 
-        if (!invalid) {
-          return;
-        }
+          if (!invalid) {
+            return;
+          }
 
-        if (!firstError.hasAttribute('tabindex')) {
-          firstError.setAttribute('tabindex', '-1');
-        }
+          if (!firstError.hasAttribute('tabindex')) {
+            firstError.setAttribute('tabindex', '-1');
+          }
 
-        firstError.focus({ preventScroll: false });
-      });
+          firstError.focus({ preventScroll: false });
+        },
+      );
 
       // Log initialization in development mode
       if (settings.apex_theme && settings.apex_theme.debug) {
@@ -357,7 +359,7 @@
           : [];
 
         // Clean up each message
-        messages.forEach(function (message) {
+        messages.forEach(function cleanupEachMessage(message) {
           if (initializedMessages.has(message)) {
             cleanupMessage(message);
 
@@ -436,7 +438,7 @@
       let count = 0;
       try {
         const messages = document.querySelectorAll(CONFIG.selectors.message);
-        messages.forEach(function (message) {
+        messages.forEach(function closeAndCountMessage(message) {
           if (Drupal.apex.messages.close(message)) {
             count++;
           }
