@@ -91,9 +91,11 @@
 
       return closeBtnWrapper;
     } catch (error) {
+      /* eslint-disable no-console */
       if (window.console && console.error) {
         console.error('APEX Theme: Failed to create close button', error);
       }
+      /* eslint-enable no-console */
       return null;
     }
   };
@@ -161,9 +163,11 @@
         }
       }, CONFIG.animation.removeDelay);
     } catch (error) {
+      /* eslint-disable no-console */
       if (window.console && console.error) {
         console.error('APEX Theme: Error closing message', error);
       }
+      /* eslint-enable no-console */
     }
   };
 
@@ -275,12 +279,14 @@
       });
       message.dispatchEvent(initEvent);
     } catch (error) {
+      /* eslint-disable no-console */
       if (window.console && console.error) {
         console.error(
           'APEX Theme: Failed to initialize message close button',
           error,
         );
       }
+      /* eslint-enable no-console */
     }
   };
 
@@ -340,9 +346,11 @@
 
       // Log initialization in development mode
       if (settings.apex_theme && settings.apex_theme.debug) {
+        /* eslint-disable no-console */
         if (messages.length > 0 && window.console && console.log) {
           console.log(`APEX Theme: Initialized ${messages.length} message(s)`);
         }
+        /* eslint-enable no-console */
       }
     },
 
@@ -384,9 +392,11 @@
           settings.apex_theme.debug &&
           messages.length > 0
         ) {
+          /* eslint-disable no-console */
           if (window.console && console.log) {
             console.log(`APEX Theme: Cleaned up ${messages.length} message(s)`);
           }
+          /* eslint-enable no-console */
         }
       }
     },
@@ -422,9 +432,11 @@
         }
         return false;
       } catch (error) {
+        /* eslint-disable no-console */
         if (window.console && console.error) {
           console.error('APEX Theme: Failed to close message', error);
         }
+        /* eslint-enable no-console */
         return false;
       }
     },
@@ -444,9 +456,11 @@
           }
         });
       } catch (error) {
+        /* eslint-disable no-console */
         if (window.console && console.error) {
           console.error('APEX Theme: Failed to close all messages', error);
         }
+        /* eslint-enable no-console */
       }
       return count;
     },
