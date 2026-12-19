@@ -31,11 +31,11 @@
 {{ attach_library(apex_msg_dark_library) }}
 {% endif %}
 {% endif %}
-{% set _wrapper_attr = attributes is defined ? attributes : create_attribute() %}
+{% set wrapper_attr = attributes is defined ? attributes : create_attribute() %}
 {% if apex_toast_enabled is defined and apex_toast_enabled %}
-  {% set _wrapper_attr = _wrapper_attr.addClass('visually-hidden') %}
+  {% set wrapper_attr = wrapper_attr.addClass('visually-hidden') %}
 {% endif %}
-<div{{ _wrapper_attr.addClass('messages-list') }} data-drupal-messages>
+<div{{ wrapper_attr.addClass('messages-list') }} data-drupal-messages>
   <div class="messages__wrapper layout-container">
     {% for type, messages in message_list %}
       {%
