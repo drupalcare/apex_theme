@@ -54,7 +54,7 @@ final class DeprecatedPageVariableDriftTest extends UnitTestCase {
       'taxonomy term' => [
         'themes/apex_theme/templates/content/taxonomy-term.html.twig',
         self::coreDir()
-        . '/themes/stable9/templates/content/taxonomy-term.html.twig',
+          . '/themes/stable9/templates/content/taxonomy-term.html.twig',
       ],
     ];
   }
