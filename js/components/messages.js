@@ -26,7 +26,7 @@
   /**
    * Configuration constants for message behavior.
    *
-   * @const {Object}
+   * @constant {Object}
    */
   const CONFIG = {
     selectors: {
