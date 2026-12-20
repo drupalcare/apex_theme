@@ -499,6 +499,18 @@
     --apex-scroll-offset: 0px;
 
     /**
+   * Admin bar offset: the height of a fixed admin bar at the top of the
+   * window (core Toolbar, core Navigation's top bar, or Gin's versions).
+   *
+   * Zero for everyone without one. `apex_style` owns the number: its
+   * admin-offset.js measures the bar and writes it inline on <html>, only for
+   * users who have Toolbar or Navigation, and the sticky navigation and the
+   * sticky header stick at this value. Declared here so their CSS needs no
+   * `var()` fallback (rule 34).
+   */
+    --apex-offset-top: 0px;
+
+    /**
    * Interactive minimum size: WCAG 2.5.5 (AAA), 44x44 CSS pixels. Applied
    * per component via `min-block-size` (and `min-inline-size` on narrow
    * controls) under `.apex-has-touch`; admins opt in on every device via
