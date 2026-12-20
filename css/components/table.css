@@ -26,12 +26,11 @@
  */
 
 @layer apex.tokens {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-/* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
+  /* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
    Order). Defaults go in apex.tokens so a module can outrank them: the ladder
    puts apex.tokens below apex.components, so any module rule wins on layer
    alone. Styling goes in apex.theme below. apex_table declares all six
@@ -41,59 +40,56 @@
    Scoped to .apex-table-all rather than :root because only the rules in this
    file read these six. Custom properties inherit, so th/td/tfoot/tr receive
    them from here. */
-.apex-table-all {
-  /* Table spacing - fluid tokens from apex-tokens.css */
-  --apex-table-padding-block: var(--apex-space-xs);
-  --apex-table-padding-inline: var(--apex-space-s);
-  --apex-table-border-width: var(--apex-border-thin);
+  .apex-table-all {
+    /* Table spacing - fluid tokens from apex-tokens.css */
+    --apex-table-padding-block: var(--apex-space-xs);
+    --apex-table-padding-inline: var(--apex-space-s);
+    --apex-table-border-width: var(--apex-border-thin);
 
-  /* Table typography - fluid type scale token */
-  --apex-table-font-size: var(--apex-text-xs);
-  --apex-table-header-font-weight: var(--apex-font-semibold);
+    /* Table typography - fluid type scale token */
+    --apex-table-font-size: var(--apex-text-xs);
+    --apex-table-header-font-weight: var(--apex-font-semibold);
 
-  /* Table transitions - duration/easing tokens */
-  --apex-table-transition: var(--apex-duration-fast) var(--apex-ease-in-out);
-}
+    /* Table transitions - duration/easing tokens */
+    --apex-table-transition: var(--apex-duration-fast) var(--apex-ease-in-out);
+  }
 
-/* The narrow-viewport values are the same DEFAULT at another size, so they
+  /* The narrow-viewport values are the same DEFAULT at another size, so they
    belong in the same layer as the default -- not in apex.components, where
    they would have outranked a module override below 48rem only. */
-@media (max-width: 47.99875rem) {
-  .apex-table-all {
-    --apex-table-padding-block: var(--apex-space-2xs);
-    --apex-table-padding-inline: var(--apex-space-xs);
-    --apex-table-font-size: var(--apex-text-2xs);
+  @media (max-width: 47.99875rem) {
+    .apex-table-all {
+      --apex-table-padding-block: var(--apex-space-2xs);
+      --apex-table-padding-inline: var(--apex-space-xs);
+      --apex-table-font-size: var(--apex-text-2xs);
+    }
   }
 }
 
-}
-
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Table Wrapper (responsive)
    ========================================================================== */
 
-.apex-table__wrapper {
-  display: flow-root;
-  margin-block-end: var(--apex-space-m);
-}
+  .apex-table__wrapper {
+    display: flow-root;
+    margin-block-end: var(--apex-space-m);
+  }
 
-.apex-table__wrapper--scroll:not(.wrapper-sticky) {
-  overflow-x: auto;
-}
+  .apex-table__wrapper--scroll:not(.wrapper-sticky) {
+    overflow-x: auto;
+  }
 
-/* Sticky safety - :has() covers system tables where sticky-header is on <table> */
-.apex-table__wrapper--scroll:has(.sticky-header) {
-  overflow-x: visible;
-}
+  /* Sticky safety - :has() covers system tables where sticky-header is on <table> */
+  .apex-table__wrapper--scroll:has(.sticky-header) {
+    overflow-x: visible;
+  }
 
-/**
+  /**
  * Narrow screens: scrolling wins over the sticky exemption.
  *
  * The rule above switches `overflow-x` back to `visible` whenever the wrapper
@@ -109,252 +105,250 @@
  * the view's "sticky" flag. The `:has(.sticky-header)` exemption still fires
  * for genuinely sticky system and content tables.
  */
-@media (max-width: 63.9988rem) {
-  /* Both selectors are needed; the second does the work. The exemption above
+  @media (max-width: 63.9988rem) {
+    /* Both selectors are needed; the second does the work. The exemption above
      is `.apex-table__wrapper--scroll:has(.sticky-header)` at (0,2,0), which a
      plain `.apex-table__wrapper--scroll` at (0,1,0) loses to. Repeating the
      `:has()` selector matches its specificity, so source order decides. */
-  .apex-table__wrapper--scroll,
-  .apex-table__wrapper--scroll:has(.sticky-header) {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    .apex-table__wrapper--scroll,
+    .apex-table__wrapper--scroll:has(.sticky-header) {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   }
-}
 
+  .apex-responsive {
+    display: block;
+    inline-size: 100%;
+  }
 
-.apex-responsive {
-  display: block;
-  inline-size: 100%;
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Table Base Styles
    ========================================================================== */
 
-.apex-table-all {
-  inline-size: 100%;
-  border-collapse: collapse;
-  border-spacing: 0;
-  font-size: var(--apex-table-font-size);
-  color: var(--r-text);
-  background-color: var(--r-background);
-}
+  .apex-table-all {
+    inline-size: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: var(--apex-table-font-size);
+    color: var(--r-text);
+    background-color: var(--r-background);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Table Header
    ========================================================================== */
 
-.apex-table-all th,
-.apex-table-all td {
-  overflow-wrap: break-word;
-}
+  .apex-table-all th,
+  .apex-table-all td {
+    overflow-wrap: break-word;
+  }
 
-.apex-table-all th {
-  padding-block: var(--apex-table-padding-block);
-  padding-inline: var(--apex-table-padding-inline);
-  font-weight: var(--apex-table-header-font-weight);
-  text-align: start;
-  color: var(--r-text);
-  background-color: var(--apex-table-header-bg);
-  border-block-end: var(--apex-border-medium) solid var(--r-border);
-}
+  .apex-table-all th {
+    padding-block: var(--apex-table-padding-block);
+    padding-inline: var(--apex-table-padding-inline);
+    font-weight: var(--apex-table-header-font-weight);
+    text-align: start;
+    color: var(--r-text);
+    background-color: var(--apex-table-header-bg);
+    border-block-end: var(--apex-border-medium) solid var(--r-border);
+  }
 
-/* Sortable header links */
-.apex-table-all th a {
-  color: var(--r-text);
-  text-decoration: none;
-}
+  /* Sortable header links */
+  .apex-table-all th a {
+    color: var(--r-text);
+    text-decoration: none;
+  }
 
-.apex-table-all th a:hover {
-  text-decoration: underline;
-}
+  .apex-table-all th a:hover {
+    text-decoration: underline;
+  }
 
-.apex-table-all th.is-active {
-  background-color: var(--r-menu-background-hover);
-}
+  .apex-table-all th.is-active {
+    background-color: var(--r-menu-background-hover);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Table Body
    ========================================================================== */
 
-.apex-table-all td {
-  padding-block: var(--apex-table-padding-block);
-  padding-inline: var(--apex-table-padding-inline);
-  border-block-end: var(--apex-table-border-width) solid var(--r-border);
-  vertical-align: top;
-}
+  .apex-table-all td {
+    padding-block: var(--apex-table-padding-block);
+    padding-inline: var(--apex-table-padding-inline);
+    border-block-end: var(--apex-table-border-width) solid var(--r-border);
+    vertical-align: top;
+  }
 
-/* Row striping - :nth-child works for all table types.
+  /* Row striping - :nth-child works for all table types.
 
    No inline fallbacks: all three colors are declared once in `apex-base.css`
    under `@layer apex.tokens` on `:where(.apex-page)`, which is always loaded,
    while this file is lazy-attached (views-view-table.html.twig:39,
    dataset/table.html.twig:46). */
-.apex-table-all tr:nth-child(odd) {
-  background-color: var(--apex-table-bg-odd);
-}
+  .apex-table-all tr:nth-child(odd) {
+    background-color: var(--apex-table-bg-odd);
+  }
 
-.apex-table-all tr:nth-child(even) {
-  background-color: var(--apex-table-bg-even);
-}
+  .apex-table-all tr:nth-child(even) {
+    background-color: var(--apex-table-bg-even);
+  }
 
-/* Row hover */
-.apex-table-all tr:hover {
-  background-color: var(--apex-table-bg-hover);
-  transition: background-color var(--apex-table-transition);
-}
+  /* Row hover */
+  .apex-table-all tr:hover {
+    background-color: var(--apex-table-bg-hover);
+    transition: background-color var(--apex-table-transition);
+  }
 
-/* Empty message */
-.apex-table-all td.empty {
-  padding-block: var(--apex-space-l);
-  text-align: center;
-  color: var(--r-text);
-  font-style: italic;
-}
+  /* Empty message */
+  .apex-table-all td.empty {
+    padding-block: var(--apex-space-l);
+    text-align: center;
+    color: var(--r-text);
+    font-style: italic;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Table Footer
    ========================================================================== */
 
-.apex-table-all tfoot td,
-.apex-table-all tfoot th {
-  padding-block: var(--apex-table-padding-block);
-  padding-inline: var(--apex-table-padding-inline);
-  font-weight: var(--apex-table-header-font-weight);
-  border-block-start: var(--apex-border-medium) solid var(--r-border);
-  background-color: var(--r-background);
-}
+  .apex-table-all tfoot td,
+  .apex-table-all tfoot th {
+    padding-block: var(--apex-table-padding-block);
+    padding-inline: var(--apex-table-padding-inline);
+    font-weight: var(--apex-table-header-font-weight);
+    border-block-start: var(--apex-border-medium) solid var(--r-border);
+    background-color: var(--r-background);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Focus States
    ========================================================================== */
 
-.apex-table-all a:focus {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-table-all a:focus {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Form Elements in Table Cells
    ========================================================================== */
 
-.apex-table-all td .form-type-radio,
-.apex-table-all td .form-type-checkbox {
-  margin: 0;
-}
+  .apex-table-all td .form-type-radio,
+  .apex-table-all td .form-type-checkbox {
+    margin: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Priority Column Hiding (Drupal tableresponsive)
    ========================================================================== */
 
-.apex-table-all th.hide-empty-column,
-.apex-table-all td.hide-empty-column,
-.apex-table-all th.priority-low,
-.apex-table-all th.priority-medium,
-.apex-table-all td.priority-low,
-.apex-table-all td.priority-medium {
-  display: none;
-}
-
-@media (min-width: 36rem) {
-  .apex-table-all th.priority-medium,
-  .apex-table-all td.priority-medium {
-    display: table-cell;
-  }
-}
-
-@media (min-width: 62rem) {
+  .apex-table-all th.hide-empty-column,
+  .apex-table-all td.hide-empty-column,
   .apex-table-all th.priority-low,
-  .apex-table-all td.priority-low {
-    display: table-cell;
+  .apex-table-all th.priority-medium,
+  .apex-table-all td.priority-low,
+  .apex-table-all td.priority-medium {
+    display: none;
   }
-}
 
-/* ==========================================================================
+  @media (min-width: 36rem) {
+    .apex-table-all th.priority-medium,
+    .apex-table-all td.priority-medium {
+      display: table-cell;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .apex-table-all th.priority-low,
+    .apex-table-all td.priority-low {
+      display: table-cell;
+    }
+  }
+
+  /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Container Query - Responsive White-Space
    ========================================================================== */
 
-@container apex-region (min-width: 36rem) {
-  .apex-table-all th {
-    white-space: nowrap;
+  @container apex-region (min-width: 36rem) {
+    .apex-table-all th {
+      white-space: nowrap;
+    }
   }
-}
 
-@container apex-region (max-width: 35.99875rem) {
-  .apex-table-all th {
-    white-space: normal;
+  @container apex-region (max-width: 35.99875rem) {
+    .apex-table-all th {
+      white-space: normal;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    High Contrast Mode
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-table-all,
-  .apex-table-all th,
-  .apex-table-all td {
-    border-width: var(--apex-border-medium);
+  @media (prefers-contrast: more) {
+    .apex-table-all,
+    .apex-table-all th,
+    .apex-table-all td {
+      border-width: var(--apex-border-medium);
+    }
+
+    .apex-table-all a:focus {
+      outline-width: var(--apex-border-thick);
+    }
   }
 
-  .apex-table-all a:focus {
-    outline-width: var(--apex-border-thick);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-table-all tr {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-table-all tr {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Forced Colors (Windows High Contrast)
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-table-all {
-    border-color: CanvasText;
-    forced-color-adjust: none;
+  @media (forced-colors: active) {
+    .apex-table-all {
+      border-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .apex-table-all th,
+    .apex-table-all td {
+      border-color: CanvasText;
+      color: CanvasText;
+      background: Canvas;
+    }
+
+    .apex-table-all tr:hover {
+      background: Highlight;
+      color: HighlightText;
+    }
   }
 
-  .apex-table-all th,
-  .apex-table-all td {
-    border-color: CanvasText;
-    color: CanvasText;
-    background: Canvas;
-  }
-
-  .apex-table-all tr:hover {
-    background: Highlight;
-    color: HighlightText;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  .apex-table__wrapper {
-    overflow: visible;
-  }
+  @media print {
+    .apex-table__wrapper {
+      overflow: visible;
+    }
 
-  .apex-table-all {
-    font-size: var(--apex-text-xs);
-  }
+    .apex-table-all {
+      font-size: var(--apex-text-xs);
+    }
 
-  .apex-table-all tr:hover {
-    background-color: inherit;
+    .apex-table-all tr:hover {
+      background-color: inherit;
+    }
   }
-}
 } /* end @layer apex.theme */

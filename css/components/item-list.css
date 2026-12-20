@@ -31,182 +31,179 @@
  */
 
 @layer apex.tokens {
-/* Declared on the component, never on :root: only the .apex-item-list rules
+  /* Declared on the component, never on :root: only the .apex-item-list rules
    in this file read them. Custom properties inherit, so the children receive
    them. */
-.apex-item-list {
-  /* Item list spacing - fluid tokens from apex-tokens.css */
-  --apex-item-list-gap: var(--apex-space-2xs);
-  --apex-item-list-indent: var(--apex-space-m);
+  .apex-item-list {
+    /* Item list spacing - fluid tokens from apex-tokens.css */
+    --apex-item-list-gap: var(--apex-space-2xs);
+    --apex-item-list-indent: var(--apex-space-m);
 
-  /* Item list typography - fluid type scale token */
-  --apex-item-list-title-size: var(--apex-text-base);
+    /* Item list typography - fluid type scale token */
+    --apex-item-list-title-size: var(--apex-text-base);
 
-  /* Item list transitions - duration/easing tokens */
-  --apex-item-list-transition: var(--apex-transition);
-}
+    /* Item list transitions - duration/easing tokens */
+    --apex-item-list-transition: var(--apex-transition);
+  }
 }
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Item List Container
    ========================================================================== */
 
-.apex-item-list {
-  margin-block-end: var(--apex-space-m);
-}
+  .apex-item-list {
+    margin-block-end: var(--apex-space-m);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Item List Title
    ========================================================================== */
 
-.apex-item-list__title {
-  margin: 0 0 var(--apex-space-xs);
-  font-size: var(--apex-item-list-title-size);
-  font-weight: var(--apex-font-semibold);
-  color: var(--r-text);
-}
+  .apex-item-list__title {
+    margin: 0 0 var(--apex-space-xs);
+    font-size: var(--apex-item-list-title-size);
+    font-weight: var(--apex-font-semibold);
+    color: var(--r-text);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Item List (ul/ol)
    ========================================================================== */
 
-.apex-item-list ul,
-.apex-item-list ol {
-  padding-inline-start: var(--apex-item-list-indent);
-  margin: 0;
-  color: var(--r-text);
-}
+  .apex-item-list ul,
+  .apex-item-list ol {
+    padding-inline-start: var(--apex-item-list-indent);
+    margin: 0;
+    color: var(--r-text);
+  }
 
-.apex-item-list li {
-  margin-block-end: var(--apex-item-list-gap);
-  line-height: var(--apex-leading-normal);
-}
+  .apex-item-list li {
+    margin-block-end: var(--apex-item-list-gap);
+    line-height: var(--apex-leading-normal);
+  }
 
-.apex-item-list li:last-child {
-  margin-block-end: 0;
-}
+  .apex-item-list li:last-child {
+    margin-block-end: 0;
+  }
 
-/* Nested lists */
-.apex-item-list ul ul,
-.apex-item-list ul ol,
-.apex-item-list ol ul,
-.apex-item-list ol ol {
-  margin-block-start: var(--apex-item-list-gap);
-}
+  /* Nested lists */
+  .apex-item-list ul ul,
+  .apex-item-list ul ol,
+  .apex-item-list ol ul,
+  .apex-item-list ol ol {
+    margin-block-start: var(--apex-item-list-gap);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Item List Links
    ========================================================================== */
 
-.apex-item-list a {
-  color: var(--r-menu-text);
-  text-decoration: none;
-  transition: color var(--apex-item-list-transition);
-}
+  .apex-item-list a {
+    color: var(--r-menu-text);
+    text-decoration: none;
+    transition: color var(--apex-item-list-transition);
+  }
 
-.apex-item-list a:hover {
-  color: var(--r-menu-text-hover);
-  text-decoration: underline;
-}
+  .apex-item-list a:hover {
+    color: var(--r-menu-text-hover);
+    text-decoration: underline;
+  }
 
-.apex-item-list a:focus {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-item-list a:focus {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Inline Item List
    ========================================================================== */
 
-.apex-item-list--inline ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--apex-space-2xs) var(--apex-space-s);
-  padding: 0;
-  list-style: none;
-}
+  .apex-item-list--inline ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--apex-space-2xs) var(--apex-space-s);
+    padding: 0;
+    list-style: none;
+  }
 
-.apex-item-list--inline li {
-  margin: 0;
-}
+  .apex-item-list--inline li {
+    margin: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Comma-separated Item List
    ========================================================================== */
 
-.apex-item-list--comma ul {
-  display: inline;
-  padding: 0;
-  list-style: none;
-}
+  .apex-item-list--comma ul {
+    display: inline;
+    padding: 0;
+    list-style: none;
+  }
 
-.apex-item-list--comma li {
-  display: inline;
-  margin: 0;
-}
+  .apex-item-list--comma li {
+    display: inline;
+    margin: 0;
+  }
 
-.apex-item-list--comma li:not(:last-child)::after {
-  content: ", ";
-}
+  .apex-item-list--comma li:not(:last-child)::after {
+    content: ", ";
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Empty Item List
    ========================================================================== */
 
-.apex-item-list--empty {
-  padding: var(--apex-space-s);
-  text-align: center;
-  color: var(--r-text);
-  opacity: var(--apex-opacity-secondary);
-  font-style: italic;
-}
+  .apex-item-list--empty {
+    padding: var(--apex-space-s);
+    text-align: center;
+    color: var(--r-text);
+    opacity: var(--apex-opacity-secondary);
+    font-style: italic;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    High Contrast Mode
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-item-list a:focus {
-    outline-width: var(--apex-border-thick);
+  @media (prefers-contrast: more) {
+    .apex-item-list a:focus {
+      outline-width: var(--apex-border-thick);
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-item-list a:focus {
-    outline-color: Highlight;
+  @media (forced-colors: active) {
+    .apex-item-list a:focus {
+      outline-color: Highlight;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-item-list a {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-item-list a {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  .apex-item-list a {
-    color: inherit;
-    text-decoration: underline;
+  @media print {
+    .apex-item-list a {
+      color: inherit;
+      text-decoration: underline;
+    }
   }
-}
-
 } /* end @layer apex.theme */

@@ -27,8 +27,7 @@
  */
 
 @layer apex.tokens {
-
-/* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
+  /* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
    Order). Defaults go in apex.tokens so a module can outrank them: the ladder
    puts apex.tokens below apex.components, so any module rule wins on layer
    alone. Styling goes in apex.theme below.
@@ -36,265 +35,261 @@
    Scoped to .tabs (the tab list core renders) rather than :root because
    only the rules in this file read these; every reader is one of its links
    or items. Custom properties inherit, so the children receive them. */
-.tabs {
-  /* Tab spacing - fluid tokens from apex-tokens.css */
-  --apex-tabs-gap: var(--apex-space-3xs);
-  --apex-tabs-padding-block: var(--apex-space-3xs);
-  --apex-tabs-padding-inline: var(--apex-space-s);
-  --apex-tabs-border-radius: var(--apex-radius-md);
+  .tabs {
+    /* Tab spacing - fluid tokens from apex-tokens.css */
+    --apex-tabs-gap: var(--apex-space-3xs);
+    --apex-tabs-padding-block: var(--apex-space-3xs);
+    --apex-tabs-padding-inline: var(--apex-space-s);
+    --apex-tabs-border-radius: var(--apex-radius-md);
 
-  /* Tab typography - fluid type scale token */
-  --apex-tabs-font-size: var(--apex-text-xs);
-  --apex-tabs-font-weight: var(--apex-font-medium);
+    /* Tab typography - fluid type scale token */
+    --apex-tabs-font-size: var(--apex-text-xs);
+    --apex-tabs-font-weight: var(--apex-font-medium);
 
-  /* Tab transitions - duration/easing tokens */
-  --apex-tabs-transition: var(--apex-transition);
-}
-
+    /* Tab transitions - duration/easing tokens */
+    --apex-tabs-transition: var(--apex-transition);
+  }
 }
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Primary Tabs Container
    ========================================================================== */
 
-.tabs.primary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--apex-tabs-gap);
-  padding: 0;
-  margin: var(--apex-space-s) auto;
-  list-style: none;
-  border-block-end: var(--apex-border-thin) solid var(--r-border);
-  padding-block-end: var(--apex-tabs-gap);
-}
+  .tabs.primary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--apex-tabs-gap);
+    padding: 0;
+    margin: var(--apex-space-s) auto;
+    list-style: none;
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+    padding-block-end: var(--apex-tabs-gap);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Tab Item Base Styles
    ========================================================================== */
 
-.tabs.primary > li {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  margin: 0;
-  padding: 0;
-}
+  .tabs.primary > li {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    margin: 0;
+    padding: 0;
+  }
 
-.tabs.primary > li.task-local {
-  flex-shrink: 0;
-}
+  .tabs.primary > li.task-local {
+    flex-shrink: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Tab Link Base Styles
    ========================================================================== */
 
-.tabs.primary > li > a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--apex-space-2xs);
-  padding-block: var(--apex-tabs-padding-block);
-  padding-inline: var(--apex-tabs-padding-inline);
-  font-size: var(--apex-tabs-font-size);
-  font-weight: var(--apex-tabs-font-weight);
-  color: var(--r-menu-text);
-  text-decoration: none;
-  background-color: var(--r-menu-background);
-  border: var(--apex-border-thin) solid transparent;
-  border-radius: var(--apex-tabs-border-radius);
-  transition:
-    color var(--apex-tabs-transition),
-    background-color var(--apex-tabs-transition),
-    border-color var(--apex-tabs-transition),
-    box-shadow var(--apex-tabs-transition);
-}
+  .tabs.primary > li > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--apex-space-2xs);
+    padding-block: var(--apex-tabs-padding-block);
+    padding-inline: var(--apex-tabs-padding-inline);
+    font-size: var(--apex-tabs-font-size);
+    font-weight: var(--apex-tabs-font-weight);
+    color: var(--r-menu-text);
+    text-decoration: none;
+    background-color: var(--r-menu-background);
+    border: var(--apex-border-thin) solid transparent;
+    border-radius: var(--apex-tabs-border-radius);
+    transition:
+      color var(--apex-tabs-transition),
+      background-color var(--apex-tabs-transition),
+      border-color var(--apex-tabs-transition),
+      box-shadow var(--apex-tabs-transition);
+  }
 
-/* Hover state */
-.tabs.primary > li > a:hover {
-  color: var(--r-menu-text-hover);
-  background-color: var(--r-menu-background-hover);
-  border-color: var(--r-border);
-}
+  /* Hover state */
+  .tabs.primary > li > a:hover {
+    color: var(--r-menu-text-hover);
+    background-color: var(--r-menu-background-hover);
+    border-color: var(--r-border);
+  }
 
-/* Focus state */
-.tabs.primary > li > a:focus {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  /* Focus state */
+  .tabs.primary > li > a:focus {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-/* Active state - uses button colors to stand out */
-.tabs.primary > li.is-active > a {
-  color: var(--r-button-text);
-  background-color: var(--r-button-background);
-  border-color: var(--r-border);
-}
+  /* Active state - uses button colors to stand out */
+  .tabs.primary > li.is-active > a {
+    color: var(--r-button-text);
+    background-color: var(--r-button-background);
+    border-color: var(--r-border);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Tab Icons (for color-coded tabs feature)
    ========================================================================== */
 
-.tabs.primary .apex-style-tabs__icon {
-  display: none;
-  inline-size: 1rem;
-  block-size: 1rem;
-  flex-shrink: 0;
-}
+  .tabs.primary .apex-style-tabs__icon {
+    display: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex-shrink: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Secondary Tabs
    ========================================================================== */
 
-.tabs.secondary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--apex-tabs-gap);
-  padding: 0;
-  margin: 0 0 var(--apex-space-s);
-  list-style: none;
-}
-
-.tabs.secondary > li > a {
-  display: inline-flex;
-  align-items: center;
-  padding-block: var(--apex-px6);
-  padding-inline: var(--apex-px12);
-  font-size: var(--apex-text-2xs);
-  font-weight: var(--apex-tabs-font-weight);
-  color: var(--r-menu-text);
-  text-decoration: none;
-  background-color: transparent;
-  border-radius: var(--apex-tabs-border-radius);
-  transition:
-    color var(--apex-tabs-transition),
-    background-color var(--apex-tabs-transition);
-}
-
-.tabs.secondary > li > a:hover {
-  color: var(--r-menu-text-hover);
-  background-color: var(--r-menu-background-hover);
-}
-
-.tabs.secondary > li.is-active > a {
-  color: var(--r-button-text);
-  background-color: var(--r-button-background);
-}
-
-
-/* ==========================================================================
-   Responsive Adjustments
-   ========================================================================== */
-
-@media (max-width: 47.99875rem) {
-  .tabs.primary {
-    flex-direction: column;
-    gap: var(--apex-px2);
-  }
-
-  .tabs.primary > li {
-    inline-size: 100%;
-  }
-
-  .tabs.primary > li > a {
-    inline-size: 100%;
-    justify-content: flex-start;
-    border-radius: var(--apex-radius-md);
-  }
-
   .tabs.secondary {
-    flex-direction: column;
-    gap: var(--apex-px2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--apex-tabs-gap);
+    padding: 0;
+    margin: 0 0 var(--apex-space-s);
+    list-style: none;
   }
 
   .tabs.secondary > li > a {
-    inline-size: 100%;
-  }
-}
-
-/* ==========================================================================
-   Container Query - Responsive White-Space
-   ========================================================================== */
-
-@container apex-region (min-width: 36rem) {
-  .tabs.primary > li > a {
-    white-space: nowrap;
-  }
-}
-
-@container apex-region (max-width: 35.99875rem) {
-  .tabs.primary > li > a {
-    white-space: normal;
-  }
-}
-
-/* ==========================================================================
-   High Contrast Mode
-   ========================================================================== */
-
-@media (prefers-contrast: more) {
-  .tabs.primary > li > a {
-    border: var(--apex-border-medium) solid currentcolor;
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--apex-px6);
+    padding-inline: var(--apex-px12);
+    font-size: var(--apex-text-2xs);
+    font-weight: var(--apex-tabs-font-weight);
+    color: var(--r-menu-text);
+    text-decoration: none;
+    background-color: transparent;
+    border-radius: var(--apex-tabs-border-radius);
+    transition:
+      color var(--apex-tabs-transition),
+      background-color var(--apex-tabs-transition);
   }
 
-  .tabs.primary > li > a:focus {
-    outline-width: var(--apex-border-thick);
-  }
-}
-
-/* ==========================================================================
-   Accessibility: Forced Colors
-   ========================================================================== */
-
-@media (forced-colors: active) {
-  .tabs.primary {
-    border-color: CanvasText;
-  }
-
-  .tabs.primary > li > a {
-    border-color: CanvasText;
-  }
-
-  .tabs.primary > li.is-active > a {
-    background: Highlight;
-    color: HighlightText;
-    border-color: Highlight;
-  }
-
-  .tabs.primary > li > a:focus {
-    outline-color: Highlight;
+  .tabs.secondary > li > a:hover {
+    color: var(--r-menu-text-hover);
+    background-color: var(--r-menu-background-hover);
   }
 
   .tabs.secondary > li.is-active > a {
-    background: Highlight;
-    color: HighlightText;
+    color: var(--r-button-text);
+    background-color: var(--r-button-background);
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+  @media (max-width: 47.99875rem) {
+    .tabs.primary {
+      flex-direction: column;
+      gap: var(--apex-px2);
+    }
+
+    .tabs.primary > li {
+      inline-size: 100%;
+    }
+
+    .tabs.primary > li > a {
+      inline-size: 100%;
+      justify-content: flex-start;
+      border-radius: var(--apex-radius-md);
+    }
+
+    .tabs.secondary {
+      flex-direction: column;
+      gap: var(--apex-px2);
+    }
+
+    .tabs.secondary > li > a {
+      inline-size: 100%;
+    }
+  }
+
+  /* ==========================================================================
+   Container Query - Responsive White-Space
+   ========================================================================== */
+
+  @container apex-region (min-width: 36rem) {
+    .tabs.primary > li > a {
+      white-space: nowrap;
+    }
+  }
+
+  @container apex-region (max-width: 35.99875rem) {
+    .tabs.primary > li > a {
+      white-space: normal;
+    }
+  }
+
+  /* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+  @media (prefers-contrast: more) {
+    .tabs.primary > li > a {
+      border: var(--apex-border-medium) solid currentcolor;
+    }
+
+    .tabs.primary > li > a:focus {
+      outline-width: var(--apex-border-thick);
+    }
+  }
+
+  /* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+  @media (forced-colors: active) {
+    .tabs.primary {
+      border-color: CanvasText;
+    }
+
+    .tabs.primary > li > a {
+      border-color: CanvasText;
+    }
+
+    .tabs.primary > li.is-active > a {
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+
+    .tabs.primary > li > a:focus {
+      outline-color: Highlight;
+    }
+
+    .tabs.secondary > li.is-active > a {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .tabs.primary > li > a,
-  .tabs.secondary > li > a {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .tabs.primary > li > a,
+    .tabs.secondary > li > a {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  .tabs.primary,
-  .tabs.secondary {
-    display: none !important;
+  @media print {
+    .tabs.primary,
+    .tabs.secondary {
+      display: none !important;
+    }
   }
-}
 } /* end @layer apex.theme */

@@ -30,216 +30,213 @@
  */
 
 @layer apex.tokens {
-/* Declared on the component, never on :root: only the details rules in this
+  /* Declared on the component, never on :root: only the details rules in this
    file read them. Custom properties inherit, so the children receive them. */
-details {
-  /* Details spacing - fluid tokens from apex-tokens.css */
-  --apex-details-padding: var(--apex-space-s);
-  --apex-details-gap: var(--apex-space-xs);
-  --apex-details-border-radius: var(--apex-radius-md);
+  details {
+    /* Details spacing - fluid tokens from apex-tokens.css */
+    --apex-details-padding: var(--apex-space-s);
+    --apex-details-gap: var(--apex-space-xs);
+    --apex-details-border-radius: var(--apex-radius-md);
 
-  /* Details typography */
-  --apex-details-summary-font-weight: var(--apex-font-semibold);
+    /* Details typography */
+    --apex-details-summary-font-weight: var(--apex-font-semibold);
 
-  /* Details transitions - duration/easing tokens */
-  --apex-details-transition: var(--apex-transition);
-}
+    /* Details transitions - duration/easing tokens */
+    --apex-details-transition: var(--apex-transition);
+  }
 }
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Details Container
    ========================================================================== */
 
-details {
-  margin-block-end: var(--apex-details-gap);
-  background-color: var(--r-background);
-  border: var(--apex-border-thin) solid var(--r-border);
-  border-radius: var(--apex-details-border-radius);
-}
+  details {
+    margin-block-end: var(--apex-details-gap);
+    background-color: var(--r-background);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-details-border-radius);
+  }
 
-/* Nested details */
-details details {
-  margin-block-start: var(--apex-details-gap);
-  margin-inline-start: var(--apex-space-s);
-}
+  /* Nested details */
+  details details {
+    margin-block-start: var(--apex-details-gap);
+    margin-inline-start: var(--apex-space-s);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Summary (Clickable Header)
    ========================================================================== */
 
-summary {
-  display: flex;
-  align-items: center;
-  gap: var(--apex-space-2xs);
-  padding: var(--apex-details-padding);
-  font-weight: var(--apex-details-summary-font-weight);
-  color: var(--r-text);
-  cursor: pointer;
-  user-select: none;
-  list-style: none;
-  transition: background-color var(--apex-details-transition);
-}
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--apex-space-2xs);
+    padding: var(--apex-details-padding);
+    font-weight: var(--apex-details-summary-font-weight);
+    color: var(--r-text);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    transition: background-color var(--apex-details-transition);
+  }
 
-/* Remove default marker */
-summary::-webkit-details-marker {
-  display: none;
-}
+  /* Remove default marker */
+  summary::-webkit-details-marker {
+    display: none;
+  }
 
-summary::marker {
-  display: none;
-}
+  summary::marker {
+    display: none;
+  }
 
-/* Custom arrow indicator */
-summary::before {
-  content: "";
-  display: inline-block;
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-inline-end: var(--apex-border-medium) solid var(--r-text);
-  border-block-end: var(--apex-border-medium) solid var(--r-text);
-  transform: rotate(-45deg);
-  transition: transform var(--apex-details-transition);
-  flex-shrink: 0;
-}
+  /* Custom arrow indicator */
+  summary::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-inline-end: var(--apex-border-medium) solid var(--r-text);
+    border-block-end: var(--apex-border-medium) solid var(--r-text);
+    transform: rotate(-45deg);
+    transition: transform var(--apex-details-transition);
+    flex-shrink: 0;
+  }
 
-/* Arrow rotates when open */
-details[open] > summary::before {
-  transform: rotate(45deg);
-}
+  /* Arrow rotates when open */
+  details[open] > summary::before {
+    transform: rotate(45deg);
+  }
 
-/* Hover state */
-summary:hover {
-  background-color: var(--r-menu-background-hover);
-}
+  /* Hover state */
+  summary:hover {
+    background-color: var(--r-menu-background-hover);
+  }
 
-/* Focus state */
-summary:focus {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: calc(var(--apex-focus-ring-offset) * -1);
-}
+  /* Focus state */
+  summary:focus {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: calc(var(--apex-focus-ring-offset) * -1);
+  }
 
-summary:focus:not(:focus-visible) {
-  outline: none;
-}
+  summary:focus:not(:focus-visible) {
+    outline: none;
+  }
 
-summary:focus-visible {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: calc(var(--apex-focus-ring-offset) * -1);
-}
+  summary:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: calc(var(--apex-focus-ring-offset) * -1);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Details Content
    ========================================================================== */
 
-.details-wrapper {
-  padding-block: 0 var(--apex-details-padding);
-  padding-inline: var(--apex-details-padding);
-  color: var(--r-text);
-}
+  .details-wrapper {
+    padding-block: 0 var(--apex-details-padding);
+    padding-inline: var(--apex-details-padding);
+    color: var(--r-text);
+  }
 
-/* Border between summary and content when open */
-details[open] > summary {
-  border-block-end: var(--apex-border-thin) solid var(--r-border);
-}
+  /* Border between summary and content when open */
+  details[open] > summary {
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Fieldset-styled Details (Drupal forms)
    ========================================================================== */
 
-details.form-wrapper {
-  margin-block-end: var(--apex-space-m);
-}
+  details.form-wrapper {
+    margin-block-end: var(--apex-space-m);
+  }
 
-details.form-wrapper > summary {
-  font-size: var(--apex-text-base);
-}
+  details.form-wrapper > summary {
+    font-size: var(--apex-text-base);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Vertical Tabs (Drupal admin)
    ========================================================================== */
 
-.vertical-tabs details {
-  border-radius: 0;
-  margin-block-end: 0;
-  border-block-end: none;
-}
+  .vertical-tabs details {
+    border-radius: 0;
+    margin-block-end: 0;
+    border-block-end: none;
+  }
 
-.vertical-tabs details:last-child {
-  border-block-end: var(--apex-border-thin) solid var(--r-border);
-}
+  .vertical-tabs details:last-child {
+    border-block-end: var(--apex-border-thin) solid var(--r-border);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    High Contrast Mode
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  details {
-    border-width: var(--apex-border-medium);
+  @media (prefers-contrast: more) {
+    details {
+      border-width: var(--apex-border-medium);
+    }
+
+    summary::before {
+      border-width: var(--apex-border-thick);
+    }
+
+    summary:focus {
+      outline-width: var(--apex-border-thick);
+    }
   }
 
-  summary::before {
-    border-width: var(--apex-border-thick);
-  }
-
-  summary:focus {
-    outline-width: var(--apex-border-thick);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  details {
-    border-color: CanvasText;
+  @media (forced-colors: active) {
+    details {
+      border-color: CanvasText;
+    }
+
+    summary::before {
+      border-color: CanvasText;
+    }
+
+    summary:focus {
+      outline-color: Highlight;
+    }
+
+    details[open] > summary {
+      border-color: CanvasText;
+    }
   }
 
-  summary::before {
-    border-color: CanvasText;
-  }
-
-  summary:focus {
-    outline-color: Highlight;
-  }
-
-  details[open] > summary {
-    border-color: CanvasText;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  summary,
-  summary::before {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    summary,
+    summary::before {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  details {
-    border: var(--apex-border-thin) solid var(--apex-print-border);
-  }
+  @media print {
+    details {
+      border: var(--apex-border-thin) solid var(--apex-print-border);
+    }
 
-  /* Force all details open for print */
-  details[open] > summary::before,
-  summary::before {
-    transform: rotate(45deg);
+    /* Force all details open for print */
+    details[open] > summary::before,
+    summary::before {
+      transform: rotate(45deg);
+    }
   }
-}
-
 } /* end @layer apex.theme */

@@ -1,0 +1,6 @@
+# Files Prettier must not reformat (read by the kit's lint tools with the kit's own ignore list).
+# Test fixtures: TypographyFollowsSettingDriftTest pins positive.css findings by line number.
+tests/fixtures/
+# drupal.org CI writes *.yml here when a project has no .prettierignore; a project file replaces that
+# default, so it is kept: Drupal config YAML keeps its own export format.
+*.yml

@@ -31,242 +31,238 @@
  */
 
 @layer apex.tokens {
-/* Declared on the component, never on :root: only the .apex-search-result
+  /* Declared on the component, never on :root: only the .apex-search-result
    rules in this file read them. Custom properties inherit, so the children
    receive them. */
-.apex-search-result {
-  /* Search result spacing - fluid tokens from apex-tokens.css */
-  --apex-search-gap: var(--apex-space-m);
-  --apex-search-padding: var(--apex-space-s-m);
-
-  /* Search result typography - fluid type scale tokens */
-  --apex-search-title-size: var(--apex-text-lg);
-  --apex-search-meta-size: var(--apex-text-2xs);
-  --apex-search-snippet-size: var(--apex-text-base);
-
-  /* Search result transitions - duration/easing tokens */
-  --apex-search-transition: var(--apex-transition);
-}
-
-@media (max-width: 35.99875rem) {
   .apex-search-result {
-    --apex-search-padding: var(--apex-space-s);
-    --apex-search-title-size: var(--apex-text-base);
-    --apex-search-snippet-size: var(--apex-text-xs);
+    /* Search result spacing - fluid tokens from apex-tokens.css */
+    --apex-search-gap: var(--apex-space-m);
+    --apex-search-padding: var(--apex-space-s-m);
+
+    /* Search result typography - fluid type scale tokens */
+    --apex-search-title-size: var(--apex-text-lg);
+    --apex-search-meta-size: var(--apex-text-2xs);
+    --apex-search-snippet-size: var(--apex-text-base);
+
+    /* Search result transitions - duration/easing tokens */
+    --apex-search-transition: var(--apex-transition);
   }
-}
+
+  @media (max-width: 35.99875rem) {
+    .apex-search-result {
+      --apex-search-padding: var(--apex-space-s);
+      --apex-search-title-size: var(--apex-text-base);
+      --apex-search-snippet-size: var(--apex-text-xs);
+    }
+  }
 }
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Search Results Container
    ========================================================================== */
 
-.apex-search-results {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+  .apex-search-results {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Individual Search Result
    ========================================================================== */
 
-.apex-search-result {
-  padding: var(--apex-search-padding);
-  margin-block-end: var(--apex-search-gap);
-  background-color: var(--r-background);
-  border: var(--apex-border-thin) solid var(--r-border);
-  border-radius: var(--apex-radius-md);
-}
+  .apex-search-result {
+    padding: var(--apex-search-padding);
+    margin-block-end: var(--apex-search-gap);
+    background-color: var(--r-background);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-radius-md);
+  }
 
-.apex-search-result:last-child {
-  margin-block-end: 0;
-}
+  .apex-search-result:last-child {
+    margin-block-end: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Result Title
    ========================================================================== */
 
-.apex-search-result__title {
-  margin: 0 0 var(--apex-space-2xs);
-  font-size: var(--apex-search-title-size);
-  font-weight: var(--apex-font-semibold);
-  line-height: var(--apex-leading-tight);
-}
+  .apex-search-result__title {
+    margin: 0 0 var(--apex-space-2xs);
+    font-size: var(--apex-search-title-size);
+    font-weight: var(--apex-font-semibold);
+    line-height: var(--apex-leading-tight);
+  }
 
-.apex-search-result__title a {
-  color: var(--r-menu-text);
-  text-decoration: none;
-  transition: color var(--apex-search-transition);
-}
+  .apex-search-result__title a {
+    color: var(--r-menu-text);
+    text-decoration: none;
+    transition: color var(--apex-search-transition);
+  }
 
-.apex-search-result__title a:hover {
-  color: var(--r-menu-text-hover);
-  text-decoration: underline;
-}
+  .apex-search-result__title a:hover {
+    color: var(--r-menu-text-hover);
+    text-decoration: underline;
+  }
 
-.apex-search-result__title a:focus {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-search-result__title a:focus {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Result Snippet/Excerpt
    ========================================================================== */
 
-.apex-search-result__snippet {
-  margin: 0 0 var(--apex-space-xs);
-  font-size: var(--apex-search-snippet-size);
-  color: var(--r-text);
-  line-height: var(--apex-leading-normal);
-}
+  .apex-search-result__snippet {
+    margin: 0 0 var(--apex-space-xs);
+    font-size: var(--apex-search-snippet-size);
+    color: var(--r-text);
+    line-height: var(--apex-leading-normal);
+  }
 
-/* Highlight search terms */
-.apex-search-result__snippet strong,
-.apex-search-result__snippet mark {
-  background-color: color-mix(in srgb, var(--r-link) 20%, transparent);
-  color: inherit;
-  font-weight: var(--apex-font-semibold);
-  padding-inline: var(--apex-px2);
-}
+  /* Highlight search terms */
+  .apex-search-result__snippet strong,
+  .apex-search-result__snippet mark {
+    background-color: color-mix(in srgb, var(--r-link) 20%, transparent);
+    color: inherit;
+    font-weight: var(--apex-font-semibold);
+    padding-inline: var(--apex-px2);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Result Meta (Author, Date, Type)
    ========================================================================== */
 
-.apex-search-result__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--apex-space-2xs) var(--apex-space-s);
-  font-size: var(--apex-search-meta-size);
-  color: var(--r-text);
-  opacity: var(--apex-opacity-tertiary);
-}
+  .apex-search-result__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--apex-space-2xs) var(--apex-space-s);
+    font-size: var(--apex-search-meta-size);
+    color: var(--r-text);
+    opacity: var(--apex-opacity-tertiary);
+  }
 
-.apex-search-result__meta a {
-  color: var(--r-menu-text);
-  text-decoration: none;
-}
+  .apex-search-result__meta a {
+    color: var(--r-menu-text);
+    text-decoration: none;
+  }
 
-.apex-search-result__meta a:hover {
-  text-decoration: underline;
-}
+  .apex-search-result__meta a:hover {
+    text-decoration: underline;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Search Info (showing X of Y results)
    ========================================================================== */
 
-.apex-search__help {
-  margin-block-end: var(--apex-space-m);
-  padding: var(--apex-space-s);
-  background-color: var(--r-background);
-  border: var(--apex-border-thin) solid var(--r-border);
-  border-radius: var(--apex-radius-md);
-  color: var(--r-text);
-}
+  .apex-search__help {
+    margin-block-end: var(--apex-space-m);
+    padding: var(--apex-space-s);
+    background-color: var(--r-background);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-radius-md);
+    color: var(--r-text);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    No Results Message
    ========================================================================== */
 
-.apex-search-results--empty {
-  padding: var(--apex-space-l);
-  text-align: center;
-  color: var(--r-text);
-  background-color: var(--r-background);
-  border: var(--apex-border-thin) solid var(--r-border);
-  border-radius: var(--apex-radius-md);
-}
+  .apex-search-results--empty {
+    padding: var(--apex-space-l);
+    text-align: center;
+    color: var(--r-text);
+    background-color: var(--r-background);
+    border: var(--apex-border-thin) solid var(--r-border);
+    border-radius: var(--apex-radius-md);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    High Contrast Mode
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-search-result {
-    border-width: var(--apex-border-medium);
+  @media (prefers-contrast: more) {
+    .apex-search-result {
+      border-width: var(--apex-border-medium);
+    }
+
+    .apex-search-result__snippet strong,
+    .apex-search-result__snippet mark {
+      outline: var(--apex-border-thin) solid currentcolor;
+    }
+
+    .apex-search-result__title a:focus {
+      outline-width: var(--apex-border-thick);
+    }
   }
 
-  .apex-search-result__snippet strong,
-  .apex-search-result__snippet mark {
-    outline: var(--apex-border-thin) solid currentcolor;
-  }
-
-  .apex-search-result__title a:focus {
-    outline-width: var(--apex-border-thick);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-search-result {
-    border-color: CanvasText;
+  @media (forced-colors: active) {
+    .apex-search-result {
+      border-color: CanvasText;
+    }
+
+    .apex-search-result__snippet strong,
+    .apex-search-result__snippet mark {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .apex-search-result__title a:focus {
+      outline-color: Highlight;
+    }
+
+    .apex-search__help {
+      border-color: CanvasText;
+    }
+
+    .apex-search-results--empty {
+      border-color: CanvasText;
+    }
   }
 
-  .apex-search-result__snippet strong,
-  .apex-search-result__snippet mark {
-    background-color: Highlight;
-    color: HighlightText;
-    forced-color-adjust: none;
-  }
-
-  .apex-search-result__title a:focus {
-    outline-color: Highlight;
-  }
-
-  .apex-search__help {
-    border-color: CanvasText;
-  }
-
-  .apex-search-results--empty {
-    border-color: CanvasText;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .apex-search-result__title a {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .apex-search-result__title a {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  .apex-search-result {
-    border: var(--apex-border-thin) solid var(--apex-print-border);
-    break-inside: avoid;
-  }
+  @media print {
+    .apex-search-result {
+      border: var(--apex-border-thin) solid var(--apex-print-border);
+      break-inside: avoid;
+    }
 
-  .apex-search-result__title a {
-    color: inherit;
-  }
+    .apex-search-result__title a {
+      color: inherit;
+    }
 
-  .apex-search-result__title a::after {
-    content: " (" attr(href) ")";
-    font-size: var(--apex-text-xs);
-    font-weight: normal;
+    .apex-search-result__title a::after {
+      content: " (" attr(href) ")";
+      font-size: var(--apex-text-xs);
+      font-weight: normal;
+    }
   }
-}
-
 } /* end @layer apex.theme */

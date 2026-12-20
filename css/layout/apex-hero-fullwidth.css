@@ -11,62 +11,60 @@
  */
 
 @layer apex.layout {
-
-/**
+  /**
  * Hero full width mode.
  *
  * The --apex-site-width cap lives on .apex-container__inner, so full-width
  * mode drops it there — together with the region padding — and the hero
  * spans the full-bleed outer container.
  */
-#hero > .apex-container__inner {
-  max-inline-size: none;
-  padding-inline: 0;
-  padding-block: 0;
-}
+  #hero > .apex-container__inner {
+    max-inline-size: none;
+    padding-inline: 0;
+    padding-block: 0;
+  }
 
-/**
+  /**
  * Reset grid gap for full-width hero.
  *
  * When full-width is enabled, remove default grid gaps that could
  * create unwanted spacing around hero content.
  */
-#hero > .apex-container__inner.apex-grid {
-  gap: 0;
-}
+  #hero > .apex-container__inner.apex-grid {
+    gap: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  /* No animations or transitions in this component. */
-}
+  @media (prefers-reduced-motion: reduce) {
+    /* No animations or transitions in this component. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  /* No high-contrast adjustments needed for hero layout. */
-}
+  @media (prefers-contrast: more) {
+    /* No high-contrast adjustments needed for hero layout. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  /* No forced-color adjustments needed for hero layout. */
-}
+  @media (forced-colors: active) {
+    /* No forced-color adjustments needed for hero layout. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  #hero > .apex-container__inner {
-    padding-inline: var(--apex-space-s);
+  @media print {
+    #hero > .apex-container__inner {
+      padding-inline: var(--apex-space-s);
+    }
   }
-}
-
 } /* end @layer apex.layout */

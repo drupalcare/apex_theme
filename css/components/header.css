@@ -18,35 +18,34 @@
  */
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    BASE STYLES - Always Applied
    ========================================================================== */
 
-.apex-header__inner {
-  /* One source for the inline gap: `gap` and the no-gap @supports
+  .apex-header__inner {
+    /* One source for the inline gap: `gap` and the no-gap @supports
    * fallback below both read this, so the two cannot drift. */
-  --apex-header-gap: var(--apex-space-s);
+    --apex-header-gap: var(--apex-space-s);
 
-  display: flex;
-  align-items: center;
-  inline-size: 100%;
-  min-block-size: 3.5rem;
-  gap: var(--apex-header-gap);
-}
-
-@supports not (gap: 1rem) {
-  .apex-header__inner > * + * {
-    margin-inline-start: var(--apex-header-gap);
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    gap: var(--apex-header-gap);
   }
-}
 
-.apex-header__inner > * {
-  flex-shrink: 0;
-  min-inline-size: 0;
-}
+  @supports not (gap: 1rem) {
+    .apex-header__inner > * + * {
+      margin-inline-start: var(--apex-header-gap);
+    }
+  }
 
-/**
+  .apex-header__inner > * {
+    flex-shrink: 0;
+    min-inline-size: 0;
+  }
+
+  /**
  * The branding block is the one header child allowed to shrink, which keeps
  * the page from scrolling sideways on a phone (WCAG 1.4.10 Reflow).
  *
@@ -58,247 +57,240 @@
  * The slogan still shows, truncated with the ellipsis the defensive styles
  * intend.
  */
-.apex-header__inner > section.block-system-branding-block {
-  display: flex;
-  align-items: center;
-  min-inline-size: 0;
-  flex-shrink: 1;
-}
+  .apex-header__inner > section.block-system-branding-block {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    flex-shrink: 1;
+  }
 
-.apex-branding__wrapper {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  min-inline-size: 0;
-  gap: var(--apex-space-2xs);
-}
+  .apex-branding__wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-inline-size: 0;
+    gap: var(--apex-space-2xs);
+  }
 
-.apex-branding__wrapper .branding-second {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  min-inline-size: 0;
-}
+  .apex-branding__wrapper .branding-second {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    min-inline-size: 0;
+  }
 
-.apex-branding__logo-img {
-  /* The size is stated here because `block-size: auto` means "whatever the
+  .apex-branding__logo-img {
+    /* The size is stated here because `block-size: auto` means "whatever the
      file says" and a viewBox-only SVG has no intrinsic size, collapsing the
      <img> to 0x0. The token defaults to what apex_theme already rendered.
      `inline-size: auto` keeps a non-square mark's aspect ratio. */
-  inline-size: auto;
-  block-size: var(--apex-logo-size);
-  max-inline-size: 100%;
-  display: block;
-  object-fit: contain;
-}
+    inline-size: auto;
+    block-size: var(--apex-logo-size);
+    max-inline-size: 100%;
+    display: block;
+    object-fit: contain;
+  }
 
-/* The inline default logo takes the same size as the <img> one. Its own
+  /* The inline default logo takes the same size as the <img> one. Its own
    width/height attributes are presentation hints that this overrides. */
-.apex-branding__logo-svg {
-  display: block;
-}
+  .apex-branding__logo-svg {
+    display: block;
+  }
 
-.apex-branding__logo-svg svg {
-  display: block;
-  inline-size: auto;
-  block-size: var(--apex-logo-size);
-  max-inline-size: 100%;
-}
+  .apex-branding__logo-svg svg {
+    display: block;
+    inline-size: auto;
+    block-size: var(--apex-logo-size);
+    max-inline-size: 100%;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    UTILITY ICONS
    ========================================================================== */
 
-.apex-header__utilities {
-  display: flex;
-  align-items: center;
-  gap: var(--apex-space-2xs);
-  flex-shrink: 0;
-}
+  .apex-header__utilities {
+    display: flex;
+    align-items: center;
+    gap: var(--apex-space-2xs);
+    flex-shrink: 0;
+  }
 
-.apex-header__utility {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
+  .apex-header__utility {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
-.apex-header__utility button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 3rem;
-  block-size: 2.5rem;
-  padding: var(--apex-px4);
-  color: var(--r-button-text);
-  background: var(--r-button-background);
-  border: var(--apex-border-medium) solid var(--r-border);
-  border-radius: var(--apex-radius-md);
-  cursor: pointer;
-  transition: background-color var(--apex-transition), border-color var(--apex-transition);
-}
+  .apex-header__utility button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 2.5rem;
+    padding: var(--apex-px4);
+    color: var(--r-button-text);
+    background: var(--r-button-background);
+    border: var(--apex-border-medium) solid var(--r-border);
+    border-radius: var(--apex-radius-md);
+    cursor: pointer;
+    transition:
+      background-color var(--apex-transition),
+      border-color var(--apex-transition);
+  }
 
-.apex-header__utility svg {
-  display: block;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-}
+  .apex-header__utility svg {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    DEFENSIVE STYLES
    ========================================================================== */
 
-.apex-header__inner .site-slogan {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-inline-size: 100%;
-}
+  .apex-header__inner .site-slogan {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-inline-size: 100%;
+  }
 
-/* The site name is the page's identity, so a long one wraps inside the
+  /* The site name is the page's identity, so a long one wraps inside the
    branding block instead of running past a phone's edge (390px reflow). */
-.apex-header__inner .site-name {
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  overflow: hidden;
-  white-space: normal;
-  overflow-wrap: break-word;
-}
+  .apex-header__inner .site-name {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
 
-#apex-page :is(
-  .site-name,
-  .site-slogan,
-  .apex-branding__wrapper
-) a {
-  color: inherit;
-  text-decoration: none;
-}
+  #apex-page :is(.site-name, .site-slogan, .apex-branding__wrapper) a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-#apex-page :is(
-  .site-name,
-  .site-slogan,
-  .apex-branding__wrapper
-) a:is(:visited, :hover, :active) {
-  color: inherit;
-  text-decoration: none;
-}
+  #apex-page :is(.site-name, .site-slogan, .apex-branding__wrapper) a:is(:visited, :hover, :active) {
+    color: inherit;
+    text-decoration: none;
+  }
 
-/* The logo is excluded from this blanket "images in the header are fluid"
+  /* The logo is excluded from this blanket "images in the header are fluid"
    defense at (0,1,1): the logo's own rule above is (0,1,0) in the same
    layer, so this would win on specificity and reimpose `block-size: auto`.
    A layer only outranks another layer, never a more specific selector inside
    itself. */
-.apex-header__inner img:not(.apex-branding__logo-img) {
-  max-inline-size: 100%;
-  block-size: auto;
-}
+  .apex-header__inner img:not(.apex-branding__logo-img) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
 
-/* Plain link rows are clipped so they cannot push the header wider. APEX's own
+  /* Plain link rows are clipped so they cannot push the header wider. APEX's own
    menus (`.apex-menu`, including dropdowns) are exempt: their submenus open
    outside the nav box, and clipping cuts them off. */
-.apex-header__inner nav:not(.apex-menu) {
-  min-inline-size: 0;
-  overflow: hidden;
-}
+  .apex-header__inner nav:not(.apex-menu) {
+    min-inline-size: 0;
+    overflow: hidden;
+  }
 
-/* An APEX menu may shrink to the row, like the branding block above. With
+  /* An APEX menu may shrink to the row, like the branding block above. With
    `flex-shrink: 0` it kept its max-content width (all links on one line), so
    its wrapping list never ran out of room and the page scrolled sideways. */
-.apex-header__inner nav.apex-menu {
-  min-inline-size: 0;
-}
+  .apex-header__inner nav.apex-menu {
+    min-inline-size: 0;
+  }
 
-.apex-header__inner > nav.apex-menu {
-  flex-shrink: 1;
-}
+  .apex-header__inner > nav.apex-menu {
+    flex-shrink: 1;
+  }
 
-.apex-header__inner nav ul {
-  display: flex;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  .apex-header__inner nav ul {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.apex-header__inner nav li {
-  flex-shrink: 0;
-}
+  .apex-header__inner nav li {
+    flex-shrink: 0;
+  }
 
-.apex-header__inner > nav:has(ul.apex-menu__default) {
-  flex-shrink: 1;
-  min-inline-size: 0;
-}
+  .apex-header__inner > nav:has(ul.apex-menu__default) {
+    flex-shrink: 1;
+    min-inline-size: 0;
+  }
 
-.apex-header__inner nav:has(ul.apex-menu__default) {
-  overflow: visible;
-}
+  .apex-header__inner nav:has(ul.apex-menu__default) {
+    overflow: visible;
+  }
 
-.apex-header__inner ul.apex-menu__default {
-  flex-wrap: wrap;
-  min-inline-size: 0;
-}
+  .apex-header__inner ul.apex-menu__default {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
 
-.apex-header__inner .apex-svg-button__wrapper {
-  margin-block-end: 0;
-}
+  .apex-header__inner .apex-svg-button__wrapper {
+    margin-block-end: 0;
+  }
 
-.apex-header__inner .apex-menu__inner .apex-svg-button__wrapper button {
-  border-width: var(--apex-border-thin);
-}
+  .apex-header__inner .apex-menu__inner .apex-svg-button__wrapper button {
+    border-width: var(--apex-border-thin);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    ACCESSIBILITY
    ========================================================================== */
 
-.apex-header__utility button:focus-visible {
-  /* Token, not `currentcolor` -- see apex-normalize.css's global ring. */
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .apex-header__inner,
-  .apex-header__inner * {
-    transition: none !important;
+  .apex-header__utility button:focus-visible {
+    /* Token, not `currentcolor` -- see apex-normalize.css's global ring. */
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
   }
-}
 
-/* ==========================================================================
+  @media (prefers-reduced-motion: reduce) {
+    .apex-header__inner,
+    .apex-header__inner * {
+      transition: none !important;
+    }
+  }
+
+  /* ==========================================================================
    HIGH CONTRAST / PRINT
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-header__utility button {
-    border-width: var(--apex-border-thick);
+  @media (prefers-contrast: more) {
+    .apex-header__utility button {
+      border-width: var(--apex-border-thick);
+    }
+
+    .apex-header__utility button:focus-visible {
+      outline-width: var(--apex-border-thick);
+    }
   }
 
-  .apex-header__utility button:focus-visible {
-    outline-width: var(--apex-border-thick);
-  }
-}
+  @media (forced-colors: active) {
+    .apex-header__utility button {
+      border: var(--apex-border-thin) solid ButtonText;
+    }
 
-@media (forced-colors: active) {
-  .apex-header__utility button {
-    border: var(--apex-border-thin) solid ButtonText;
-  }
-
-  .apex-header__utility button:focus {
-    outline: var(--apex-border-thick) solid Highlight;
-  }
-}
-
-@media print {
-  .apex-header__inner {
-    min-block-size: auto;
-    padding: var(--apex-space-2xs) 0;
+    .apex-header__utility button:focus {
+      outline: var(--apex-border-thick) solid Highlight;
+    }
   }
 
-  .apex-header__utility {
-    display: none !important;
-  }
-}
+  @media print {
+    .apex-header__inner {
+      min-block-size: auto;
+      padding: var(--apex-space-2xs) 0;
+    }
 
+    .apex-header__utility {
+      display: none !important;
+    }
+  }
 } /* end @layer apex.theme */

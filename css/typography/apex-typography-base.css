@@ -74,56 +74,42 @@
  */
 
 @layer apex.tokens {
-
-/* ==========================================================================
+  /* ==========================================================================
    HEADINGS - The heading map (sizes from the steps, line heights from body)
    ========================================================================== */
 
-body,
-.apex-page {
-  --apex-h1-font-size: var(--apex-text-4xl);
-  --apex-h2-font-size: var(--apex-text-3xl);
-  --apex-h3-font-size: var(--apex-text-2xl);
-  --apex-h4-font-size: var(--apex-text-xl);
-  --apex-h5-font-size: var(--apex-text-lg);
-  --apex-h6-font-size: var(--apex-text-base);
-  --apex-h1-line-height: calc(
-    var(--apex-body-line-height) * var(--apex-leading-4xl)
-    / var(--apex-leading-base)
-  );
-  --apex-h2-line-height: calc(
-    var(--apex-body-line-height) * var(--apex-leading-3xl)
-    / var(--apex-leading-base)
-  );
-  --apex-h3-line-height: calc(
-    var(--apex-body-line-height) * var(--apex-leading-2xl)
-    / var(--apex-leading-base)
-  );
-  --apex-h4-line-height: calc(
-    var(--apex-body-line-height) * var(--apex-leading-xl)
-    / var(--apex-leading-base)
-  );
-  --apex-h5-line-height: calc(
-    var(--apex-body-line-height) * var(--apex-leading-lg)
-    / var(--apex-leading-base)
-  );
-  --apex-h6-line-height: var(--apex-body-line-height);
-}
+  body,
+  .apex-page {
+    --apex-h1-font-size: var(--apex-text-4xl);
+    --apex-h2-font-size: var(--apex-text-3xl);
+    --apex-h3-font-size: var(--apex-text-2xl);
+    --apex-h4-font-size: var(--apex-text-xl);
+    --apex-h5-font-size: var(--apex-text-lg);
+    --apex-h6-font-size: var(--apex-text-base);
+    --apex-h1-line-height: calc(var(--apex-body-line-height) * var(--apex-leading-4xl) / var(--apex-leading-base));
+    --apex-h2-line-height: calc(var(--apex-body-line-height) * var(--apex-leading-3xl) / var(--apex-leading-base));
+    --apex-h3-line-height: calc(var(--apex-body-line-height) * var(--apex-leading-2xl) / var(--apex-leading-base));
+    --apex-h4-line-height: calc(var(--apex-body-line-height) * var(--apex-leading-xl) / var(--apex-leading-base));
+    --apex-h5-line-height: calc(var(--apex-body-line-height) * var(--apex-leading-lg) / var(--apex-leading-base));
+    --apex-h6-line-height: var(--apex-body-line-height);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    HEADINGS - Structural rules
    ========================================================================== */
 
-:where(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--apex-font-heading, inherit);
-  font-weight: var(--apex-font-bold);
-  margin-block-start: 0;
-  margin-block-end: var(--apex-heading-margin);
-}
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--apex-font-heading, inherit);
+    font-weight: var(--apex-font-bold);
+    margin-block-start: 0;
+    margin-block-end: var(--apex-heading-margin);
+  }
 
-h6 { font-weight: var(--apex-font-semibold); }
+  h6 {
+    font-weight: var(--apex-font-semibold);
+  }
 
-/* Page title uses optional title font stack.
+  /* Page title uses optional title font stack.
 
    The fallback is kept on purpose and is not a duplicated default.
    `--apex-font-title` is owned by `apex_font`, which declares it as `inherit`
@@ -134,11 +120,11 @@ h6 { font-weight: var(--apex-font-semibold); }
    layer, decided by stylesheet order. `var(--apex-font-heading, ...)` rather
    than bare `inherit` so a title with no font of its own follows the
    headings, not the body text. */
-.page-title {
-  font-family: var(--apex-font-title, var(--apex-font-heading, inherit));
-}
+  .page-title {
+    font-family: var(--apex-font-title, var(--apex-font-heading, inherit));
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    HEADINGS - Unified sizing (same variables, mode sets the steps via PHP)
 
    `--apex-font-lh-adjust` has no inline fallback. Its default, 1, is
@@ -149,96 +135,83 @@ h6 { font-weight: var(--apex-font-semibold); }
    theme declaration never decides against an owner's font.
    ========================================================================== */
 
-h1 {
-  font-size: var(--apex-h1-font-size);
-  line-height: calc(
-    var(--apex-h1-line-height) * var(--apex-font-lh-adjust)
-  );
-}
+  h1 {
+    font-size: var(--apex-h1-font-size);
+    line-height: calc(var(--apex-h1-line-height) * var(--apex-font-lh-adjust));
+  }
 
-/* The hero channel: a hero heading is a multiple of the h1 size, so it
+  /* The hero channel: a hero heading is a multiple of the h1 size, so it
    follows the typography setting. The factor's default (1) is declared on
    `.apex-hero` in css/base/apex-tokens.css. */
-.apex-hero h1 {
-  font-size: calc(var(--apex-h1-font-size) * var(--apex-hero-title-scale));
-}
+  .apex-hero h1 {
+    font-size: calc(var(--apex-h1-font-size) * var(--apex-hero-title-scale));
+  }
 
-h2 {
-  font-size: var(--apex-h2-font-size);
-  line-height: calc(
-    var(--apex-h2-line-height) * var(--apex-font-lh-adjust)
-  );
-}
+  h2 {
+    font-size: var(--apex-h2-font-size);
+    line-height: calc(var(--apex-h2-line-height) * var(--apex-font-lh-adjust));
+  }
 
-h3 {
-  font-size: var(--apex-h3-font-size);
-  line-height: calc(
-    var(--apex-h3-line-height) * var(--apex-font-lh-adjust)
-  );
-}
+  h3 {
+    font-size: var(--apex-h3-font-size);
+    line-height: calc(var(--apex-h3-line-height) * var(--apex-font-lh-adjust));
+  }
 
-h4 {
-  font-size: var(--apex-h4-font-size);
-  line-height: calc(
-    var(--apex-h4-line-height) * var(--apex-font-lh-adjust)
-  );
-}
+  h4 {
+    font-size: var(--apex-h4-font-size);
+    line-height: calc(var(--apex-h4-line-height) * var(--apex-font-lh-adjust));
+  }
 
-h5 {
-  font-size: var(--apex-h5-font-size);
-  line-height: calc(
-    var(--apex-h5-line-height) * var(--apex-font-lh-adjust)
-  );
-}
+  h5 {
+    font-size: var(--apex-h5-font-size);
+    line-height: calc(var(--apex-h5-line-height) * var(--apex-font-lh-adjust));
+  }
 
-h6 {
-  font-size: var(--apex-h6-font-size);
-  line-height: calc(
-    var(--apex-h6-line-height) * var(--apex-font-lh-adjust)
-  );
-}
+  h6 {
+    font-size: var(--apex-h6-font-size);
+    line-height: calc(var(--apex-h6-line-height) * var(--apex-font-lh-adjust));
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  /* No animations or transitions in typography. */
-}
+  @media (prefers-reduced-motion: reduce) {
+    /* No animations or transitions in typography. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  /* No high-contrast adjustments needed for heading sizes. */
-}
+  @media (prefers-contrast: more) {
+    /* No high-contrast adjustments needed for heading sizes. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  /* No forced-color adjustments needed for heading sizes. */
-}
+  @media (forced-colors: active) {
+    /* No forced-color adjustments needed for heading sizes. */
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    break-after: avoid;
-    orphans: 3;
-    widows: 3;
+  @media print {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      break-after: avoid;
+      orphans: 3;
+      widows: 3;
+    }
   }
-}
-
 } /* end @layer apex.tokens */
 
 /* ==========================================================================

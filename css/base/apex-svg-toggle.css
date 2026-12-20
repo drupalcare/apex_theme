@@ -9,73 +9,75 @@
  */
 
 @layer apex.components {
-.apex-svg-button__wrapper {
-  --apex-svg-duration: var(--apex-duration-slow);
-  --apex-svg-ease-in: var(--apex-ease-in);
-  --apex-svg-ease-out: var(--apex-ease-out);
+  .apex-svg-button__wrapper {
+    --apex-svg-duration: var(--apex-duration-slow);
+    --apex-svg-ease-in: var(--apex-ease-in);
+    --apex-svg-ease-out: var(--apex-ease-out);
 
-  display: flex;
-  justify-content: flex-end;
-}
+    display: flex;
+    justify-content: flex-end;
+  }
 
-.apex-menu__inner .apex-svg-button__wrapper,
-.apex-menu__inner .apex-svg-button__wrapper button {
-  inline-size: 100%;
-}
+  .apex-menu__inner .apex-svg-button__wrapper,
+  .apex-menu__inner .apex-svg-button__wrapper button {
+    inline-size: 100%;
+  }
 
-/* Size locked to --apex-interactive-min-size so every consumer hits the
+  /* Size locked to --apex-interactive-min-size so every consumer hits the
    WCAG 2.5.5 AAA 44x44 floor on all devices. */
-.apex-svg-button__wrapper button {
-  /* Ring on the region, not on the fill: see apex-base.css's button set. */
-  --apex-focus-ring-color: var(--r-text);
+  .apex-svg-button__wrapper button {
+    /* Ring on the region, not on the fill: see apex-base.css's button set. */
+    --apex-focus-ring-color: var(--r-text);
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--apex-interactive-min-size);
-  block-size: var(--apex-interactive-min-size);
-  padding: var(--apex-px4);
-  color: var(--r-button-text);
-  background: var(--r-button-background);
-  border: var(--apex-border-medium) solid var(--r-border);
-  border-radius: var(--apex-radius-sm);
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color var(--apex-transition), border-color var(--apex-transition);
-}
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--apex-interactive-min-size);
+    block-size: var(--apex-interactive-min-size);
+    padding: var(--apex-px4);
+    color: var(--r-button-text);
+    background: var(--r-button-background);
+    border: var(--apex-border-medium) solid var(--r-border);
+    border-radius: var(--apex-radius-sm);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--apex-transition),
+      border-color var(--apex-transition);
+  }
 
-.apex-menu__inner .apex-svg-button__wrapper button {
-  justify-content: flex-end;
-}
+  .apex-menu__inner .apex-svg-button__wrapper button {
+    justify-content: flex-end;
+  }
 
-.apex-svg-button__wrapper button span svg {
-  display: block;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-}
+  .apex-svg-button__wrapper button span svg {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
 
-.apex-svg-button__wrapper button:hover {
-  background-color: var(--r-button-background-hover);
-}
+  .apex-svg-button__wrapper button:hover {
+    background-color: var(--r-button-background-hover);
+  }
 
-.apex-svg-button__wrapper button:focus-visible {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-svg-button__wrapper button:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-/* ------------------------------------------------------------------
+  /* ------------------------------------------------------------------
  * System base
  * ------------------------------------------------------------------ */
-.apex-svg-button__wrapper button span {
-  min-inline-size: 2.5rem;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-}
+  .apex-svg-button__wrapper button span {
+    min-inline-size: 2.5rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
 
-/* ------------------------------------------------------------------
+  /* ------------------------------------------------------------------
  * The icon (owner 2026-10-31: "modern hamburger ... cool modern animation for open and close").
  * Three lines, the middle one shorter and set right (_svg-bars.html.twig, viewBox 8 5 44 30).
  * Transitions, not keyframes: nothing plays on page load, only on a real state change.
@@ -85,125 +87,119 @@
  * Open state: a close button inside an open panel (.is-toggled .apex-svg-toggle--close), or a
  * menu toggle whose menu is open (aria-expanded="true").
  * ------------------------------------------------------------------ */
-.apex-svg-button__wrapper button span svg {
-  inline-size: 1.75rem;
-  block-size: auto;
-  aspect-ratio: 44 / 30;
-}
+  .apex-svg-button__wrapper button span svg {
+    inline-size: 1.75rem;
+    block-size: auto;
+    aspect-ratio: 44 / 30;
+  }
 
-:where(.apex-svg-toggle) :is(.svg-top, .svg-middle, .svg-bottom) {
-  --apex-svg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --apex-svg-step: calc(var(--apex-svg-duration) * 0.45);
+  :where(.apex-svg-toggle) :is(.svg-top, .svg-middle, .svg-bottom) {
+    --apex-svg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --apex-svg-step: calc(var(--apex-svg-duration) * 0.45);
 
-  transform-box: fill-box;
-  transform-origin: center;
-}
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 
-/* Closed: unswing first, then slide apart. */
-:where(.apex-svg-toggle) :is(.svg-top, .svg-bottom) {
-  transition:
-    rotate var(--apex-svg-step) var(--apex-svg-ease-in),
-    scale var(--apex-svg-step) var(--apex-svg-ease-in),
-    translate var(--apex-svg-step) var(--apex-svg-spring) var(--apex-svg-step);
-}
+  /* Closed: unswing first, then slide apart. */
+  :where(.apex-svg-toggle) :is(.svg-top, .svg-bottom) {
+    transition:
+      rotate var(--apex-svg-step) var(--apex-svg-ease-in),
+      scale var(--apex-svg-step) var(--apex-svg-ease-in),
+      translate var(--apex-svg-step) var(--apex-svg-spring) var(--apex-svg-step);
+  }
 
-:where(.apex-svg-toggle) .svg-middle {
-  transform-origin: right center;
-  transition:
-    scale var(--apex-svg-step) var(--apex-svg-spring) var(--apex-svg-step),
-    opacity var(--apex-svg-step) var(--apex-svg-ease-out) var(--apex-svg-step);
-}
+  :where(.apex-svg-toggle) .svg-middle {
+    transform-origin: right center;
+    transition:
+      scale var(--apex-svg-step) var(--apex-svg-spring) var(--apex-svg-step),
+      opacity var(--apex-svg-step) var(--apex-svg-ease-out) var(--apex-svg-step);
+  }
 
-/* Hover and keyboard focus, closed only: the short line grows to full width (28 to 40 units). */
-:where(.apex-svg-toggle):is(:hover, :focus-visible):not([aria-expanded="true"]) .svg-middle {
-  scale: 1.4286 1;
-  transition-delay: 0s;
-}
+  /* Hover and keyboard focus, closed only: the short line grows to full width (28 to 40 units). */
+  :where(.apex-svg-toggle):is(:hover, :focus-visible):not([aria-expanded="true"]) .svg-middle {
+    scale: 1.4286 1;
+    transition-delay: 0s;
+  }
 
-/* Open: slide to the centre, then swing into an X with a spring; the middle line folds away. */
-:is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) :is(.svg-top, .svg-bottom) {
-  scale: 0.9;
-  transition:
-    translate var(--apex-svg-step) var(--apex-svg-ease-out),
-    rotate calc(var(--apex-svg-duration) * 0.6) var(--apex-svg-spring) var(--apex-svg-step),
-    scale calc(var(--apex-svg-duration) * 0.6) var(--apex-svg-ease-out) var(--apex-svg-step);
-}
+  /* Open: slide to the centre, then swing into an X with a spring; the middle line folds away. */
+  :is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) :is(.svg-top, .svg-bottom) {
+    scale: 0.9;
+    transition:
+      translate var(--apex-svg-step) var(--apex-svg-ease-out),
+      rotate calc(var(--apex-svg-duration) * 0.6) var(--apex-svg-spring) var(--apex-svg-step),
+      scale calc(var(--apex-svg-duration) * 0.6) var(--apex-svg-ease-out) var(--apex-svg-step);
+  }
 
-:is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) .svg-top {
-  translate: 0 10px;
-  rotate: 45deg;
-}
+  :is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) .svg-top {
+    translate: 0 10px;
+    rotate: 45deg;
+  }
 
-:is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) .svg-bottom {
-  translate: 0 -10px;
-  rotate: -45deg;
-}
+  :is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) .svg-bottom {
+    translate: 0 -10px;
+    rotate: -45deg;
+  }
 
-:is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) .svg-middle {
-  scale: 0 1;
-  opacity: 0;
-  transition:
-    scale var(--apex-svg-step) var(--apex-svg-ease-in),
-    opacity var(--apex-svg-step) var(--apex-svg-ease-in);
-}
+  :is(.is-toggled .apex-svg-toggle--close, .apex-svg-toggle[aria-expanded="true"]) .svg-middle {
+    scale: 0 1;
+    opacity: 0;
+    transition:
+      scale var(--apex-svg-step) var(--apex-svg-ease-in),
+      opacity var(--apex-svg-step) var(--apex-svg-ease-in);
+  }
 
-/* ------------------------------------------------------------------
+  /* ------------------------------------------------------------------
  * Motion safety
  * ------------------------------------------------------------------ */
-@media (prefers-reduced-motion: reduce) {
-  :where(
-    .apex-svg-toggle .svg-top,
-    .apex-svg-toggle .svg-bottom,
-    .apex-svg-toggle .svg-middle
-  ) {
-    transition: none !important;
+  @media (prefers-reduced-motion: reduce) {
+    :where(.apex-svg-toggle .svg-top, .apex-svg-toggle .svg-bottom, .apex-svg-toggle .svg-middle) {
+      transition: none !important;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: High Contrast
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-svg-button__wrapper button {
-    border-width: var(--apex-border-thick);
+  @media (prefers-contrast: more) {
+    .apex-svg-button__wrapper button {
+      border-width: var(--apex-border-thick);
+    }
+
+    .apex-svg-button__wrapper button:focus-visible {
+      outline-width: var(--apex-border-thick);
+    }
   }
 
-  .apex-svg-button__wrapper button:focus-visible {
-    outline-width: var(--apex-border-thick);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-svg-button__wrapper button {
-    border-color: ButtonText;
-    color: ButtonText;
-    background: ButtonFace;
+  @media (forced-colors: active) {
+    .apex-svg-button__wrapper button {
+      border-color: ButtonText;
+      color: ButtonText;
+      background: ButtonFace;
+    }
+
+    .apex-svg-button__wrapper button:hover {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .apex-svg-button__wrapper button:focus-visible {
+      outline-color: Highlight;
+    }
   }
 
-  .apex-svg-button__wrapper button:hover {
-    background-color: Highlight;
-    color: HighlightText;
-  }
-
-  .apex-svg-button__wrapper button:focus-visible {
-    outline-color: Highlight;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Print
    ========================================================================== */
 
-@media print {
-  .apex-svg-button__wrapper {
-    display: none !important;
+  @media print {
+    .apex-svg-button__wrapper {
+      display: none !important;
+    }
   }
-}
-
-
 } /* end @layer apex.components */

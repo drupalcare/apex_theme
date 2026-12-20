@@ -23,110 +23,110 @@
  */
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    List
    ========================================================================== */
 
-.action-links__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--apex-space-2xs);
-  margin-block: 0 var(--apex-space-m);
-  margin-inline: 0;
-  padding: 0;
-  list-style: none;
-}
+  .action-links__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--apex-space-2xs);
+    margin-block: 0 var(--apex-space-m);
+    margin-inline: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-.action-links-item {
-  margin: 0;
-  padding: 0;
-}
+  .action-links-item {
+    margin: 0;
+    padding: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Button
    ========================================================================== */
 
-.action-links .button-action {
-  /* The ring sits outside the fill, on the region, so it takes the region
-     text, as apex-base.css does for every filled button. */
-  --apex-focus-ring-color: var(--r-text);
-
-  display: inline-flex;
-  align-items: center;
-  gap: var(--apex-space-2xs);
-  padding-block: var(--apex-interactive-padding-block);
-  padding-inline: var(--apex-interactive-padding-inline);
-  font-weight: var(--apex-font-medium);
-  text-decoration: none;
-  color: var(--r-button-text);
-  background-color: var(--r-button-background);
-  border: var(--apex-form-border-width) var(--apex-form-border-style) var(--r-border);
-  border-radius: var(--apex-form-radius);
-  transition: color var(--apex-transition), background-color var(--apex-transition);
-}
-
-.action-links .button-action:hover {
-  color: var(--r-button-text-hover);
-  background-color: var(--r-button-background-hover);
-}
-
-.action-links .button-action:focus-visible {
-  color: var(--r-button-text-hover);
-  background-color: var(--r-button-background-hover);
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
-
-/* ==========================================================================
-   High Contrast Mode
-   ========================================================================== */
-
-@media (prefers-contrast: more) {
   .action-links .button-action {
-    border-width: var(--apex-border-medium);
+    /* The ring sits outside the fill, on the region, so it takes the region
+     text, as apex-base.css does for every filled button. */
+    --apex-focus-ring-color: var(--r-text);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--apex-space-2xs);
+    padding-block: var(--apex-interactive-padding-block);
+    padding-inline: var(--apex-interactive-padding-inline);
+    font-weight: var(--apex-font-medium);
+    text-decoration: none;
+    color: var(--r-button-text);
+    background-color: var(--r-button-background);
+    border: var(--apex-form-border-width) var(--apex-form-border-style) var(--r-border);
+    border-radius: var(--apex-form-radius);
+    transition:
+      color var(--apex-transition),
+      background-color var(--apex-transition);
   }
 
   .action-links .button-action:hover {
-    text-decoration: underline;
-  }
-}
-
-/* ==========================================================================
-   Accessibility: Forced Colors
-   ========================================================================== */
-
-@media (forced-colors: active) {
-  .action-links .button-action {
-    color: ButtonText;
-    background-color: ButtonFace;
-    border-color: ButtonText;
+    color: var(--r-button-text-hover);
+    background-color: var(--r-button-background-hover);
   }
 
   .action-links .button-action:focus-visible {
-    outline-color: Highlight;
+    color: var(--r-button-text-hover);
+    background-color: var(--r-button-background-hover);
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+  @media (prefers-contrast: more) {
+    .action-links .button-action {
+      border-width: var(--apex-border-medium);
+    }
+
+    .action-links .button-action:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+  @media (forced-colors: active) {
+    .action-links .button-action {
+      color: ButtonText;
+      background-color: ButtonFace;
+      border-color: ButtonText;
+    }
+
+    .action-links .button-action:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .action-links .button-action {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .action-links .button-action {
+      transition: none;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-/* An action button does nothing on paper. */
-@media print {
-  .action-links {
-    display: none;
+  /* An action button does nothing on paper. */
+  @media print {
+    .action-links {
+      display: none;
+    }
   }
-}
-
 } /* end @layer apex.theme */

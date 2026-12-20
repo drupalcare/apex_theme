@@ -18,154 +18,152 @@
  */
 
 @layer apex.components {
-
-/* ==========================================================================
+  /* ==========================================================================
    Page column
    ========================================================================== */
 
-.apex-maintenance {
-  align-items: center;
-  justify-content: center;
-  gap: var(--apex-space-l);
-  padding-block: var(--apex-space-2xl);
-  padding-inline: var(--apex-space-m);
-  background-color: var(--r-background, Canvas);
-  color: var(--r-text, CanvasText);
-}
+  .apex-maintenance {
+    align-items: center;
+    justify-content: center;
+    gap: var(--apex-space-l);
+    padding-block: var(--apex-space-2xl);
+    padding-inline: var(--apex-space-m);
+    background-color: var(--r-background, Canvas);
+    color: var(--r-text, CanvasText);
+  }
 
-.apex-maintenance__header,
-.apex-maintenance__main {
-  inline-size: 100%;
-  max-inline-size: var(--apex-content-width);
-}
+  .apex-maintenance__header,
+  .apex-maintenance__main {
+    inline-size: 100%;
+    max-inline-size: var(--apex-content-width);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Branding
    ========================================================================== */
 
-.apex-maintenance__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--apex-space-s);
-}
+  .apex-maintenance__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--apex-space-s);
+  }
 
-/* The logo is often an SVG with only a viewBox, which gives an <img> no
+  /* The logo is often an SVG with only a viewBox, which gives an <img> no
    intrinsic size; --apex-logo-size (apex-tokens.css) sizes it, as the
    header does. */
-.apex-maintenance__logo img {
-  display: block;
-  inline-size: var(--apex-logo-size);
-  block-size: auto;
-}
+  .apex-maintenance__logo img {
+    display: block;
+    inline-size: var(--apex-logo-size);
+    block-size: auto;
+  }
 
-.apex-maintenance__site-name {
-  font-size: var(--apex-text-xl);
-  font-weight: var(--apex-font-bold);
-  color: var(--r-heading, CanvasText);
-  text-decoration: none;
-}
+  .apex-maintenance__site-name {
+    font-size: var(--apex-text-xl);
+    font-weight: var(--apex-font-bold);
+    color: var(--r-heading, CanvasText);
+    text-decoration: none;
+  }
 
-.apex-maintenance__site-name:hover {
-  text-decoration: underline;
-}
+  .apex-maintenance__site-name:hover {
+    text-decoration: underline;
+  }
 
-.apex-maintenance__site-name:focus-visible,
-.apex-maintenance__logo:focus-visible {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
+  .apex-maintenance__site-name:focus-visible,
+  .apex-maintenance__logo:focus-visible {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
+  }
 
-.apex-maintenance__slogan {
-  margin: 0;
-  font-size: var(--apex-text-xs);
-}
+  .apex-maintenance__slogan {
+    margin: 0;
+    font-size: var(--apex-text-xs);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Title, messages, content
    ========================================================================== */
 
-.apex-maintenance__main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--apex-space-m);
-  padding-block-start: var(--apex-space-m);
-  border-block-start: var(--apex-border-thin) solid var(--r-border, CanvasText);
-}
+  .apex-maintenance__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--apex-space-m);
+    padding-block-start: var(--apex-space-m);
+    border-block-start: var(--apex-border-thin) solid var(--r-border, CanvasText);
+  }
 
-.apex-maintenance__title {
-  margin: 0;
-  color: var(--r-heading, CanvasText);
-}
+  .apex-maintenance__title {
+    margin: 0;
+    color: var(--r-heading, CanvasText);
+  }
 
-.apex-maintenance__content > :first-child {
-  margin-block-start: 0;
-}
+  .apex-maintenance__content > :first-child {
+    margin-block-start: 0;
+  }
 
-.apex-maintenance__content > :last-child {
-  margin-block-end: 0;
-}
+  .apex-maintenance__content > :last-child {
+    margin-block-end: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    High Contrast Mode
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .apex-maintenance__main {
-    border-block-start-width: var(--apex-border-thick);
+  @media (prefers-contrast: more) {
+    .apex-maintenance__main {
+      border-block-start-width: var(--apex-border-thick);
+    }
+
+    .apex-maintenance__site-name {
+      text-decoration: underline;
+    }
   }
 
-  .apex-maintenance__site-name {
-    text-decoration: underline;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .apex-maintenance {
-    background-color: Canvas;
-    color: CanvasText;
+  @media (forced-colors: active) {
+    .apex-maintenance {
+      background-color: Canvas;
+      color: CanvasText;
+    }
+
+    .apex-maintenance__site-name,
+    .apex-maintenance__title {
+      color: CanvasText;
+    }
+
+    .apex-maintenance__main {
+      border-block-start-color: CanvasText;
+    }
   }
 
-  .apex-maintenance__site-name,
-  .apex-maintenance__title {
-    color: CanvasText;
-  }
-
-  .apex-maintenance__main {
-    border-block-start-color: CanvasText;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-/* Nothing here animates; the query is present per the CSS contract. */
-@media (prefers-reduced-motion: reduce) {
-  .apex-maintenance {
-    scroll-behavior: auto;
+  /* Nothing here animates; the query is present per the CSS contract. */
+  @media (prefers-reduced-motion: reduce) {
+    .apex-maintenance {
+      scroll-behavior: auto;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  .apex-maintenance {
-    min-block-size: 0;
-    padding: 0;
-    background-color: transparent;
-    color: inherit;
-  }
+  @media print {
+    .apex-maintenance {
+      min-block-size: 0;
+      padding: 0;
+      background-color: transparent;
+      color: inherit;
+    }
 
-  .apex-maintenance__site-name {
-    color: inherit;
+    .apex-maintenance__site-name {
+      color: inherit;
+    }
   }
-}
-
 } /* end @layer apex.components */

@@ -21,8 +21,8 @@
  */
 
 @layer apex.tokens {
-:root {
-  /* ==========================================================================
+  :root {
+    /* ==========================================================================
      FLUID TYPOGRAPHY SCALE
      ==========================================================================
      Modular scale with interpolating ratios:
@@ -38,16 +38,16 @@
      TypeScaleTokenDefaultsDriftTest; xs and 2xs both sit on the floor.
      ========================================================================== */
 
-  --apex-text-2xs: 0.875rem;
-  --apex-text-xs: 0.875rem;
-  --apex-text-base: clamp(0.875rem, 0.838rem + 0.1852vw, 1rem);
-  --apex-text-lg: clamp(0.96rem, 0.8741rem + 0.4296vw, 1.25rem);
-  --apex-text-xl: clamp(1.152rem, 1.0304rem + 0.6081vw, 1.5625rem);
-  --apex-text-2xl: clamp(1.3824rem, 1.2133rem + 0.8455vw, 1.9531rem);
-  --apex-text-3xl: clamp(1.6589rem, 1.427rem + 1.1593vw, 2.4414rem);
-  --apex-text-4xl: clamp(1.9907rem, 1.6763rem + 1.572vw, 3.0518rem);
+    --apex-text-2xs: 0.875rem;
+    --apex-text-xs: 0.875rem;
+    --apex-text-base: clamp(0.875rem, 0.838rem + 0.1852vw, 1rem);
+    --apex-text-lg: clamp(0.96rem, 0.8741rem + 0.4296vw, 1.25rem);
+    --apex-text-xl: clamp(1.152rem, 1.0304rem + 0.6081vw, 1.5625rem);
+    --apex-text-2xl: clamp(1.3824rem, 1.2133rem + 0.8455vw, 1.9531rem);
+    --apex-text-3xl: clamp(1.6589rem, 1.427rem + 1.1593vw, 2.4414rem);
+    --apex-text-4xl: clamp(1.9907rem, 1.6763rem + 1.572vw, 3.0518rem);
 
-  /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
      Per-Step Line Heights
      --------------------------------------------------------------------------
      Unitless line-height values paired with each type scale step.
@@ -61,16 +61,16 @@
      the fluid type scale.
      -------------------------------------------------------------------------- */
 
-  --apex-leading-2xs: 1.65;
-  --apex-leading-xs: 1.6;
-  --apex-leading-base: 1.5;
-  --apex-leading-lg: 1.4;
-  --apex-leading-xl: 1.35;
-  --apex-leading-2xl: 1.3;
-  --apex-leading-3xl: 1.25;
-  --apex-leading-4xl: 1.2;
+    --apex-leading-2xs: 1.65;
+    --apex-leading-xs: 1.6;
+    --apex-leading-base: 1.5;
+    --apex-leading-lg: 1.4;
+    --apex-leading-xl: 1.35;
+    --apex-leading-2xl: 1.3;
+    --apex-leading-3xl: 1.25;
+    --apex-leading-4xl: 1.2;
 
-  /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
      Display Sizes
      --------------------------------------------------------------------------
      Headline and statement sizes above --apex-text-4xl, for hero titles,
@@ -81,32 +81,32 @@
      Maxima: 60, 76, 96, 120 and 152 px.
      -------------------------------------------------------------------------- */
 
-  --apex-display-sm: clamp(2rem, 1.4815rem + 2.5926vw, 3.75rem);
-  --apex-display-md: clamp(2.25rem, 1.5093rem + 3.7037vw, 4.75rem);
-  --apex-display-lg: clamp(2.5rem, 1.463rem + 5.1852vw, 6rem);
-  --apex-display-xl: clamp(3rem, 1.6667rem + 6.6667vw, 7.5rem);
-  --apex-display-2xl: clamp(3rem, 1.0741rem + 9.6296vw, 9.5rem);
-  --apex-leading-display: 1.1;
+    --apex-display-sm: clamp(2rem, 1.4815rem + 2.5926vw, 3.75rem);
+    --apex-display-md: clamp(2.25rem, 1.5093rem + 3.7037vw, 4.75rem);
+    --apex-display-lg: clamp(2.5rem, 1.463rem + 5.1852vw, 6rem);
+    --apex-display-xl: clamp(3rem, 1.6667rem + 6.6667vw, 7.5rem);
+    --apex-display-2xl: clamp(3rem, 1.0741rem + 9.6296vw, 9.5rem);
+    --apex-leading-display: 1.1;
 
-  /**
+    /**
    * Body line height: the one fact every reading-text line height derives
    * from (apex-variables.css derives --apex-leading-tight..relaxed from it).
    * This is the default; apex_typography writes the owner's value (fluid
    * auto or fixed) onto the page wrapper at runtime, which beats this by
    * being declared on a nearer element. Consumers carry no fallback.
    */
-  --apex-body-line-height: var(--apex-leading-base);
+    --apex-body-line-height: var(--apex-leading-base);
 
-  /**
+    /**
    * Font line-height adjustment: the multiplier apex_font derives from the
    * chosen body font's x-height. The default is 1, the identity, so every
    * `calc(... * var(--apex-font-lh-adjust))` stays valid with apex_font off.
    * apex_font writes its value onto `:root` in `@layer apex.base`, which
    * outranks this.
    */
-  --apex-font-lh-adjust: 1;
+    --apex-font-lh-adjust: 1;
 
-  /* ==========================================================================
+    /* ==========================================================================
      FLUID SPACING SCALE
      ==========================================================================
      Individual space values - each a multiple of the base font size.
@@ -117,17 +117,17 @@
        m=1.5  l=2.0  xl=3.0  2xl=4.0  3xl=6.0
      ========================================================================== */
 
-  --apex-space-3xs: clamp(0.2rem, 0.1852rem + 0.0741vw, 0.25rem);
-  --apex-space-2xs: clamp(0.4rem, 0.3704rem + 0.1481vw, 0.5rem);
-  --apex-space-xs: clamp(0.6rem, 0.5556rem + 0.2222vw, 0.75rem);
-  --apex-space-s: clamp(0.8rem, 0.7407rem + 0.2963vw, 1rem);
-  --apex-space-m: clamp(1.2rem, 1.1111rem + 0.4444vw, 1.5rem);
-  --apex-space-l: clamp(1.6rem, 1.4815rem + 0.5926vw, 2rem);
-  --apex-space-xl: clamp(2.4rem, 2.2222rem + 0.8889vw, 3rem);
-  --apex-space-2xl: clamp(3.2rem, 2.963rem + 1.1852vw, 4rem);
-  --apex-space-3xl: clamp(4.8rem, 4.4444rem + 1.7778vw, 6rem);
+    --apex-space-3xs: clamp(0.2rem, 0.1852rem + 0.0741vw, 0.25rem);
+    --apex-space-2xs: clamp(0.4rem, 0.3704rem + 0.1481vw, 0.5rem);
+    --apex-space-xs: clamp(0.6rem, 0.5556rem + 0.2222vw, 0.75rem);
+    --apex-space-s: clamp(0.8rem, 0.7407rem + 0.2963vw, 1rem);
+    --apex-space-m: clamp(1.2rem, 1.1111rem + 0.4444vw, 1.5rem);
+    --apex-space-l: clamp(1.6rem, 1.4815rem + 0.5926vw, 2rem);
+    --apex-space-xl: clamp(2.4rem, 2.2222rem + 0.8889vw, 3rem);
+    --apex-space-2xl: clamp(3.2rem, 2.963rem + 1.1852vw, 4rem);
+    --apex-space-3xl: clamp(4.8rem, 4.4444rem + 1.7778vw, 6rem);
 
-  /* ==========================================================================
+    /* ==========================================================================
      FLUID SPACE PAIRS - ONE-UP
      ==========================================================================
      Adjacent size pairs for moderate viewport-responsive spacing.
@@ -135,17 +135,17 @@
      next size up (desktop). Good for component padding, card gaps.
      ========================================================================== */
 
-  --apex-space-3xs-2xs: clamp(0.2rem, 0.1111rem + 0.4444vw, 0.5rem);
-  --apex-space-2xs-xs: clamp(0.4rem, 0.2963rem + 0.5185vw, 0.75rem);
-  --apex-space-xs-s: clamp(0.6rem, 0.4815rem + 0.5926vw, 1rem);
-  --apex-space-xs-m: clamp(0.6rem, 0.3333rem + 1.3333vw, 1.5rem);
-  --apex-space-s-m: clamp(0.8rem, 0.5926rem + 1.037vw, 1.5rem);
-  --apex-space-m-l: clamp(1.2rem, 0.963rem + 1.1852vw, 2rem);
-  --apex-space-l-xl: clamp(1.6rem, 1.1852rem + 2.0741vw, 3rem);
-  --apex-space-xl-2xl: clamp(2.4rem, 1.9259rem + 2.3704vw, 4rem);
-  --apex-space-2xl-3xl: clamp(3.2rem, 2.3704rem + 4.1481vw, 6rem);
+    --apex-space-3xs-2xs: clamp(0.2rem, 0.1111rem + 0.4444vw, 0.5rem);
+    --apex-space-2xs-xs: clamp(0.4rem, 0.2963rem + 0.5185vw, 0.75rem);
+    --apex-space-xs-s: clamp(0.6rem, 0.4815rem + 0.5926vw, 1rem);
+    --apex-space-xs-m: clamp(0.6rem, 0.3333rem + 1.3333vw, 1.5rem);
+    --apex-space-s-m: clamp(0.8rem, 0.5926rem + 1.037vw, 1.5rem);
+    --apex-space-m-l: clamp(1.2rem, 0.963rem + 1.1852vw, 2rem);
+    --apex-space-l-xl: clamp(1.6rem, 1.1852rem + 2.0741vw, 3rem);
+    --apex-space-xl-2xl: clamp(2.4rem, 1.9259rem + 2.3704vw, 4rem);
+    --apex-space-2xl-3xl: clamp(3.2rem, 2.3704rem + 4.1481vw, 6rem);
 
-  /* ==========================================================================
+    /* ==========================================================================
      FLUID SPACE PAIRS - CUSTOM
      ==========================================================================
      Multi-step pairs for dramatic viewport-responsive spacing.
@@ -153,12 +153,12 @@
      section gaps, hero spacing, and page-level margins.
      ========================================================================== */
 
-  --apex-space-s-l: clamp(0.8rem, 0.4444rem + 1.7778vw, 2rem);
-  --apex-space-s-xl: clamp(0.8rem, 0.1481rem + 3.2593vw, 3rem);
-  --apex-space-m-xl: clamp(1.2rem, 0.6667rem + 2.6667vw, 3rem);
-  --apex-space-l-2xl: clamp(1.6rem, 0.8889rem + 3.5556vw, 4rem);
+    --apex-space-s-l: clamp(0.8rem, 0.4444rem + 1.7778vw, 2rem);
+    --apex-space-s-xl: clamp(0.8rem, 0.1481rem + 3.2593vw, 3rem);
+    --apex-space-m-xl: clamp(1.2rem, 0.6667rem + 2.6667vw, 3rem);
+    --apex-space-l-2xl: clamp(1.6rem, 0.8889rem + 3.5556vw, 4rem);
 
-  /* ==========================================================================
+    /* ==========================================================================
      SEMANTIC LAYOUT ALIASES
      ==========================================================================
      Map fluid tokens to specific layout purposes.
@@ -169,49 +169,49 @@
      replaces that alias with a custom clamp() via dynamic CSS.
      ========================================================================== */
 
-  /**
+    /**
    * Container gap - space between grid columns.
    * Default: space-m (×1.5 = 24px at desktop) - matches install default.
    * Override: width__container_gap_value when auto is off.
    */
-  --apex-container-gap: var(--apex-space-s-m);
+    --apex-container-gap: var(--apex-space-s-m);
 
-  /**
+    /**
    * Region padding (vertical) - top/bottom padding inside regions.
    * Default: space-xs-m pair (10px mobile → 24px desktop) - matches install default.
    * Override: width__region_padding_block_value when auto is off.
    */
-  --apex-region-padding-block: var(--apex-space-xs-m);
+    --apex-region-padding-block: var(--apex-space-xs-m);
 
-  /**
+    /**
    * Region padding (horizontal) - left/right padding inside regions.
    * Default: space-s (×1.0 = 16px at desktop) - matches install default.
    * Override: width__region_padding_inline_value when auto is off.
    */
-  --apex-region-padding-inline: var(--apex-space-xs-s);
+    --apex-region-padding-inline: var(--apex-space-xs-s);
 
-  /**
+    /**
    * Section gap - vertical space between major page sections.
    * Uses a dramatic pair for responsive shrinking on mobile.
    */
-  --apex-section-gap: var(--apex-space-m-xl);
+    --apex-section-gap: var(--apex-space-m-xl);
 
-  /**
+    /**
    * Grid gap - default gap for multi-column grids.
    */
-  --apex-grid-gap: var(--apex-space-s-m);
+    --apex-grid-gap: var(--apex-space-s-m);
 
-  /**
+    /**
    * Card/component internal padding.
    */
-  --apex-component-padding: var(--apex-space-xs-s);
+    --apex-component-padding: var(--apex-space-xs-s);
 
-  /**
+    /**
    * Stack gap - vertical space between stacked items (lists, form fields).
    */
-  --apex-stack-gap: var(--apex-space-2xs-xs);
+    --apex-stack-gap: var(--apex-space-2xs-xs);
 
-  /**
+    /**
    * Header logo size.
    *
    * The size lives here because an SVG need not carry one: `apex_theme/logo.svg`
@@ -221,10 +221,10 @@
    *
    * A sub-theme overrides this one property rather than editing an SVG.
    */
-  --apex-logo-size: 110px;
-}
+    --apex-logo-size: 110px;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    HERO TITLE SCALE
    ==========================================================================
    The hero heading is the page's h1 size times this factor
@@ -233,11 +233,11 @@
    a vertical does not set its own. Declared on the hero, its only consumer.
    ========================================================================== */
 
-.apex-hero {
-  --apex-hero-title-scale: 1;
-}
+  .apex-hero {
+    --apex-hero-title-scale: 1;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    STACKED LINK ROW GAP (WCAG 2.5.8 target spacing)
    ==========================================================================
    A stack of links is a stack of tap targets. Each row sits at least
@@ -250,8 +250,7 @@
    the property is declared on that class, not on :root.
    ========================================================================== */
 
-.apex-field--items-stacked {
-  --apex-stacked-link-row-gap: max(0px, calc(var(--apex-target-spacing-min) - 1lh));
-}
-
+  .apex-field--items-stacked {
+    --apex-stacked-link-row-gap: max(0px, calc(var(--apex-target-spacing-min) - 1lh));
+  }
 } /* end @layer apex.tokens */

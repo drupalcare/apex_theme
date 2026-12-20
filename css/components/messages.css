@@ -24,127 +24,125 @@
  * @license   SPDX-License-Identifier: GPL-2.0-or-later
  */
 
-
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    Layout - message list and containers.
    ========================================================================== */
 
-/**
+  /**
  * Ensure the main message text inherits the per-type color while avoiding
  * overriding colors inside debug dumps or unrelated nested widgets.
  */
-.apex-message .messages__content,
-.apex-message .messages__content *:not(pre, pre.sf-dump, pre.sf-dump *, pre.sf-dump .sf-dump-default),
-.webform-message .apex-message.messages--webform .messages__content,
-.webform-message .apex-message.messages--webform .messages__content *:not(pre, pre.sf-dump, pre.sf-dump *, pre.sf-dump .sf-dump-default) {
-  color: inherit;
-}
+  .apex-message .messages__content,
+  .apex-message .messages__content *:not(pre, pre.sf-dump, pre.sf-dump *, pre.sf-dump .sf-dump-default),
+  .webform-message .apex-message.messages--webform .messages__content,
+  .webform-message .apex-message.messages--webform .messages__content *:not(pre, pre.sf-dump, pre.sf-dump *, pre.sf-dump .sf-dump-default) {
+    color: inherit;
+  }
 
-.messages-list,
-.webform-message .apex-message.messages--webform .messages-list {
-  display: grid !important;
-  padding-block: 0 !important;
-  padding-inline-start: 0 !important;
-  padding-inline-end: 0 !important;
-  list-style: none !important;
-}
+  .messages-list,
+  .webform-message .apex-message.messages--webform .messages-list {
+    display: grid !important;
+    padding-block: 0 !important;
+    padding-inline-start: 0 !important;
+    padding-inline-end: 0 !important;
+    list-style: none !important;
+  }
 
-/* Prevent grid children from overflowing */
-.messages-list > *,
-.webform-message .apex-message.messages--webform .messages-list > * {
-  min-inline-size: 0;
-}
+  /* Prevent grid children from overflowing */
+  .messages-list > *,
+  .webform-message .apex-message.messages--webform .messages-list > * {
+    min-inline-size: 0;
+  }
 
-/* Additional specificity to override contrib modules. */
-.webform-message .apex-message.messages--webform .apex-message.messages-list__item {
-  background-image: none;
-}
+  /* Additional specificity to override contrib modules. */
+  .webform-message .apex-message.messages--webform .apex-message.messages-list__item {
+    background-image: none;
+  }
 
-.webform-message--close a.webform-message__link,
-.webform-message .apex-message.messages--webform .messages__button {
-  display: none !important;
-}
+  .webform-message--close a.webform-message__link,
+  .webform-message .apex-message.messages--webform .messages__button {
+    display: none !important;
+  }
 
-.messages__list {
-  margin-block: 0;
-  margin-inline-start: 0;
-  margin-inline-end: 0;
-  padding-block: 0;
-  padding-inline-start: 0;
-  padding-inline-end: 0;
-  list-style: none;
-}
+  .messages__list {
+    margin-block: 0;
+    margin-inline-start: 0;
+    margin-inline-end: 0;
+    padding-block: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 0;
+    list-style: none;
+  }
 
-.messages__container {
-  display: flex;
-  flex-grow: 1;
-}
+  .messages__container {
+    display: flex;
+    flex-grow: 1;
+  }
 
-.messages__button,
-.messages__header {
-  flex-shrink: 0;
-  display: inline-flex;
-  justify-content: center;
-}
+  .messages__button,
+  .messages__header {
+    flex-shrink: 0;
+    display: inline-flex;
+    justify-content: center;
+  }
 
-.messages__header.no-icon {
-  margin-inline-end: 0;
-}
+  .messages__header.no-icon {
+    margin-inline-end: 0;
+  }
 
-.messages__content {
-  overflow: auto;
-  flex: 1;
-}
+  .messages__content {
+    overflow: auto;
+    flex: 1;
+  }
 
-.apex-message,
-.apex-message .messages__container,
-.apex-message .messages__content {
-  min-width: 0;
-  max-width: 100%;
-}
+  .apex-message,
+  .apex-message .messages__container,
+  .apex-message .messages__content {
+    min-width: 0;
+    max-width: 100%;
+  }
 
-.apex-message .messages__content {
-  overflow-wrap: anywhere;
-}
+  .apex-message .messages__content {
+    overflow-wrap: anywhere;
+  }
 
-.apex-page .messages__button > button {
-  border-radius: 50%;
-  padding: 0;
-}
+  .apex-page .messages__button > button {
+    border-radius: 50%;
+    padding: 0;
+  }
 
-.apex-message pre {
-  margin: 0;
-}
+  .apex-message pre {
+    margin: 0;
+  }
 
-/* The message box paints the ground; its content area stays clear of it. The
+  /* The message box paints the ground; its content area stays clear of it. The
    old rule also wrote `--r-background: transparent` here, which handed
    `transparent` to every `color-mix()` surface inside (see
    RegionBackgroundCssService.php:300-305); only the background is cleared now.
    Scoped by the wrapper class from status-messages.html.twig, not an ID. */
-.messages-list .messages__content,
-.messages-list .messages__content > *:not(pre, pre.sf-dump *, pre.sf-dump *, pre.sf-dump .sf-dump-default) {
-  background-color: transparent !important;
-}
+  .messages-list .messages__content,
+  .messages-list .messages__content > *:not(pre, pre.sf-dump *, pre.sf-dump *, pre.sf-dump .sf-dump-default) {
+    background-color: transparent !important;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Close button - base styles and SVG sizing.
    ========================================================================== */
 
-.messages__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border: 0;
-  background: none;
-  appearance: none;
-  border-radius: 50%;
-  color: inherit;
-}
+  .messages__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    appearance: none;
+    border-radius: 50%;
+    color: inherit;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Icons - Google Material SVG files, drawn by CSS (no inline SVG markup).
    images/icons/material/SOURCE.md names each file. The glyph is a mask
    painted with currentColor, so each design colors it through `color` on
@@ -152,132 +150,128 @@
    The toast (apex_toast) carries the same classes, so it gets these too.
    ========================================================================== */
 
-.apex-message--status {
-  --apex-msg-icon: url("../../images/icons/material/check_circle.svg");
-}
-
-.apex-message--warning {
-  --apex-msg-icon: url("../../images/icons/material/warning.svg");
-}
-
-.apex-message--error {
-  --apex-msg-icon: url("../../images/icons/material/error.svg");
-}
-
-.apex-message--info {
-  --apex-msg-icon: url("../../images/icons/material/info.svg");
-}
-
-.messages__icon::before,
-.messages__close::before {
-  content: "";
-  display: block;
-  flex: none;
-  inline-size: 100%;
-  block-size: 100%;
-  min-inline-size: 1em;
-  min-block-size: 1em;
-  background-color: currentcolor;
-  mask-image: var(--apex-msg-icon, url("../../images/icons/material/info.svg"));
-  mask-position: center;
-  mask-repeat: no-repeat;
-  mask-size: contain;
-}
-
-.messages__close::before {
-  mask-image: url("../../images/icons/material/close.svg");
-}
-
-/* Markup that still carries its own inline SVG (apex_toast's toast shell)
-   shows the file glyph above, not a second icon. */
-.messages__icon > svg,
-.messages__close > svg {
-  display: none;
-}
-
-.messages__close {
-  /* The ring's color is fed here, not restated below. The global token is
-     `currentcolor`, which inside a message is the message's own tinted text
-     (a pink ring on a pink panel, under WCAG 1.4.11's 3:1). `CanvasText`
-     contrasts with the panel by construction and survives forced-colors.
-     Feeding the variable avoids a second `outline` declaration. */
-  --apex-focus-ring-color: CanvasText;
-}
-
-.messages__close:focus-visible {
-  outline: var(--apex-border-medium) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-px2);
-}
-
-/* ==========================================================================
-   ACCESSIBILITY MEDIA QUERIES
-   ========================================================================== */
-
-/**
- * High contrast - stronger message borders.
- */
-@media (prefers-contrast: more) {
-  .apex-message {
-    border-width: var(--apex-border-medium);
-  }
-
-}
-
-/**
- * Forced colors (Windows High Contrast).
- */
-@media (forced-colors:active) {
-  .apex-message {
-    border-color: CanvasText;
-    background-color: Canvas;
-    color: CanvasText;
-    forced-color-adjust: none;
-  }
-
-  .apex-message--error {
-    border-color: LinkText;
+  .apex-message--status {
+    --apex-msg-icon: url("../../images/icons/material/check_circle.svg");
   }
 
   .apex-message--warning {
-    border-color: Mark;
+    --apex-msg-icon: url("../../images/icons/material/warning.svg");
   }
 
-  .apex-message--status {
-    border-color: Highlight;
+  .apex-message--error {
+    --apex-msg-icon: url("../../images/icons/material/error.svg");
   }
 
   .apex-message--info {
-    border-color: Highlight;
+    --apex-msg-icon: url("../../images/icons/material/info.svg");
   }
 
   .messages__icon::before,
   .messages__close::before {
-    background-color: CanvasText;
+    content: "";
+    display: block;
+    flex: none;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 1em;
+    min-block-size: 1em;
+    background-color: currentcolor;
+    mask-image: var(--apex-msg-icon, url("../../images/icons/material/info.svg"));
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
   }
 
-  /* `.apex-message` raises this above a design's own `.messages__close`
+  .messages__close::before {
+    mask-image: url("../../images/icons/material/close.svg");
+  }
+
+  /* Markup that still carries its own inline SVG (apex_toast's toast shell)
+   shows the file glyph above, not a second icon. */
+  .messages__icon > svg,
+  .messages__close > svg {
+    display: none;
+  }
+
+  .messages__close {
+    /* The ring's color is fed here, not restated below. The global token is
+     `currentcolor`, which inside a message is the message's own tinted text
+     (a pink ring on a pink panel, under WCAG 1.4.11's 3:1). `CanvasText`
+     contrasts with the panel by construction and survives forced-colors.
+     Feeding the variable avoids a second `outline` declaration. */
+    --apex-focus-ring-color: CanvasText;
+  }
+
+  .messages__close:focus-visible {
+    outline: var(--apex-border-medium) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-px2);
+  }
+
+  /* ==========================================================================
+   ACCESSIBILITY MEDIA QUERIES
+   ========================================================================== */
+
+  /**
+ * High contrast - stronger message borders.
+ */
+  @media (prefers-contrast: more) {
+    .apex-message {
+      border-width: var(--apex-border-medium);
+    }
+  }
+
+  /**
+ * Forced colors (Windows High Contrast).
+ */
+  @media (forced-colors: active) {
+    .apex-message {
+      border-color: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .apex-message--error {
+      border-color: LinkText;
+    }
+
+    .apex-message--warning {
+      border-color: Mark;
+    }
+
+    .apex-message--status {
+      border-color: Highlight;
+    }
+
+    .apex-message--info {
+      border-color: Highlight;
+    }
+
+    .messages__icon::before,
+    .messages__close::before {
+      background-color: CanvasText;
+    }
+
+    /* `.apex-message` raises this above a design's own `.messages__close`
      border (a design file loads after this base), so the ring stays
      CanvasText in forced colors whichever design is chosen. */
-  .apex-message .messages__close {
-    color: CanvasText;
-    border-color: CanvasText;
+    .apex-message .messages__close {
+      color: CanvasText;
+      border-color: CanvasText;
+    }
   }
 
-}
-
-/* ==========================================================================
+  /* ==========================================================================
  PRINT - simplify messages.
  ========================================================================== */
-@media print {
-  .apex-message {
-    box-shadow: none;
-    border-width: var(--apex-border-thin);
-    border-style: solid;
-    border-color: currentcolor;
-    background: none;
-    color: inherit;
+  @media print {
+    .apex-message {
+      box-shadow: none;
+      border-width: var(--apex-border-thin);
+      border-style: solid;
+      border-color: currentcolor;
+      background: none;
+      color: inherit;
+    }
   }
-
-}
-
 } /* end @layer apex.theme */

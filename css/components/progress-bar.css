@@ -21,8 +21,7 @@
  */
 
 @layer apex.tokens {
-
-/* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
+  /* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
    Order). Defaults go in apex.tokens so a module can outrank them: the ladder
    puts apex.tokens below apex.components, so any module rule wins on layer
    alone. Styling goes in apex.theme below.
@@ -32,140 +31,131 @@
    root (it sets --apex-progress-percent inline there), and __track, __bar and
    __percentage are its children. Custom properties inherit, so the children
    receive them. */
-.progress {
-  /* Progress bar sizing - static pixel tokens */
-  --apex-progress-height: var(--apex-px20);
-  --apex-progress-border-radius: var(--apex-px10);
+  .progress {
+    /* Progress bar sizing - static pixel tokens */
+    --apex-progress-height: var(--apex-px20);
+    --apex-progress-border-radius: var(--apex-px10);
 
-  /* Core's `progress.module.css` hardcoded `min-width: 100px` on the track.
+    /* Core's `progress.module.css` hardcoded `min-width: 100px` on the track.
      That file no longer loads (see apex_theme.info.yml), so the floor is ours
      now and it is a token like everything else. 100px is core's own value,
      kept deliberately: a track narrower than that cannot show a readable
      fill. */
-  --apex-progress-min-width: 100px;
+    --apex-progress-min-width: 100px;
 
-  /* Progress bar typography - fluid type scale token */
-  --apex-progress-font-size: var(--apex-text-2xs);
+    /* Progress bar typography - fluid type scale token */
+    --apex-progress-font-size: var(--apex-text-2xs);
 
-  /* Progress bar animation */
-  --apex-progress-animation-duration: 1.5s;
-}
-
+    /* Progress bar animation */
+    --apex-progress-animation-duration: 1.5s;
+  }
 }
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Progress Bar Container
    ========================================================================== */
 
-.progress {
-  /* Core's `.progress { position: relative }` came from a file this theme no
+  .progress {
+    /* Core's `.progress { position: relative }` came from a file this theme no
      longer loads. It is not decoration -- `.progress__bar` is absolutely
      positioned and needs a containing block. */
-  position: relative;
-  margin-block: var(--apex-space-s);
-}
+    position: relative;
+    margin-block: var(--apex-space-s);
+  }
 
-.progress__label {
-  display: block;
-  margin-block-end: var(--apex-space-2xs);
-  font-weight: var(--apex-font-medium);
-  color: var(--r-text);
-}
+  .progress__label {
+    display: block;
+    margin-block-end: var(--apex-space-2xs);
+    font-weight: var(--apex-font-medium);
+    color: var(--r-text);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Progress Track
    ========================================================================== */
 
-.progress__track {
-  position: relative;
-  min-inline-size: var(--apex-progress-min-width);
-  max-inline-size: 100%;
-  block-size: var(--apex-progress-height);
-  background-color: var(--r-border);
-  border-radius: var(--apex-progress-border-radius);
-  /* `clip` — fill bar is a fixed-height track, no scrolling. */
-  overflow: clip;
-}
+  .progress__track {
+    position: relative;
+    min-inline-size: var(--apex-progress-min-width);
+    max-inline-size: 100%;
+    block-size: var(--apex-progress-height);
+    background-color: var(--r-border);
+    border-radius: var(--apex-progress-border-radius);
+    /* `clip` — fill bar is a fixed-height track, no scrolling. */
+    overflow: clip;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Progress Bar Fill
    ========================================================================== */
 
-/* `inline-size` and `background-color` would lose to core's un-layered
+  /* `inline-size` and `background-color` would lose to core's un-layered
    `progress.module.css` (`width: 3%`, `background-color: #000`), since an
    un-layered declaration beats every `@layer`; the theme's `.info.yml`
    `libraries-override` stops that file loading, so these tokens paint.
    `progress.js:81` still sets an inline width for JavaScript batches, which
    beats this by design. */
-.progress__bar {
-  /* The `0%` fallback is "no progress yet", not a duplicated design value:
+  .progress__bar {
+    /* The `0%` fallback is "no progress yet", not a duplicated design value:
      with nothing published by the template there is nothing to fill. */
-  inline-size: var(--apex-progress-percent, 0%);
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  block-size: 100%;
-  background-color: var(--r-button-background);
-  border-radius: var(--apex-progress-border-radius);
-  transition: inline-size var(--apex-duration-slow) var(--apex-ease-in-out);
-}
+    inline-size: var(--apex-progress-percent, 0%);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    block-size: 100%;
+    background-color: var(--r-button-background);
+    border-radius: var(--apex-progress-border-radius);
+    transition: inline-size var(--apex-duration-slow) var(--apex-ease-in-out);
+  }
 
-/* Core shipped `.progress--small` as two rules fixing 7px on the track AND on
+  /* Core shipped `.progress--small` as two rules fixing 7px on the track AND on
    the bar. One custom-property override does both here, because the bar is
    `block-size: 100%` of the track. */
-.progress--small {
-  --apex-progress-height: var(--apex-px8);
-}
-
-/* Animated stripes for indeterminate progress */
-.progress--indeterminate .progress__bar {
-  inline-size: 30%;
-  background-image: linear-gradient(
-    -45deg,
-    var(--r-button-background) 25%,
-    var(--r-link) 25%,
-    var(--r-link) 50%,
-    var(--r-button-background) 50%,
-    var(--r-button-background) 75%,
-    var(--r-link) 75%
-  );
-  background-size: var(--apex-px16) var(--apex-px16);
-  animation: apex-progress-stripes var(--apex-progress-animation-duration) linear infinite,
-             apex-progress-slide var(--apex-duration-slow) var(--apex-ease-in-out) infinite;
-}
-
-@keyframes apex-progress-stripes {
-  from {
-    background-position: 0 0;
+  .progress--small {
+    --apex-progress-height: var(--apex-px8);
   }
 
-  to {
-    background-position: 1rem 0;
+  /* Animated stripes for indeterminate progress */
+  .progress--indeterminate .progress__bar {
+    inline-size: 30%;
+    background-image: linear-gradient(-45deg, var(--r-button-background) 25%, var(--r-link) 25%, var(--r-link) 50%, var(--r-button-background) 50%, var(--r-button-background) 75%, var(--r-link) 75%);
+    background-size: var(--apex-px16) var(--apex-px16);
+    animation:
+      apex-progress-stripes var(--apex-progress-animation-duration) linear infinite,
+      apex-progress-slide var(--apex-duration-slow) var(--apex-ease-in-out) infinite;
   }
-}
 
-@keyframes apex-progress-slide {
-  0%, 100% {
-    inset-inline-start: 0;
+  @keyframes apex-progress-stripes {
+    from {
+      background-position: 0 0;
+    }
+
+    to {
+      background-position: 1rem 0;
+    }
   }
 
-  50% {
-    inset-inline-start: 70%;
-  }
-}
+  @keyframes apex-progress-slide {
+    0%,
+    100% {
+      inset-inline-start: 0;
+    }
 
-/* ==========================================================================
+    50% {
+      inset-inline-start: 70%;
+    }
+  }
+
+  /* ==========================================================================
    Progress Percentage Text
    ========================================================================== */
 
-/* Static, not absolute. `.progress__percentage` is a sibling of
+  /* Static, not absolute. `.progress__percentage` is a sibling of
    `.progress__track`, so `position: absolute; inset: 0` would resolve against
    the whole `.progress` and paint over the description below. Moving it
    inside the track to overlay the bar would not work either: centered over
@@ -173,131 +163,131 @@
    `--r-background` on the other, and no single `color` is readable on both
    across all schemes. A static label under the track is readable in every
    scheme. */
-.progress__percentage {
-  display: block;
-  margin-block-start: var(--apex-space-2xs);
-  font-size: var(--apex-progress-font-size);
-  font-weight: var(--apex-font-semibold);
-  color: var(--r-text);
-}
+  .progress__percentage {
+    display: block;
+    margin-block-start: var(--apex-space-2xs);
+    font-size: var(--apex-progress-font-size);
+    font-weight: var(--apex-font-semibold);
+    color: var(--r-text);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Progress Description/Message
    ========================================================================== */
 
-.progress__description {
-  margin-block-start: var(--apex-space-2xs);
-  font-size: var(--apex-text-xs);
-  color: var(--r-text);
-  opacity: var(--apex-opacity-tertiary);
-}
+  .progress__description {
+    margin-block-start: var(--apex-space-2xs);
+    font-size: var(--apex-text-xs);
+    color: var(--r-text);
+    opacity: var(--apex-opacity-tertiary);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    AJAX Throbber (Drupal)
    ========================================================================== */
 
-.ajax-progress {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--apex-space-2xs);
-  margin-inline-start: var(--apex-space-2xs);
-}
-
-.ajax-progress .throbber {
-  inline-size: var(--apex-px16);
-  block-size: var(--apex-px16);
-  border: var(--apex-border-medium) solid var(--r-border);
-  border-block-start-color: var(--r-button-background);
-  border-radius: 50%;
-  animation: apex-spinner var(--apex-duration-slow) linear infinite;
-}
-
-@keyframes apex-spinner {
-  to {
-    transform: rotate(360deg);
+  .ajax-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--apex-space-2xs);
+    margin-inline-start: var(--apex-space-2xs);
   }
-}
 
-.ajax-progress .message {
-  font-size: var(--apex-text-xs);
-  color: var(--r-text);
-}
+  .ajax-progress .throbber {
+    inline-size: var(--apex-px16);
+    block-size: var(--apex-px16);
+    border: var(--apex-border-medium) solid var(--r-border);
+    border-block-start-color: var(--r-button-background);
+    border-radius: 50%;
+    animation: apex-spinner var(--apex-duration-slow) linear infinite;
+  }
 
-/* ==========================================================================
+  @keyframes apex-spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .ajax-progress .message {
+    font-size: var(--apex-text-xs);
+    color: var(--r-text);
+  }
+
+  /* ==========================================================================
    High Contrast Mode
    ========================================================================== */
 
-@media (prefers-contrast: more) {
-  .progress__track {
-    border: var(--apex-border-medium) solid var(--r-text);
+  @media (prefers-contrast: more) {
+    .progress__track {
+      border: var(--apex-border-medium) solid var(--r-text);
+    }
+
+    .progress__bar {
+      border: var(--apex-border-thin) solid var(--r-text);
+    }
   }
 
-  .progress__bar {
-    border: var(--apex-border-thin) solid var(--r-text);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Accessibility: Forced Colors
    ========================================================================== */
 
-@media (forced-colors: active) {
-  .progress__track {
-    border: var(--apex-border-thin) solid CanvasText;
-    background-color: Canvas;
+  @media (forced-colors: active) {
+    .progress__track {
+      border: var(--apex-border-thin) solid CanvasText;
+      background-color: Canvas;
+    }
+
+    .progress__bar {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .progress--indeterminate .progress__bar {
+      background-image: none;
+    }
+
+    .ajax-progress .throbber {
+      border-color: CanvasText;
+      border-block-start-color: Highlight;
+    }
   }
 
-  .progress__bar {
-    background-color: Highlight;
-    forced-color-adjust: none;
-  }
-
-  .progress--indeterminate .progress__bar {
-    background-image: none;
-  }
-
-  .ajax-progress .throbber {
-    border-color: CanvasText;
-    border-block-start-color: Highlight;
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Reduced Motion
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  .progress__bar {
-    transition: none;
+  @media (prefers-reduced-motion: reduce) {
+    .progress__bar {
+      transition: none;
+    }
+
+    .progress--indeterminate .progress__bar {
+      animation: none;
+    }
+
+    .ajax-progress .throbber {
+      animation: none;
+      border-color: var(--r-button-background);
+    }
   }
 
-  .progress--indeterminate .progress__bar {
-    animation: none;
-  }
-
-  .ajax-progress .throbber {
-    animation: none;
-    border-color: var(--r-button-background);
-  }
-}
-
-/* ==========================================================================
+  /* ==========================================================================
    Print Styles
    ========================================================================== */
 
-@media print {
-  .progress__track {
-    border: var(--apex-border-thin) solid var(--apex-print-border);
-  }
+  @media print {
+    .progress__track {
+      border: var(--apex-border-thin) solid var(--apex-print-border);
+    }
 
-  .progress__bar {
-    background-color: var(--apex-print-fill);
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
+    .progress__bar {
+      background-color: var(--apex-print-fill);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
 
-  .ajax-progress {
-    display: none;
+    .ajax-progress {
+      display: none;
+    }
   }
-}
 } /* end @layer apex.theme */

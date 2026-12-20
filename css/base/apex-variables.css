@@ -28,42 +28,40 @@
  */
 
 @layer apex.tokens {
-:root {
-  /* ==========================================================================
+  :root {
+    /* ==========================================================================
      FONT STACKS
      ==========================================================================
      Used as fallbacks when apex_font module is not installed.
      apex_font injects --apex-font-global, --apex-font-heading, etc.
      ========================================================================== */
 
-  /**
+    /**
    * System font stack - native fonts for fast loading.
    * Used by apex_font module as default when no custom font selected.
    */
-  --apex-font-system: system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI',
-    roboto, 'Helvetica Neue', arial, sans-serif;
+    --apex-font-system: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
 
-  /**
+    /**
    * Monospace font stack - for code elements.
    * Used by pre, code, kbd, samp elements in apex-base.css.
    */
-  --apex-font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', menlo,
-    consolas, 'DejaVu Sans Mono', monospace;
+    --apex-font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", menlo, consolas, "DejaVu Sans Mono", monospace;
 
-  /* ==========================================================================
+    /* ==========================================================================
      TYPOGRAPHY - BASE SIZE
      ==========================================================================
      apex_typography module injects --apex-typography-global-font-size.
      We provide a fallback for when the module is not installed.
      ========================================================================== */
 
-  /* ==========================================================================
+    /* ==========================================================================
      TYPOGRAPHY - LINE HEIGHT
      ==========================================================================
      Smart line-height: tighter for headings, looser for body.
      ========================================================================== */
 
-  /**
+    /**
    * Line height scale.
    *
    * Usage:
@@ -75,23 +73,23 @@
    * Only `none` is a number. The other four follow the typography setting
    * and are declared below, on `:root, .apex-page`.
    */
-  --apex-leading-none: 1;
+    --apex-leading-none: 1;
 
-  /* ==========================================================================
+    /* ==========================================================================
      TYPOGRAPHY - FONT WEIGHT
      ==========================================================================
      Standard weight scale matching Google Fonts availability.
      ========================================================================== */
 
-  --apex-font-extralight: 200;
-  --apex-font-light: 300;
-  --apex-font-normal: 400;
-  --apex-font-medium: 500;
-  --apex-font-semibold: 600;
-  --apex-font-bold: 700;
-  --apex-font-extrabold: 800;
+    --apex-font-extralight: 200;
+    --apex-font-light: 300;
+    --apex-font-normal: 400;
+    --apex-font-medium: 500;
+    --apex-font-semibold: 600;
+    --apex-font-bold: 700;
+    --apex-font-extrabold: 800;
 
-  /* ==========================================================================
+    /* ==========================================================================
      STATIC PIXEL TOKENS
      ==========================================================================
      Static tokens for fixed-size elements that should NOT scale with
@@ -99,48 +97,48 @@
      Used by apex_comment, apex_form, etc.
      ========================================================================== */
 
-  --apex-px2: 0.125rem;       /* 2px */
-  --apex-px4: 0.25rem;        /* 4px */
-  --apex-px6: 0.375rem;       /* 6px */
-  --apex-px8: 0.5rem;         /* 8px */
-  --apex-px10: 0.625rem;      /* 10px */
-  --apex-px12: 0.75rem;       /* 12px */
-  --apex-px13: 0.8125rem;     /* 13px */
-  --apex-px14: 0.875rem;      /* 14px */
-  --apex-px16: 1rem;          /* 16px */
-  --apex-px20: 1.25rem;       /* 20px */
-  --apex-px24: 1.5rem;        /* 24px */
-  --apex-px32: 2rem;          /* 32px */
-  --apex-px48: 3rem;          /* 48px */
+    --apex-px2: 0.125rem; /* 2px */
+    --apex-px4: 0.25rem; /* 4px */
+    --apex-px6: 0.375rem; /* 6px */
+    --apex-px8: 0.5rem; /* 8px */
+    --apex-px10: 0.625rem; /* 10px */
+    --apex-px12: 0.75rem; /* 12px */
+    --apex-px13: 0.8125rem; /* 13px */
+    --apex-px14: 0.875rem; /* 14px */
+    --apex-px16: 1rem; /* 16px */
+    --apex-px20: 1.25rem; /* 20px */
+    --apex-px24: 1.5rem; /* 24px */
+    --apex-px32: 2rem; /* 32px */
+    --apex-px48: 3rem; /* 48px */
 
-  /* ==========================================================================
+    /* ==========================================================================
      LAYOUT
      ==========================================================================
      Site-wide layout constraints.
      apex_width module can override these via theme settings.
      ========================================================================== */
 
-  /**
+    /**
    * Maximum site width.
    * apex_width module injects actual value based on theme settings.
    */
-  --apex-site-width: 100rem;  /* 1600px default */
+    --apex-site-width: 100rem; /* 1600px default */
 
-  /**
+    /**
    * Default gap for grids and flex layouts.
    * Uses fluid grid-gap token from apex-tokens.css.
    * apex_width module can override --apex-container-gap based on settings.
    */
-  --apex-gap: var(--apex-grid-gap);
+    --apex-gap: var(--apex-grid-gap);
 
-  /**
+    /**
    * Content width constraints for readability.
    * Used by prose/article content to limit line length.
    */
-  --apex-content-width: 65ch;
-  --apex-content-width-wide: 80ch;
+    --apex-content-width: 65ch;
+    --apex-content-width-wide: 80ch;
 
-  /* ==========================================================================
+    /* ==========================================================================
      LAYOUT GRID (THEME-PLAN 2.3 A1)
      ==========================================================================
      One page grid vocabulary for every world theme, so twelve verticals do
@@ -165,22 +163,22 @@
      - half-1: the first half of the body
      - half-2: the second half of the body
      ========================================================================== */
-  --apex-layout-columns: 1;
-  --apex-layout-rail: 1 / -1;
-  --apex-layout-body: 1 / -1;
-  --apex-layout-lead: 1 / -1;
-  --apex-layout-half-1: 1 / -1;
-  --apex-layout-half-2: 1 / -1;
+    --apex-layout-columns: 1;
+    --apex-layout-rail: 1 / -1;
+    --apex-layout-body: 1 / -1;
+    --apex-layout-lead: 1 / -1;
+    --apex-layout-half-1: 1 / -1;
+    --apex-layout-half-2: 1 / -1;
 
-  /**
+    /**
    * Viewport height for panels that must fit the screen (THEME-PLAN 2.3 A2).
    *
    * `dvh` follows the mobile browser's collapsing toolbar, where `vh` is the
    * largest viewport and lets a panel's bottom fall under the toolbar.
    */
-  --apex-viewport-height: 100dvh;
+    --apex-viewport-height: 100dvh;
 
-  /* ==========================================================================
+    /* ==========================================================================
      IMAGE RATIOS (THEME-PLAN 2.3 A8)
      ==========================================================================
      CSS `aspect-ratio` values for picture frames. Only the frame: which crop
@@ -191,13 +189,13 @@
      that already named them `--apex-ratio-*`. Pinned by
      LayoutGridTokenDriftTest.
      ========================================================================== */
-  --apex-ratio-wide: 21 / 9;
-  --apex-ratio-photo: 3 / 2;
-  --apex-ratio-portrait: 4 / 5;
-  --apex-ratio-cover: 3 / 4;
-  --apex-ratio-square: 1 / 1;
+    --apex-ratio-wide: 21 / 9;
+    --apex-ratio-photo: 3 / 2;
+    --apex-ratio-portrait: 4 / 5;
+    --apex-ratio-cover: 3 / 4;
+    --apex-ratio-square: 1 / 1;
 
-  /* ==========================================================================
+    /* ==========================================================================
      Z-INDEX SCALE
      ==========================================================================
      Centralized layering system for ALL APEX components.
@@ -225,7 +223,7 @@
        dev tools, never in production
      ========================================================================== */
 
-  /**
+    /**
    * Z-index scale - single source of truth for all APEX modules.
    *
    * Usage:
@@ -249,30 +247,30 @@
    *                  progress 1261, dialogs 1260, toolbar 1250, Gin 2000)
    *                  and third-party widgets near the 32-bit limit.
    */
-  --apex-z-base: 0;
-  --apex-z-component: 1;
-  --apex-z-dropdown: 100;
-  --apex-z-sticky: 200;
-  --apex-z-header: 300;
-  --apex-z-nav-primary: 310;
-  --apex-z-offcanvas: 410;
-  --apex-z-overlay: 420;
-  --apex-z-modal: 430;
-  --apex-z-notification: 440;
-  --apex-z-popover: 450;
-  --apex-z-tooltip: 460;
-  --apex-z-skip-link: 490;
-  --apex-z-debug: 498;
-  --apex-z-preloader: 500;
-  --apex-z-toast: 2147483600;
+    --apex-z-base: 0;
+    --apex-z-component: 1;
+    --apex-z-dropdown: 100;
+    --apex-z-sticky: 200;
+    --apex-z-header: 300;
+    --apex-z-nav-primary: 310;
+    --apex-z-offcanvas: 410;
+    --apex-z-overlay: 420;
+    --apex-z-modal: 430;
+    --apex-z-notification: 440;
+    --apex-z-popover: 450;
+    --apex-z-tooltip: 460;
+    --apex-z-skip-link: 490;
+    --apex-z-debug: 498;
+    --apex-z-preloader: 500;
+    --apex-z-toast: 2147483600;
 
-  /* ==========================================================================
+    /* ==========================================================================
      BORDER RADIUS
      ==========================================================================
      Consistent corner rounding throughout the system.
      ========================================================================== */
 
-  /**
+    /**
    * Border radius scale.
    *
    * Usage:
@@ -282,20 +280,20 @@
    * - lg: prominent rounding (modals, large buttons)
    * - full: pill/circle shapes
    */
-  --apex-radius-none: 0;
-  --apex-radius-sm: 0.125rem;   /* 2px */
-  --apex-radius-md: 0.25rem;    /* 4px */
-  --apex-radius-lg: 0.5rem;     /* 8px */
-  --apex-radius-xl: 0.75rem;    /* 12px */
-  --apex-radius-full: 9999px;
+    --apex-radius-none: 0;
+    --apex-radius-sm: 0.125rem; /* 2px */
+    --apex-radius-md: 0.25rem; /* 4px */
+    --apex-radius-lg: 0.5rem; /* 8px */
+    --apex-radius-xl: 0.75rem; /* 12px */
+    --apex-radius-full: 9999px;
 
-  /**
+    /**
    * Default border radius - used by forms, buttons, cards.
    * This is the configurable value used by apex modules.
    */
-  --apex-border-radius: var(--apex-radius-md);
+    --apex-border-radius: var(--apex-radius-md);
 
-  /* ==========================================================================
+    /* ==========================================================================
      SHADOWS - Composable Direction + Elevation System
      ==========================================================================
      Two-axis shadow system: direction (9) × elevation (4).
@@ -331,191 +329,140 @@
        .my-card { --apex-shadow-color: var(--r-link); }
      ========================================================================== */
 
-  /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
      Private elevation geometry - 4 levels
      -------------------------------------------------------------------------- */
 
-  /* sm: subtle depth (cards, inputs) - static */
-  --apex-shadow-sm-y: 1px;
-  --apex-shadow-sm-blur: 3px;
-  --apex-shadow-sm-a-1: 8%;
-  --apex-shadow-sm-a-2: 12%;
+    /* sm: subtle depth (cards, inputs) - static */
+    --apex-shadow-sm-y: 1px;
+    --apex-shadow-sm-blur: 3px;
+    --apex-shadow-sm-a-1: 8%;
+    --apex-shadow-sm-a-2: 12%;
 
-  /* md: medium depth (dropdowns, popovers) - static */
-  --apex-shadow-md-y: 0.25rem;
-  --apex-shadow-md-blur: 0.5rem;
-  --apex-shadow-md-a-1: 12%;
-  --apex-shadow-md-a-2: 16%;
+    /* md: medium depth (dropdowns, popovers) - static */
+    --apex-shadow-md-y: 0.25rem;
+    --apex-shadow-md-blur: 0.5rem;
+    --apex-shadow-md-a-1: 12%;
+    --apex-shadow-md-a-2: 16%;
 
-  /* lg: prominent depth (modals, dialogs) - fluid geometry */
-  --apex-shadow-lg-y: clamp(0.375rem, 0.3rem + 0.37vw, 0.625rem);          /* 6px → 10px */
-  --apex-shadow-lg-blur: clamp(0.625rem, 0.533rem + 0.46vw, 0.9375rem);    /* 10px → 15px */
-  --apex-shadow-lg-a-1: 15%;
-  --apex-shadow-lg-a-2: 20%;
+    /* lg: prominent depth (modals, dialogs) - fluid geometry */
+    --apex-shadow-lg-y: clamp(0.375rem, 0.3rem + 0.37vw, 0.625rem); /* 6px → 10px */
+    --apex-shadow-lg-blur: clamp(0.625rem, 0.533rem + 0.46vw, 0.9375rem); /* 10px → 15px */
+    --apex-shadow-lg-a-1: 15%;
+    --apex-shadow-lg-a-2: 20%;
 
-  /* xl: maximum depth (overlays, off-canvas) - fluid geometry */
-  --apex-shadow-xl-y: clamp(0.75rem, 0.602rem + 0.74vw, 1.25rem);          /* 12px → 20px */
-  --apex-shadow-xl-blur: clamp(0.9375rem, 0.751rem + 0.93vw, 1.5625rem);   /* 15px → 25px */
-  --apex-shadow-xl-a-1: 18%;
-  --apex-shadow-xl-a-2: 25%;
+    /* xl: maximum depth (overlays, off-canvas) - fluid geometry */
+    --apex-shadow-xl-y: clamp(0.75rem, 0.602rem + 0.74vw, 1.25rem); /* 12px → 20px */
+    --apex-shadow-xl-blur: clamp(0.9375rem, 0.751rem + 0.93vw, 1.5625rem); /* 15px → 25px */
+    --apex-shadow-xl-a-1: 18%;
+    --apex-shadow-xl-a-2: 25%;
 
-  /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
      Active elevation - defaults to md.
      Override these 4 tokens locally to change a directional shadow's elevation.
      -------------------------------------------------------------------------- */
-  --apex-shadow-y: var(--apex-shadow-md-y);
-  --apex-shadow-blur: var(--apex-shadow-md-blur);
-  --apex-shadow-a-1: var(--apex-shadow-md-a-1);
-  --apex-shadow-a-2: var(--apex-shadow-md-a-2);
+    --apex-shadow-y: var(--apex-shadow-md-y);
+    --apex-shadow-blur: var(--apex-shadow-md-blur);
+    --apex-shadow-a-1: var(--apex-shadow-md-a-1);
+    --apex-shadow-a-2: var(--apex-shadow-md-a-2);
 
-  /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
      Directional tokens - 9 directions, each 2-layer.
      Reference active elevation (--apex-shadow-y, --apex-shadow-blur, --apex-shadow-a-1, --apex-shadow-a-2).
      -------------------------------------------------------------------------- */
 
-  /* all: ambient + direct light from above */
-  --apex-shadow-all:
-    0 0 var(--apex-shadow-blur) 0
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    0 1px calc(var(--apex-shadow-blur) * 0.7) 0
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* all: ambient + direct light from above */
+    --apex-shadow-all: 0 0 var(--apex-shadow-blur) 0 color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), 0 1px calc(var(--apex-shadow-blur) * 0.7) 0 color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* bottom: shadow cast downward */
-  --apex-shadow-bottom:
-    0 var(--apex-shadow-y) var(--apex-shadow-blur)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* bottom: shadow cast downward */
+    --apex-shadow-bottom: 0 var(--apex-shadow-y) var(--apex-shadow-blur) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* top: shadow cast upward, clipped on sides and bottom */
-  --apex-shadow-top:
-    0 calc(var(--apex-shadow-y) * -1) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.75)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    0 calc(var(--apex-shadow-y) * -0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.5)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* top: shadow cast upward, clipped on sides and bottom */
+    --apex-shadow-top: 0 calc(var(--apex-shadow-y) * -1) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.75) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), 0 calc(var(--apex-shadow-y) * -0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.5) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* left: shadow cast leftward, clipped on top/bottom/right */
-  --apex-shadow-left:
-    calc(var(--apex-shadow-y) * -1) 0 var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.75)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    calc(var(--apex-shadow-y) * -0.4) 0 calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.5)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* left: shadow cast leftward, clipped on top/bottom/right */
+    --apex-shadow-left: calc(var(--apex-shadow-y) * -1) 0 var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.75) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), calc(var(--apex-shadow-y) * -0.4) 0 calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.5) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* right: shadow cast rightward, clipped on top/bottom/left */
-  --apex-shadow-right:
-    var(--apex-shadow-y) 0 var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.75)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    calc(var(--apex-shadow-y) * 0.4) 0 calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.5)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* right: shadow cast rightward, clipped on top/bottom/left */
+    --apex-shadow-right: var(--apex-shadow-y) 0 var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.75) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), calc(var(--apex-shadow-y) * 0.4) 0 calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.5) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* no-top: shadow on bottom and sides, suppressed above */
-  --apex-shadow-no-top:
-    0 var(--apex-shadow-y) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.25)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    0 calc(var(--apex-shadow-y) * 0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.15)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* no-top: shadow on bottom and sides, suppressed above */
+    --apex-shadow-no-top: 0 var(--apex-shadow-y) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.25) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), 0 calc(var(--apex-shadow-y) * 0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.15) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* no-bottom: shadow on top and sides, suppressed below */
-  --apex-shadow-no-bottom:
-    0 calc(var(--apex-shadow-y) * -1) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.25)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    0 calc(var(--apex-shadow-y) * -0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.15)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* no-bottom: shadow on top and sides, suppressed below */
+    --apex-shadow-no-bottom: 0 calc(var(--apex-shadow-y) * -1) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.25) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), 0 calc(var(--apex-shadow-y) * -0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.15) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* left-bottom: diagonal shadow toward bottom-left */
-  --apex-shadow-left-bottom:
-    calc(var(--apex-shadow-y) * -0.7) var(--apex-shadow-y) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.5)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    calc(var(--apex-shadow-y) * -0.3) calc(var(--apex-shadow-y) * 0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.4)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* left-bottom: diagonal shadow toward bottom-left */
+    --apex-shadow-left-bottom: calc(var(--apex-shadow-y) * -0.7) var(--apex-shadow-y) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.5) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), calc(var(--apex-shadow-y) * -0.3) calc(var(--apex-shadow-y) * 0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.4) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* right-bottom: diagonal shadow toward bottom-right */
-  --apex-shadow-right-bottom:
-    calc(var(--apex-shadow-y) * 0.7) var(--apex-shadow-y) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.5)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent),
-    calc(var(--apex-shadow-y) * 0.3) calc(var(--apex-shadow-y) * 0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.4)
-      color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
+    /* right-bottom: diagonal shadow toward bottom-right */
+    --apex-shadow-right-bottom: calc(var(--apex-shadow-y) * 0.7) var(--apex-shadow-y) var(--apex-shadow-blur) calc(var(--apex-shadow-blur) * -0.5) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-1), transparent), calc(var(--apex-shadow-y) * 0.3) calc(var(--apex-shadow-y) * 0.4) calc(var(--apex-shadow-blur) * 0.5) calc(var(--apex-shadow-blur) * -0.4) color-mix(in srgb, var(--apex-shadow-color) var(--apex-shadow-a-2), transparent);
 
-  /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
      Convenience elevation tokens.
      Fixed "all sides" shadow at each elevation level.
      -------------------------------------------------------------------------- */
-  --apex-shadow-sm:
-    0 0 3px 0
-      color-mix(in srgb, var(--apex-shadow-color) 8%, transparent),
-    0 1px 2px 0
-      color-mix(in srgb, var(--apex-shadow-color) 12%, transparent);
-  --apex-shadow-md:
-    0 0 0.5rem 0
-      color-mix(in srgb, var(--apex-shadow-color) 12%, transparent),
-    0 1px 0.35rem 0
-      color-mix(in srgb, var(--apex-shadow-color) 16%, transparent);
-  --apex-shadow-lg:
-    0 0 var(--apex-shadow-lg-blur) 0
-      color-mix(in srgb, var(--apex-shadow-color) 15%, transparent),
-    0 1px calc(var(--apex-shadow-lg-blur) * 0.7) 0
-      color-mix(in srgb, var(--apex-shadow-color) 20%, transparent);
-  --apex-shadow-xl:
-    0 0 var(--apex-shadow-xl-blur) 0
-      color-mix(in srgb, var(--apex-shadow-color) 18%, transparent),
-    0 1px calc(var(--apex-shadow-xl-blur) * 0.7) 0
-      color-mix(in srgb, var(--apex-shadow-color) 25%, transparent);
-  --apex-shadow-inner:
-    inset 0 2px 4px 0 color-mix(in srgb, var(--apex-shadow-color) 12%, transparent);
+    --apex-shadow-sm: 0 0 3px 0 color-mix(in srgb, var(--apex-shadow-color) 8%, transparent), 0 1px 2px 0 color-mix(in srgb, var(--apex-shadow-color) 12%, transparent);
+    --apex-shadow-md: 0 0 0.5rem 0 color-mix(in srgb, var(--apex-shadow-color) 12%, transparent), 0 1px 0.35rem 0 color-mix(in srgb, var(--apex-shadow-color) 16%, transparent);
+    --apex-shadow-lg: 0 0 var(--apex-shadow-lg-blur) 0 color-mix(in srgb, var(--apex-shadow-color) 15%, transparent), 0 1px calc(var(--apex-shadow-lg-blur) * 0.7) 0 color-mix(in srgb, var(--apex-shadow-color) 20%, transparent);
+    --apex-shadow-xl: 0 0 var(--apex-shadow-xl-blur) 0 color-mix(in srgb, var(--apex-shadow-color) 18%, transparent), 0 1px calc(var(--apex-shadow-xl-blur) * 0.7) 0 color-mix(in srgb, var(--apex-shadow-color) 25%, transparent);
+    --apex-shadow-inner: inset 0 2px 4px 0 color-mix(in srgb, var(--apex-shadow-color) 12%, transparent);
 
-  /* ==========================================================================
+    /* ==========================================================================
      TRANSITIONS
      ==========================================================================
      Animation timing for interactive elements.
      ========================================================================== */
 
-  /**
+    /**
    * Transition durations.
    * 150-200ms is optimal for most UI interactions.
    */
-  --apex-duration-fast: 100ms;
-  --apex-duration-normal: 200ms;
-  --apex-duration-slow: 300ms;
+    --apex-duration-fast: 100ms;
+    --apex-duration-normal: 200ms;
+    --apex-duration-slow: 300ms;
 
-  /**
+    /**
    * Easing functions.
    * ease-out for entering, ease-in for exiting.
    */
-  --apex-ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --apex-ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --apex-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --apex-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --apex-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --apex-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /**
+    /**
    * Common transition shorthands.
    * Combine duration + easing for use in transition property values.
    */
-  --apex-transition-fast: var(--apex-duration-fast) var(--apex-ease-in-out);
-  --apex-transition: var(--apex-duration-normal) var(--apex-ease-in-out);
-  --apex-transition-slow: var(--apex-duration-slow) var(--apex-ease-in-out);
+    --apex-transition-fast: var(--apex-duration-fast) var(--apex-ease-in-out);
+    --apex-transition: var(--apex-duration-normal) var(--apex-ease-in-out);
+    --apex-transition-slow: var(--apex-duration-slow) var(--apex-ease-in-out);
 
-  /* ==========================================================================
+    /* ==========================================================================
      FORM & BUTTON CONFIGURATION
      ==========================================================================
      Configurable tokens for form elements and buttons.
      These can be overridden via theme settings (future feature).
      ========================================================================== */
 
-  /**
+    /**
    * Form element sizing.
    * These control padding and sizing of inputs, selects, textareas.
    */
-  --apex-form-padding-x: var(--apex-space-xs);      /* ~12px fluid */
-  --apex-form-padding-y: var(--apex-space-2xs);     /* ~8px fluid */
-  --apex-form-radius: var(--apex-border-radius);   /* Matches global radius */
-  --apex-form-border-width: 1px;
-  --apex-form-border-style: solid;
+    --apex-form-padding-x: var(--apex-space-xs); /* ~12px fluid */
+    --apex-form-padding-y: var(--apex-space-2xs); /* ~8px fluid */
+    --apex-form-radius: var(--apex-border-radius); /* Matches global radius */
+    --apex-form-border-width: 1px;
+    --apex-form-border-style: solid;
 
-  /*
+    /*
    * Button sizing.
    * Buttons use --apex-form-* variables directly in apex-base.css: var()
    * resolves at computed-value time before inheritance, so an alias on :root
    * would bake in the :root value and ignore .apex-page overrides.
    */
 
-  /**
+    /**
    * Focus ring.
    *
    * The color is `currentcolor`. `--r-link` and `--r-text` are declared per
@@ -532,11 +479,11 @@
    * `themes/apex_theme/tests/live/focus-visible.mjs` measures the ring
    * against WCAG 1.4.11's 3:1.
    */
-  --apex-focus-ring-width: 2px;
-  --apex-focus-ring-offset: 2px;
-  --apex-focus-ring-color: currentcolor;
+    --apex-focus-ring-width: 2px;
+    --apex-focus-ring-offset: 2px;
+    --apex-focus-ring-color: currentcolor;
 
-  /**
+    /**
    * Scroll offset — how much space a scrolled-to element keeps above it.
    *
    * The default is zero and must stay zero: nothing in the base theme
@@ -549,43 +496,43 @@
    * The token is declared in `@layer apex.tokens` so a module writing to any
    * higher layer overrides it without a fight.
    */
-  --apex-scroll-offset: 0px;
+    --apex-scroll-offset: 0px;
 
-  /**
+    /**
    * Interactive minimum size: WCAG 2.5.5 (AAA), 44x44 CSS pixels. Applied
    * per component via `min-block-size` (and `min-inline-size` on narrow
    * controls) under `.apex-has-touch`; admins opt in on every device via
    * Global > Accessibility, where the `apex_a11y/aaa` library carries the
    * rules.
    */
-  --apex-interactive-min-size: 2.75rem;
+    --apex-interactive-min-size: 2.75rem;
 
-  /**
+    /**
    * Target spacing minimum: WCAG 2.5.8 (AA), 24 CSS pixels, derived from the
    * interactive size above (2.75rem x 0.5455 = 1.5rem) so the two cannot
    * drift. A stack of links meets 2.5.8 by spacing each link into a band of
    * this size; it is never a line height, which would also reach prose.
    */
-  --apex-target-spacing-min: calc(var(--apex-interactive-min-size) * 0.5455);
+    --apex-target-spacing-min: calc(var(--apex-interactive-min-size) * 0.5455);
 
-  /**
+    /**
    * Interactive padding: one fact for menu links and form buttons, so both
    * read alike and scale with the viewport (both are clamp() space tokens).
    * Block is larger than inline, as the menus were set. apex_menu derives
    * --apex-menu-padding-block/-inline from these; buttons read them in
    * apex-base.css.
    */
-  --apex-interactive-padding-block: var(--apex-space-xs);
-  --apex-interactive-padding-inline: var(--apex-space-2xs);
+    --apex-interactive-padding-block: var(--apex-space-xs);
+    --apex-interactive-padding-inline: var(--apex-space-2xs);
 
-  /* ==========================================================================
+    /* ==========================================================================
      BORDER WIDTH
      ==========================================================================
      Consistent border widths throughout the system.
      Commercial design systems (Material, Polaris, Carbon) tokenize all borders.
      ========================================================================== */
 
-  /**
+    /**
    * Border width scale.
    *
    * Usage:
@@ -597,20 +544,20 @@
    *   still widen under `prefers-contrast: more`, where every rule bumps
    *   exactly one rung.
    */
-  --apex-border-thin: 1px;
-  --apex-border-medium: 2px;
-  --apex-border-thick: 3px;
-  --apex-border-heavy: 4px;
-  --apex-border-xheavy: 5px;
+    --apex-border-thin: 1px;
+    --apex-border-medium: 2px;
+    --apex-border-thick: 3px;
+    --apex-border-heavy: 4px;
+    --apex-border-xheavy: 5px;
 
-  /* ==========================================================================
+    /* ==========================================================================
      OPACITY
      ==========================================================================
      Semantic opacity tokens for consistent transparency.
      Follows USWDS and Tailwind patterns for design system opacity scales.
      ========================================================================== */
 
-  /**
+    /**
    * Opacity scale.
    *
    * Usage:
@@ -619,20 +566,20 @@
    * - tertiary: Slightly de-emphasized (descriptions, timestamps)
    * - full: No transparency (default)
    */
-  --apex-opacity-disabled: 0.5;
-  --apex-opacity-secondary: 0.7;
-  --apex-opacity-tertiary: 0.8;
-  --apex-opacity-hover: 0.05;
-  --apex-opacity-focus: 0.1;
+    --apex-opacity-disabled: 0.5;
+    --apex-opacity-secondary: 0.7;
+    --apex-opacity-tertiary: 0.8;
+    --apex-opacity-hover: 0.05;
+    --apex-opacity-focus: 0.1;
 
-  /* ==========================================================================
+    /* ==========================================================================
      LETTER SPACING
      ==========================================================================
      Tracking scale for typography control.
      Follows Open Props and Polaris token patterns.
      ========================================================================== */
 
-  /**
+    /**
    * Letter spacing scale.
    *
    * Usage:
@@ -641,33 +588,33 @@
    * - wide: Small text, uppercase labels, buttons
    * - wider: All-caps headings, nav items
    */
-  --apex-tracking-tight: -0.025em;
-  --apex-tracking-normal: 0;
-  --apex-tracking-wide: 0.025em;
-  --apex-tracking-wider: 0.05em;
+    --apex-tracking-tight: -0.025em;
+    --apex-tracking-normal: 0;
+    --apex-tracking-wide: 0.025em;
+    --apex-tracking-wider: 0.05em;
 
-  /* ==========================================================================
+    /* ==========================================================================
      TEXT ALIGNMENT (RTL-AWARE)
      ==========================================================================
      Logical values for bidirectional support.
      ========================================================================== */
 
-  --apex-text-align-start: left;
-  --apex-text-align-end: right;
+    --apex-text-align-start: left;
+    --apex-text-align-end: right;
 
-  /* ==========================================================================
+    /* ==========================================================================
      PRINT
      ==========================================================================
      Tokens for print media. Hardcoded values are acceptable here because
      print always renders on white paper with black ink.
      ========================================================================== */
 
-  --apex-print-text: #000;
-  --apex-print-border: #ccc;
-  --apex-print-fill: #333;
-}
+    --apex-print-text: #000;
+    --apex-print-border: #ccc;
+    --apex-print-fill: #333;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    LINE HEIGHT SCALE - follows the typography setting
    ==========================================================================
    tight / snug / normal / relaxed are ratios of the body line height
@@ -686,16 +633,16 @@
    value apex_typography writes on `body` and `.apex-page`.
    ========================================================================== */
 
-:root,
-body,
-.apex-page {
-  --apex-leading-tight: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 0.8333);
-  --apex-leading-snug: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 0.9167);
-  --apex-leading-normal: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
-  --apex-leading-relaxed: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 1.0833);
-}
+  :root,
+  body,
+  .apex-page {
+    --apex-leading-tight: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 0.8333);
+    --apex-leading-snug: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 0.9167);
+    --apex-leading-normal: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust));
+    --apex-leading-relaxed: calc(var(--apex-body-line-height) * var(--apex-font-lh-adjust) * 1.0833);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    MESSAGE COLORS
    ==========================================================================
    The four status colors, declared here so every page has them: messages,
@@ -706,37 +653,37 @@ body,
    pins these to MessageColorAnalyzerInterface::DEFAULT_*.
    ========================================================================== */
 
-.apex-page {
-  --apex-msg-error: #dc3545;
-  --apex-msg-warning: #ffc107;
-  --apex-msg-status: #198754;
-  --apex-msg-info: #0d6efd;
-}
+  .apex-page {
+    --apex-msg-error: #dc3545;
+    --apex-msg-warning: #ffc107;
+    --apex-msg-status: #198754;
+    --apex-msg-info: #0d6efd;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    RTL SUPPORT
    ========================================================================== */
 
-:root:dir(rtl) {
-  --apex-text-align-start: right;
-  --apex-text-align-end: left;
-}
+  :root:dir(rtl) {
+    --apex-text-align-start: right;
+    --apex-text-align-end: left;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    REDUCED MOTION
    ==========================================================================
    Disable animations for users who prefer reduced motion.
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --apex-duration-fast: 0ms;
-    --apex-duration-normal: 0ms;
-    --apex-duration-slow: 0ms;
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --apex-duration-fast: 0ms;
+      --apex-duration-normal: 0ms;
+      --apex-duration-slow: 0ms;
+    }
   }
-}
 
-/* ==========================================================================
+  /* ==========================================================================
    FOCUS RING — THICKER VARIANT
    ==========================================================================
    Bumps --apex-focus-ring-width from 2px to 3px when the visitor's OS
@@ -747,8 +694,7 @@ body,
    Accessibility; the `apex_a11y/aaa` library carries that override.
    ========================================================================== */
 
-.apex-contrast--more {
-  --apex-focus-ring-width: 3px;
-}
-
+  .apex-contrast--more {
+    --apex-focus-ring-width: 3px;
+  }
 } /* end @layer apex.tokens */

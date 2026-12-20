@@ -24,11 +24,11 @@
  */
 
 @layer apex.tokens {
-.apex-breadcrumb {
-  border-block: var(--apex-border-thin) solid var(--r-border);
-}
+  .apex-breadcrumb {
+    border-block: var(--apex-border-thin) solid var(--r-border);
+  }
 
-/* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
+  /* Two layers, on purpose (docs/architecture/css-cascade-layers.md - Layer
    Order). Defaults go in apex.tokens so a module can outrank them: the ladder
    puts apex.tokens below apex.components, so any module rule wins on layer
    alone. Styling goes in apex.theme below.
@@ -37,205 +37,201 @@
    in this file read these. breadcrumb.html.twig:21 writes this <nav>, and
    __menu and its links sit inside it. Custom properties inherit, so the
    children receive them. */
-.apex-breadcrumb__nav {
-  /* Breadcrumb spacing - fluid tokens from apex-tokens.css */
-  --apex-breadcrumb-gap: var(--apex-space-2xs);
-  --apex-breadcrumb-padding-block: var(--apex-space-xs);
+  .apex-breadcrumb__nav {
+    /* Breadcrumb spacing - fluid tokens from apex-tokens.css */
+    --apex-breadcrumb-gap: var(--apex-space-2xs);
+    --apex-breadcrumb-padding-block: var(--apex-space-xs);
 
-  /* Breadcrumb typography - fluid type scale token */
-  --apex-breadcrumb-font-size: var(--apex-text-xs);
+    /* Breadcrumb typography - fluid type scale token */
+    --apex-breadcrumb-font-size: var(--apex-text-xs);
 
-  /* Breadcrumb transitions - duration/easing tokens from apex-variables.css */
-  --apex-breadcrumb-transition: var(--apex-transition);
-}
-
+    /* Breadcrumb transitions - duration/easing tokens from apex-variables.css */
+    --apex-breadcrumb-transition: var(--apex-transition);
+  }
 }
 
 @layer apex.theme {
-
-/* ==========================================================================
+  /* ==========================================================================
    CSS Custom Properties (spacing/sizing only - colors from region vars)
    ========================================================================== */
 
-
-/* ==========================================================================
+  /* ==========================================================================
    Breadcrumb Container
    ========================================================================== */
 
-.apex-breadcrumb__menu {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--apex-breadcrumb-gap);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  font-size: var(--apex-breadcrumb-font-size);
-}
+  .apex-breadcrumb__menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--apex-breadcrumb-gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: var(--apex-breadcrumb-font-size);
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Breadcrumb Items
    ========================================================================== */
 
-.apex-breadcrumb__menu > li {
-  display: flex;
-  align-items: center;
-  gap: var(--apex-breadcrumb-gap);
-  margin: 0;
-  padding: 0;
-}
+  .apex-breadcrumb__menu > li {
+    display: flex;
+    align-items: center;
+    gap: var(--apex-breadcrumb-gap);
+    margin: 0;
+    padding: 0;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Breadcrumb Links
    ========================================================================== */
 
-.apex-breadcrumb__menu a {
-  color: var(--r-menu-text);
-  text-decoration: none;
-  transition: color var(--apex-breadcrumb-transition);
-}
+  .apex-breadcrumb__menu a {
+    color: var(--r-menu-text);
+    text-decoration: none;
+    transition: color var(--apex-breadcrumb-transition);
+  }
 
-/* Hover is the text only (owner 2026-10-30): the breadcrumb is a <nav>, so
+  /* Hover is the text only (owner 2026-10-30): the breadcrumb is a <nav>, so
    apex-variables-regions.css gave its links the menu hover fill. This layer
    outranks apex.base, so the fill is removed here; the text takes the
    region's link hover colour, which is paired with the region ground (the
    menu hover colour is paired with the menu hover fill, now gone). */
-.apex-breadcrumb__menu a:is(:hover, :focus-visible) {
-  color: var(--r-link-hover);
-  background: transparent;
-  text-decoration: underline;
-}
-
-.apex-breadcrumb__menu a:focus {
-  outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
-  outline-offset: var(--apex-focus-ring-offset);
-}
-
-/* ==========================================================================
-   Current Page (last item without link)
-   ========================================================================== */
-
-.apex-breadcrumb__title {
-  color: var(--r-text);
-  font-weight: var(--apex-font-medium);
-}
-
-/* The last item is the longest (a page title): it shrinks to the row and ends
-   in an ellipsis instead of running past a phone's edge. Its <li> is a flex
-   item that must be allowed to shrink for the span to clip. */
-.apex-breadcrumb__menu > li:last-child {
-  min-inline-size: 0;
-}
-
-.apex-breadcrumb__menu > li:last-child .apex-breadcrumb__title {
-  display: block;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   Separator Icon
-   ========================================================================== */
-
-.apex-breadcrumb__sep {
-  flex-shrink: 0;
-  inline-size: var(--apex-px20);
-  block-size: var(--apex-px20);
-  fill: var(--r-menu-text, var(--r-text));
-  line-height: 1;
-}
-
-/* RTL support - flip separator direction */
-[dir="rtl"] .apex-breadcrumb__sep {
-  transform: scaleX(-1);
-}
-
-/* ==========================================================================
-   Responsive Adjustments
-   ========================================================================== */
-
-/* Standard small viewport breakpoint (576px) - layout exception. */
-@media (max-width: 35.99875rem) {
-  .apex-breadcrumb__menu {
-    font-size: var(--apex-text-2xs);
-    gap: var(--apex-space-3xs);
-  }
-
-  .apex-breadcrumb__sep {
-    inline-size: var(--apex-px14);
-    block-size: var(--apex-px14);
-  }
-}
-
-/* ==========================================================================
-   High Contrast Mode
-   ========================================================================== */
-
-@media (prefers-contrast: more) {
-  .apex-breadcrumb__menu a:focus {
-    outline-width: var(--apex-border-thick);
-  }
-
-  .apex-breadcrumb__sep {
-    fill: currentcolor;
-  }
-}
-
-/* ==========================================================================
-   Accessibility: Forced Colors
-   ========================================================================== */
-
-@media (forced-colors: active) {
-  .apex-breadcrumb__sep {
-    fill: CanvasText;
-  }
-
-  .apex-breadcrumb__menu a:focus {
-    outline-color: Highlight;
-  }
-}
-
-/* ==========================================================================
-   Reduced Motion
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .apex-breadcrumb__menu a {
-    transition: none;
-  }
-}
-
-/* ==========================================================================
-   Print Styles
-   ========================================================================== */
-
-@media print {
-  .apex-breadcrumb__nav {
-    margin-block-end: var(--apex-space-2xs);
-  }
-
-  .apex-breadcrumb__menu a {
-    color: inherit;
+  .apex-breadcrumb__menu a:is(:hover, :focus-visible) {
+    color: var(--r-link-hover);
+    background: transparent;
     text-decoration: underline;
   }
 
-  .apex-breadcrumb__sep {
-    display: none;
+  .apex-breadcrumb__menu a:focus {
+    outline: var(--apex-focus-ring-width) solid var(--apex-focus-ring-color);
+    outline-offset: var(--apex-focus-ring-offset);
   }
 
-  .apex-breadcrumb__menu > li::after {
-    /* U+203A SINGLE RIGHT-POINTING ANGLE QUOTATION MARK as an ASCII CSS
+  /* ==========================================================================
+   Current Page (last item without link)
+   ========================================================================== */
+
+  .apex-breadcrumb__title {
+    color: var(--r-text);
+    font-weight: var(--apex-font-medium);
+  }
+
+  /* The last item is the longest (a page title): it shrinks to the row and ends
+   in an ellipsis instead of running past a phone's edge. Its <li> is a flex
+   item that must be allowed to shrink for the span to clip. */
+  .apex-breadcrumb__menu > li:last-child {
+    min-inline-size: 0;
+  }
+
+  .apex-breadcrumb__menu > li:last-child .apex-breadcrumb__title {
+    display: block;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ==========================================================================
+   Separator Icon
+   ========================================================================== */
+
+  .apex-breadcrumb__sep {
+    flex-shrink: 0;
+    inline-size: var(--apex-px20);
+    block-size: var(--apex-px20);
+    fill: var(--r-menu-text, var(--r-text));
+    line-height: 1;
+  }
+
+  /* RTL support - flip separator direction */
+  [dir="rtl"] .apex-breadcrumb__sep {
+    transform: scaleX(-1);
+  }
+
+  /* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+  /* Standard small viewport breakpoint (576px) - layout exception. */
+  @media (max-width: 35.99875rem) {
+    .apex-breadcrumb__menu {
+      font-size: var(--apex-text-2xs);
+      gap: var(--apex-space-3xs);
+    }
+
+    .apex-breadcrumb__sep {
+      inline-size: var(--apex-px14);
+      block-size: var(--apex-px14);
+    }
+  }
+
+  /* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+  @media (prefers-contrast: more) {
+    .apex-breadcrumb__menu a:focus {
+      outline-width: var(--apex-border-thick);
+    }
+
+    .apex-breadcrumb__sep {
+      fill: currentcolor;
+    }
+  }
+
+  /* ==========================================================================
+   Accessibility: Forced Colors
+   ========================================================================== */
+
+  @media (forced-colors: active) {
+    .apex-breadcrumb__sep {
+      fill: CanvasText;
+    }
+
+    .apex-breadcrumb__menu a:focus {
+      outline-color: Highlight;
+    }
+  }
+
+  /* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .apex-breadcrumb__menu a {
+      transition: none;
+    }
+  }
+
+  /* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+  @media print {
+    .apex-breadcrumb__nav {
+      margin-block-end: var(--apex-space-2xs);
+    }
+
+    .apex-breadcrumb__menu a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .apex-breadcrumb__sep {
+      display: none;
+    }
+
+    .apex-breadcrumb__menu > li::after {
+      /* U+203A SINGLE RIGHT-POINTING ANGLE QUOTATION MARK as an ASCII CSS
        escape. The trailing space after the escape is required: CSS ends a
        hex escape at the first non-hex character. */
-    content: " \203A  ";
-  }
+      content: " \203A  ";
+    }
 
-  .apex-breadcrumb__menu > li:last-child::after {
-    content: none;
+    .apex-breadcrumb__menu > li:last-child::after {
+      content: none;
+    }
   }
-}
-
 } /* end @layer apex.theme */
