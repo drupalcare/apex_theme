@@ -10,6 +10,13 @@
  *
  * @requires core/drupal
  * @requires core/once
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Object} drupalSettings
+ *   The drupalSettings global object.
+ * @param {Function} once
+ *   Core's once() function, which marks elements so a behavior runs once each.
  */
 
 (function apexMessagesScript(Drupal, drupalSettings, once) {
@@ -452,7 +459,7 @@
         const messages = document.querySelectorAll(CONFIG.selectors.message);
         messages.forEach(function closeAndCountMessage(message) {
           if (Drupal.apex.messages.close(message)) {
-            count++;
+            count += 1;
           }
         });
       } catch (error) {
