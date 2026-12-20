@@ -4,4 +4,5 @@ apex_search_route_test.search:
     _controller: '\Drupal\apex_search_route_test\Controller\SearchRouteTestController::page'
     _title: 'Search'
   requirements:
+    # Test-only route: an open /search page is what the test exercises.
     _access: 'TRUE'
