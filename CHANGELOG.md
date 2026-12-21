@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Focused links and fields stay clear of the sticky navigation.** The scroll margin that kept jumped-to elements (anything with an id) below a sticky nav now also covers links, buttons, form fields, `summary` and `[tabindex]`, so a control reached by Tab or scrolled into view is not hidden under it (WCAG 2.4.11). It uses the same `--apex-scroll-offset`, which apex_style writes.
+
+### Added
+
+- **`--apex-offset-top`** (0px) in `@layer apex.tokens`: the height of a fixed admin bar at the top of the window. apex_style's admin-offset.js writes it for users who have Toolbar or Navigation; the sticky navigation and sticky header stick at that value.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

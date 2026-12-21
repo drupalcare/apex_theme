@@ -132,9 +132,15 @@
 
    It is safe to apply broadly: scroll-margin is inert unless the element is
    scrolled to, and there is no scroll-snap in themes/ or modules/apex.
+
+   Focusable elements get it too: when Tab moves focus to a link, button or
+   field, the browser scrolls it into view honoring scroll-margin, so a
+   focused control is never hidden under a sticky nav (WCAG 2.4.11). Root
+   scroll-padding is not used: core Toolbar writes it inline, and
+   apex_style's nav-sticky.js subtracts it.
    ========================================================================== */
 
-  .apex-page :where([id]) {
+  .apex-page :where([id], a[href], button, input, select, textarea, summary, [tabindex]) {
     scroll-margin-block-start: var(--apex-scroll-offset);
   }
 
