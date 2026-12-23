@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\apex_theme\Hook;
 
 use Drupal\block\BlockInterface;
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ThemeExtensionList;
@@ -303,7 +304,38 @@ final class ApexThemeHooks {
       return;
     }
 
+    // The same logo can be placed twice on a page (header and footer branding
+    // blocks); its ids are scoped to the block so the page has no duplicate id.
+    $blockId = Html::cleanCssIdentifier((string) ($variables['elements']['#id'] ?? ''));
+    if ($blockId !== '') {
+      $svg = $this->scopeSvgIds($svg, $blockId);
+    }
+
     $variables['logo_svg'] = Markup::create($svg);
+  }
+
+  /**
+   * Appends a suffix to every id in SVG markup and to each reference to it.
+   *
+   * References are url(#id), href="#id", xlink:href="#id", and the
+   * aria-labelledby and aria-describedby lists.
+   *
+   * @param string $svg
+   *   The SVG markup.
+   * @param string $suffix
+   *   The suffix, a valid id fragment.
+   *
+   * @return string
+   *   The markup with scoped ids.
+   */
+  private function scopeSvgIds(string $svg, string $suffix): string {
+    if (preg_match_all('/\sid="([^"]+)"/', $svg, $matches) === 0) {
+      return $svg;
+    }
+    $ids = array_flip($matches[1]);
+    $scope = static fn (string $id): string => isset($ids[$id]) ? $id . '--' . $suffix : $id;
+    $svg = (string) preg_replace_callback('/(\sid="|url\(#|href="#)([^")]+)/', static fn (array $m): string => $m[1] . $scope($m[2]), $svg);
+    return (string) preg_replace_callback('/(aria-(?:labelledby|describedby)=")([^"]+)"/', static fn (array $m): string => $m[1] . implode(' ', array_map($scope, preg_split('/\s+/', trim($m[2])) ?: [])) . '"', $svg);
   }
 
   /**

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A logo shown twice on one page no longer repeats its ids.** When the theme's default logo is inlined by two branding blocks (header and footer), each copy's SVG ids and the references to them get the block's id as a suffix, so the page has no duplicate id.
 - **Focused links and fields stay clear of the sticky navigation.** The scroll margin that kept jumped-to elements (anything with an id) below a sticky nav now also covers links, buttons, form fields, `summary` and `[tabindex]`, so a control reached by Tab or scrolled into view is not hidden under it (WCAG 2.4.11). It uses the same `--apex-scroll-offset`, which apex_style writes.
 
 ### Added
