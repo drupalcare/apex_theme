@@ -23,7 +23,7 @@
     <h3>{{ title }}</h3>
   {% endif %}
 
-  <{{ list.type }} {{ list.attributes }} {{ attributes.addClass('apex-ul') }}>
+  <{{ list.type }}{{ list.attributes.addClass('apex-ul') }}>
 
     {% for row in rows %}
       <li{{ row.attributes.addClass('apex-clear') }}>{{- row.content -}}</li>

@@ -41,7 +41,16 @@
 ]
 %}
 {% set heading_id = attributes.id ~ '-menu'|clean_id %}
-<nav{{ attributes.addClass(classes).setAttribute('aria-labelledby', heading_id).setAttribute('role', 'navigation') }}>
+{# The APEX title mode "none" prints no heading, so the nav is named by its
+   label instead of pointing aria-labelledby at an id that is not there. #}
+{% set apex_menu_label = configuration.label is defined ? configuration.label : label %}
+{% set apex_heading_printed = not block__title_visibility_enabled or ((configuration.block__title_visibility ?? 'visible') != 'none' and apex_menu_label) %}
+{% if apex_heading_printed %}
+  {% set attributes = attributes.setAttribute('aria-labelledby', heading_id) %}
+{% elseif apex_menu_label %}
+  {% set attributes = attributes.setAttribute('aria-label', apex_menu_label) %}
+{% endif %}
+<nav{{ attributes.addClass(classes).setAttribute('role', 'navigation') }}>
 
   {% if block__title_visibility_enabled %}
     {# twig-hygiene: context-needed: block-title reads block scope (configuration, title_attributes, etc.). #}
