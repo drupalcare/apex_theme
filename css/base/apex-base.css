@@ -1011,12 +1011,12 @@
     }
 
     a[href]::after {
-      content: "button" attr(href) ")";
+      content: " (" attr(href) ")";
       font-size: var(--apex-text-xs);
     }
 
     abbr[title]::after {
-      content: "reset" attr(title) ")";
+      content: " (" attr(title) ")";
     }
 
     pre {

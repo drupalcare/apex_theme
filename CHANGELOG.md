@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Printed links and abbreviations show their address and title in brackets again.** On paper each link printed the word "button" before its address, and each abbreviation printed "reset" before its title.
 - **A menu block with its title turned off is still named for screen readers.** When the APEX block title mode is "none", the menu and secondary menu templates printed no heading but still pointed `aria-labelledby` at it. The navigation is now named by the block label with `aria-label` in that case.
 - **Views lists and the layout picker no longer repeat their attributes.** The Views list template printed the view's attributes on both the wrapper and the list, and the layout picker printed one set of attributes on both of its lists, so an id could appear twice on a page. Each list now prints its own attributes, and only one list keeps the id.
 - **A logo shown twice on one page no longer repeats its ids.** When the theme's default logo is inlined by two branding blocks (header and footer), each copy's SVG ids and the references to them get the block's id as a suffix, so the page has no duplicate id.
