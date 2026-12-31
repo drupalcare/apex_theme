@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
 ### Fixed
 
 - **Printed links and abbreviations show their address and title in brackets again.** On paper each link printed the word "button" before its address, and each abbreviation printed "reset" before its title.
@@ -17,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **`--apex-offset-top`** (0px) in `@layer apex.tokens`: the height of a fixed admin bar at the top of the window. apex_style's admin-offset.js writes it for users who have Toolbar or Navigation; the sticky navigation and sticky header stick at that value.
+- **`--apex-offset-top`** (0px) in `@layer apex.tokens`: the height of a fixed admin bar at the top of the window. apex_style's admin-offset.js (APEX 1.0.1) writes it for users who have Toolbar or Navigation; the sticky navigation and sticky header stick at that value.
 
 ## [1.0.0] - 2026-12-13
 
