@@ -60,6 +60,10 @@ See `docs/architecture/css-cascade-layers.md` for the full contract.
 
 ## Installing
 
+The `drush` commands here need Drush 13. Without it, enable the APEX modules
+on the Extend page, set the theme as default under Appearance and clear caches
+at Configuration > Development > Performance.
+
 1. Rename this folder (e.g. `mysite_subtheme`) and update
    `apex_theme_subtheme.info.yml`, `*.libraries.yml`, `*.theme`, and
    `config/**/*.yml` filenames + `apex_theme_subtheme` references

@@ -161,6 +161,37 @@ final class MessageDismissAnnouncementTest extends ApexThemeWebDriverTestBase {
   }
 
   /**
+   * A message inside a form keeps its close button after an Ajax call.
+   *
+   * Core detaches a form's behaviors with the trigger "serialize" before every
+   * Ajax request and attaches them again after it (Drupal.Ajax
+   * beforeSerialize() and success() in core/misc/ajax.js). The message stays on
+   * the page all along, so its close button has to as well.
+   */
+  public function testCloseButtonSurvivesFormAjax(): void {
+    $this->drupalGet('user/login');
+    $main = $this->getSession()->getPage()->find('css', 'main');
+    $this->assertNotNull($main, 'The page has a main region to scope to.');
+    $main->fillField('name', 'nobody-' . $this->randomMachineName());
+    $main->fillField('pass', $this->randomMachineName());
+    $main->findButton('Log in')->press();
+    $this->assertNotNull($this->assertSession()->waitForElementVisible('css', self::CLOSE));
+
+    // Put the message inside the form, then do what core's Ajax does to it.
+    $count = 'document.querySelectorAll(' . json_encode('main form ' . self::CLOSE) . ').length';
+    $this->getSession()->executeScript(
+      'document.querySelector("main form").prepend(document.querySelector(' . json_encode(self::MESSAGE) . '));'
+    );
+    $this->assertSame(1, (int) $this->getSession()->evaluateScript($count), 'Control: the message in the form has its close button.');
+    $this->getSession()->executeScript(
+      'const form = document.querySelector("main form");'
+      . 'Drupal.detachBehaviors(form, drupalSettings, "serialize");'
+      . 'Drupal.attachBehaviors(form, drupalSettings);'
+    );
+    $this->assertSame(1, (int) $this->getSession()->evaluateScript($count), 'The close button is still there after the Ajax call.');
+  }
+
+  /**
    * Reads core's live region as text.
    *
    * Reads textContent, not getText(): WebDriver returns only rendered text and

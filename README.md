@@ -29,12 +29,21 @@ functionality.
 
 ## Installation
 
+The `drush` commands here need Drush 13. Without it, install APEX Theme and
+set it as default on the Appearance page, and clear caches at Configuration >
+Development > Performance.
+
 ```bash
 composer require drupal/apex_theme
 drush theme:enable apex_theme
 drush config:set system.theme default apex_theme
 drush cr
 ```
+
+
+## Upgrading
+
+Rebuild caches after an update (`drush cr`), so browsers get the new scripts.
 
 
 ## Configuration

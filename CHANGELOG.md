@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The close button of a message inside a form stays after an Ajax request.** Drupal detaches behaviors before a form sends an Ajax request, and the theme removed the button at that moment without adding it back.
+
 ## [1.0.1] - 2026-12-31
 
 ### Fixed

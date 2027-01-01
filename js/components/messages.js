@@ -305,7 +305,7 @@
    * @prop {Drupal~behaviorAttach} attach
    *   Attaches close button functionality to messages.
    * @prop {Drupal~behaviorDetach} detach
-   *   Removes close button functionality and cleans up event listeners.
+   *   Lets the messages be processed again after their context is unloaded.
    */
   Drupal.behaviors.apexMessages = {
     attach(context, settings) {
@@ -362,50 +362,13 @@
     },
 
     detach(context, settings, trigger) {
-      if (trigger === 'unload') {
-        // Same id and selector as attach so behavior can re-run on Ajax re-attach.
-        once.remove('apex-messages', CONFIG.selectors.message, context);
-      }
-      // Clean up listeners when context is detached (e.g. Ajax replace)
+      // Core also detaches with 'serialize' before every Ajax request a form
+      // sends, while the message stays on the page: keep its button then.
       if (trigger !== 'unload') {
-        // Find all messages in the context being detached
-        const messages = context.querySelectorAll
-          ? context.querySelectorAll(CONFIG.selectors.message)
-          : [];
-
-        // Clean up each message
-        messages.forEach(function cleanupEachMessage(message) {
-          if (initializedMessages.has(message)) {
-            cleanupMessage(message);
-
-            // Remove the close button wrapper
-            const closeBtnWrapper = message.querySelector(
-              `.${CONFIG.selectors.buttonWrapper}`,
-            );
-            if (closeBtnWrapper && closeBtnWrapper.parentNode) {
-              closeBtnWrapper.parentNode.removeChild(closeBtnWrapper);
-            }
-
-            // Remove the once() marker
-            if (message.dataset.onceApexMessages) {
-              delete message.dataset.onceApexMessages;
-            }
-          }
-        });
-
-        // Log cleanup in development mode
-        if (
-          settings.apex_theme &&
-          settings.apex_theme.debug &&
-          messages.length > 0
-        ) {
-          /* eslint-disable no-console */
-          if (window.console && console.log) {
-            console.log(`APEX Theme: Cleaned up ${messages.length} message(s)`);
-          }
-          /* eslint-enable no-console */
-        }
+        return;
       }
+      // Same id and selector as attach so behavior can re-run on Ajax re-attach.
+      once.remove('apex-messages', CONFIG.selectors.message, context);
     },
   };
 
